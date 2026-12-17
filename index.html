@@ -385,7 +385,9 @@ function startAttack(){P.buffer=false;
   if(!P.ground){if(K.down||P.airHits>=2){P.st='plunge';P.t=0;P.vx=0;sfx('dash');return}
     P.airHits++;P.st='air';P.t=0;P.vy=Math.min(P.vy,-1.6);airAttack();return}
   const step=P.comboWin>0?(P.lastStep%3)+1:1;P.lastStep=step;P.comboWin=0;P.st='atk';P.step=step;P.t=0}
-function startDash(dir){P.face=dir;P.st='dash';P.t=0;P.inv=Math.max(P.inv,16);P.dashCd=26;sfx('dash');fx('puff',P.x-dir*10,GY+1,-dir,3);
+// pose dash: di udara kaki menggantung, di tanah menerjang dengan senjata ke depan
+function dashPose(){return P.dashAir?['air',4]:heroI===2||heroI===3?['atk1',3]:['special',7]}
+function startDash(dir){P.dashAir=!P.ground;P.face=dir;P.st='dash';P.t=0;P.inv=Math.max(P.inv,16);P.dashCd=26;sfx('dash');if(!P.dashAir)fx('puff',P.x-dir*10,GY+1,-dir,3);
   const sc=PW()?1.35:1;fx('slash1',P.x+dir*50*sc,P.y-48,dir,2,{follow:true,ox:50*sc,oy:-48,sc});sfx('swish');
   const key='ds'+(++uid);hits.push({life:13,fn:()=>{const n=area(P.x-14*P.face,P.x+P.face*84*sc,P.y-100,P.y+2,{dmg:2,kb:5,stop:3,shake:2.2,dir:P.face,once:true,en:6},key);if(n>0)P.dashHit=true}})}
 function startSpecial(){P.en=0;P.st='sp';P.t=0;P.inv=Math.max(P.inv,70);sfx('special');banner(UN[heroI]);fx('aura_sp',P.x,GY+2,1,5);flash=6;flashC=['#ff9a4a','#6fc4ff','#ffd060','#e8f6ff','#b8ff8a','#e6b8ff'][heroI]||'#6fc4ff';quake=95;shake(5,12)}
@@ -456,7 +458,7 @@ function updP(){if(P.dashCd>0)P.dashCd--;if(P.inv>0)P.inv--;if(P.comboWin>0&&P.s
      const can=P.step===3?strike+6:strike+5;if(!axeOut()&&(P.t>=dur||(P.buffer&&P.t>=can))){P.st='idle';P.comboWin=18;if(P.buffer)startAttack()}break}
    case'air':P.vx+=(move*2.2-P.vx)*.15;P.vy=Math.min(P.vy,.7);if(P.t>=18){P.st='jump';if(P.buffer)startAttack()}break;
    case'landj':P.vx*=.6;if(P.t>=6)P.st='idle';break;
-   case'dash':P.vx=P.face*8.5*(1-P.t/12*.55);P.vy=-.45;if(P.t%2===0)trail.push({anim:'special',i:7,x:P.x,y:P.y,face:P.face,life:12});if(P.t>=12)P.st=P.ground?'idle':'jump';break;
+   case'dash':P.vx=P.face*8.5*(1-P.t/12*.55);P.vy=-.45;if(P.t%2===0)trail.push({anim:dashPose()[0],i:dashPose()[1],x:P.x,y:P.y,face:P.face,life:12});if(P.t>=12)P.st=P.ground?'idle':'jump';break;
    case'plunge':P.vx=0;P.vy=P.t<7?-1.4:12.5;break;
    case'land':P.vx*=.7;if(P.t>=18)P.st='idle';break;
    case'hurt':P.vx*=.94;if(P.t>=seqDur(SEQ.hurt)&&P.ground)P.st='idle';break;
@@ -477,7 +479,7 @@ function heroFrame(){const st=P.st;
   switch(st){case'idle':return['idle',Math.floor(P.animT/8)%6];case'run':return['run',runF()];
    case'jump':return['jump',P.vy<-5?1:P.vy<-1.5?2:P.vy<1.5?3:4];case'landj':return['jump',5];case'air':return['air',heroI===3?(P.t<4?0:P.t<14?4:5):heroI===0?(P.t<3?3:P.t<14?4:5):Math.min(5,Math.floor(P.t/3))];
    case'atk':{if(heroI===5&&axeOut())return['noaxe',0];const a=ATK[P.step];return[a.anim,seqIdx(a.d,P.t)]}
-   case'plunge':return['plunge',P.t<7?0:1];case'land':return['plunge',2+Math.min(2,Math.floor(P.t/6))];case'dash':return['special',7];
+   case'plunge':return['plunge',P.t<7?0:1];case'land':return['plunge',2+Math.min(2,Math.floor(P.t/6))];case'dash':return dashPose();
    case'hurt':return['hurt',seqIdx(SEQ.hurt,P.t)];
    case'sp':{const v=ults.find(u=>u.k==='vortex'&&u.t>0);if(v)return v.t<52?['air',(v.t>>1)%6]:v.t<60?['plunge',0]:v.t<66?['plunge',1]:['plunge',v.t<88?2:4]}return['special',seqIdx(SEQ.special,P.t)]}return['idle',0]}
 
