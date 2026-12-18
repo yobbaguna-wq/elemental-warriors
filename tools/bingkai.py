@@ -1,34 +1,32 @@
-# Bingkai 9-slice gaya wuxia (emas + pernis hitam + garis merah, sudut pola 'hui')
-# Hasil: /tmp/fr/bingkai.png (48x48, irisan 16) dan /tmp/fr/bingkai_btn.png (24x24, irisan 8)
+# Pasang bingkai kartu pilih (gambar ChatGPT, latar hitam atau magenta) ke atlas 'sel' sebagai f{I}
+# Pakai: python3 tools/bingkai.py sumber/1-api-naga/P3-bingkai.png 0
+import sys, json, re, hashlib, io, os, numpy as np
 from PIL import Image
-G1, G2, G3 = (255, 214, 120), (214, 150, 52), (122, 74, 22)   # emas terang, emas, emas gelap
-K, R, BG = (10, 6, 4), (168, 30, 26), (16, 12, 30)
-def bingkai(N, S, sudut=True, isi=BG):
-    im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); p = im.load()
-    def px(x, y, c, a=255):
-        if 0 <= x < N and 0 <= y < N: p[x, y] = c + (a,)
-    for y in range(N):
-        for x in range(N):
-            d = min(x, y, N - 1 - x, N - 1 - y)
-            if d == 0: px(x, y, K)
-            elif d == 1: px(x, y, G1 if (x == 1 or y == 1) and not (x == N - 2 or y == N - 2) else G3)
-            elif d == 2: px(x, y, G2)
-            elif d == 3: px(x, y, K)
-            elif d == 4: px(x, y, R)
-            elif d == 5: px(x, y, K, 230)
-            else: px(x, y, isi, 238)
-    if sudut:
-        # pola 'hui' (meander) 9x9 di tiap sudut, di atas bingkai
-        P = ['GGGGGGGGG', 'GKKKKKKKG', 'GKGGGGGKG', 'GKGKKKGKG', 'GKGKGKGKG', 'GKGKKGGKG', 'GKGGGGKKG', 'GKKKKKKGG', 'GGGGGGGGG']
-        for (ox, oy, fx, fy) in [(0, 0, 1, 1), (N - 1, 0, -1, 1), (0, N - 1, 1, -1), (N - 1, N - 1, -1, -1)]:
-            for j in range(11):
-                for i in range(11):
-                    px(ox + fx * i, oy + fy * j, K)
-            for j, row in enumerate(P):
-                for i, ch in enumerate(row):
-                    c = G1 if ch == 'G' and (i + j) < 6 else G2 if ch == 'G' else K
-                    px(ox + fx * (i + 1), oy + fy * (j + 1), c)
-    return im
-bingkai(48, 16).save('/tmp/fr/bingkai.png')
-bingkai(24, 8, sudut=False, isi=(14, 10, 26)).save('/tmp/fr/bingkai_btn.png')
-im = Image.open('/tmp/fr/bingkai.png'); im.resize((192, 192), Image.NEAREST).save('/tmp/fr/cek.png')
+os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
+src, I = sys.argv[1], int(sys.argv[2]); LEBAR = 176  # 2x lebar kartu+tepi (digambar setengah)
+h = open('index.html').read()
+def span(key):
+    i = h.find(f'"{key}":{{'); k = h.find('{', i + len(key) + 2); d = 0
+    for q in range(k, len(h)):
+        if h[q] == '{': d += 1
+        elif h[q] == '}':
+            d -= 1
+            if d == 0: return k, q + 1
+path = lambda key: re.search(rf'"{key}":"(a/img/{key}-[0-9a-f]{{8}}\.webp)"', h).group(1)
+a = np.array(Image.open(src).convert('RGB')).astype(int); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+bg = (a.max(2) < 16) | ((r > 190) & (b > 190) & (g < 90))
+ys, xs = np.where(~bg); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; bg = bg[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+rgba = np.dstack([a, np.where(bg, 0, 255)]).astype(np.uint8)
+im = Image.fromarray(rgba); s = LEBAR / im.width
+im = Image.fromarray(np.dstack([np.array(im.convert('RGB').resize((LEBAR, round(im.height * s)), Image.BOX)),
+                                np.array(im.getchannel('A').resize((LEBAR, round(im.height * s)), Image.BOX).point(lambda v: 255 if v > 110 else 0))]))
+H = im.height; cap = round(H * .11)  # bagian atas/bawah (hiasan sudut) tidak direntang
+a0, b0 = span('sel'); M = json.loads(h[a0:b0]); SI = Image.open(path('sel')).convert('RGBA')
+# taruh di kolom kanan atlas (atlas dilebarkan bila perlu)
+X = SI.width + 2; canvas = Image.new('RGBA', (X + im.width, max(SI.height, H))); canvas.paste(SI, (0, 0)); canvas.paste(im, (X, 0))
+M[f'f{I}'] = [X, 0, im.width, H, cap, cap]
+bb = io.BytesIO(); canvas.save(bb, 'WEBP', lossless=True, method=6); data = bb.getvalue()
+np_ = f'a/img/sel-{hashlib.sha1(data).hexdigest()[:8]}.webp'; open(np_, 'wb').write(data)
+op = path('sel'); h = h.replace(f'"sel":"{op}"', f'"sel":"{np_}"')
+a0, b0 = span('sel'); h = h[:a0] + json.dumps(M, separators=(',', ':')) + h[b0:]
+open('index.html', 'w').write(h); print(op, '->', np_, im.size, 'cap', cap)
