@@ -870,7 +870,7 @@ function btn(k,x,y,w,h,txt,col,hot){selBtn[k]=[x,y,w,h];ctx.fillStyle=hot?'rgba(
 // layar pilih gaya baru (tokoh yang sudah punya pose menang): latar hewan, diam biasa, terpilih = berapi + pose menang
 let selL=-1,selW=0;const SELT={};
 function selBack(i,on,x,y,cw,chh){const f=META.sel['k'+i];if(!f)return;const[fx,fy,w,h,ax,ay,sc]=f,s=sc||1;ctx.save();ctx.beginPath();ctx.rect(x+2,y+2,cw-4,chh-4);ctx.clip();ctx.globalCompositeOperation='lighter';
-  ctx.globalAlpha=on?.42+.08*Math.sin(selT*.08):.2;ctx.imageSmoothingEnabled=false;ctx.drawImage(IM.sel,fx,fy,w,h,Math.round(x+cw/2-ax*s),Math.round(y+chh-14-ay*s),Math.round(w*s),Math.round(h*s));ctx.restore()}
+  ctx.globalAlpha=on?.42:.2;ctx.imageSmoothingEnabled=false;ctx.drawImage(IM.sel,fx,fy,w,h,Math.round(x+cw/2-ax*s),Math.round(y+chh-14-ay*s),Math.round(w*s),Math.round(h*s));ctx.restore()}
 function selNew(i,on,cx,fy,bx,by,bw,bh){const x=HX[i],hk=x&&'hero_'+x.k;if(!hk||!META[hk]||!META[hk].win)return false;ctx.save();ctx.beginPath();ctx.rect(bx+2,by+2,bw-4,bh-4);ctx.clip();const r=selNew2(i,on,cx,fy,x,hk);ctx.restore();return r}
 function selNew2(i,on,cx,fy,x,hk){const S=1.25,fa='fx_'+x.k,au=META[fa]&&META[fa].aura;
   if(!on){drawF(IM[hk],hk,'idle',0,cx,fy,1,1,.85,S);return true}
@@ -889,15 +889,27 @@ function selFire(x,y,w,h,t,el){const P=FPAL[el]||FPAL[0],a=Math.min(1,t/10),L=2*
   if(FI){// bingkai gambar: sudut atas/bawah tetap, tengah direntang
     const[fx,fy,fw,fh,ct,cb]=FI,X=x-8,Y=y-8,W=w+16,Hh=h+16,k=W/fw,t1=ct*k,b1=cb*k;ctx.imageSmoothingEnabled=false;
     const dr=()=>{ctx.drawImage(IM.sel,fx,fy,fw,ct,X,Y,W,t1);ctx.drawImage(IM.sel,fx,fy+ct,fw,fh-ct-cb,X,Y+t1,W,Hh-t1-b1);ctx.drawImage(IM.sel,fx,fy+fh-cb,fw,cb,X,Y+Hh-b1,W,b1)};
-    dr();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*(.18+.16*Math.sin(t*.21)+.08*Math.sin(t*.53));dr();ctx.globalAlpha=a;ctx.globalCompositeOperation='source-over'}
+    dr()}
   // bingkai dasar
   if(!FI){ctx.fillStyle=P[0];ctx.fillRect(x-2,y-2,w+4,5);ctx.fillRect(x-2,y+h-3,w+4,5);ctx.fillRect(x-2,y,5,h);ctx.fillRect(x+w-3,y,5,h);
   ctx.fillStyle=P[1];ctx.fillRect(x-1,y-1,w+2,3);ctx.fillRect(x-1,y+h-2,w+2,3);ctx.fillRect(x-1,y,3,h);ctx.fillRect(x+w-2,y,3,h);
   ctx.fillStyle=P[2];ctx.fillRect(x,y,w,1);ctx.fillRect(x,y+h-1,w,1);ctx.fillRect(x,y,1,h);ctx.fillRect(x+w-1,y,1,h)}const fk=FI?.55:1;
-  if(el===0){ctx.globalCompositeOperation='lighter';
-    const side=(n,len,f)=>{for(let k=0;k<n;k+=2){const q=fn3(k*.26+len*7,t*.8),Ln=Math.round(len*(.25+q*q*1.1))&~1;for(let c=0;c<4;c++){const l=Math.round(Ln*(1-c*.26))&~1;if(l<=0)continue;ctx.fillStyle=P[c];f(k,l)}}};
-    const o_=FI?6:0;side(w,24*fk,(k,l)=>ctx.fillRect(x+k,y-l+3-o_,2,l));side(w,9*fk,(k,l)=>ctx.fillRect(x+k,y+h-3+o_,2,l));side(h,13*fk,(k,l)=>ctx.fillRect(x-l+3-o_,y+h-k-2,l,2));side(h,13*fk,(k,l)=>ctx.fillRect(x+w-3+o_,y+h-k-2,l,2));
-    for(let k=0;k<10;k++){const q=(k*97+t*(1.2+(k%3)*.4))%(h+40),X=k%2?x-4-(k%4)*2:x+w+2+(k%4)*2;ctx.globalAlpha=a*Math.max(0,1-q/(h+40));px(X,y+h-q,2,P[2+(k&1)])}}
+  if(el===0){// api: lidah api menjilat-jilat di sekeliling bingkai
+    const o_=FI?6:0,X0=x-o_,Y0=y-o_,W0=w+2*o_,H0=h+2*o_,T=[];
+    // lidah api: pangkal (bx,by), condong keluar nx, tinggi maks Lm, lebar wd; tinggi naik-turun cepat seperti menjilat
+    const add=(bx,by,nx,Lm,wd,sd)=>{const n1=fn3(sd*3.7,t*1.6),n2=fn3(sd*1.3+9,t*2.9),lk=Math.max(0,Math.sin(t*.15+sd*2.3));T.push([bx,by,nx,Lm*(.25+.4*n1+.75*lk*lk*n2),wd,sd])};
+    let sd=0;
+    for(let k=3;k<W0-2;k+=10)add(X0+k,Y0+5,(k/W0-.5)*.5,30,15,++sd*.61);
+    for(let k=18;k<H0-4;k+=14){add(X0+3,Y0+k,-1,30,13,++sd*.83);add(X0+W0-3,Y0+k,1,30,13,++sd*.79)}
+    for(let k=6;k<W0-6;k+=11)add(X0+k,Y0+H0-1,0,13,12,++sd*.67);
+    const shape=(q,ls,ws)=>{const[bx,by,nx,L0,wd,sd]=q,L=L0*ls;if(L<3)return;const out=nx*L*.5,N=10,pt=p=>{const sw=Math.sin(t*.3-p*3.6+sd*5)*p*wd*.55;return[bx+out*(1-Math.pow(1-p,3))*ws+sw,by-L*(nx?Math.pow(p,1.5)*.9:p)]},hw=p=>wd*ws*.5*Math.pow(1-p,.85)*(p<.18?.65+p*1.9:1);
+      ctx.moveTo(...pt(0));for(let n=0;n<=N;n++){const p=n/N,[a1,b1]=pt(p);ctx.lineTo(Math.round(a1-hw(p)),Math.round(b1))}for(let n=N;n>=0;n--){const p=n/N,[a1,b1]=pt(p);ctx.lineTo(Math.round(a1+hw(p)),Math.round(b1))}ctx.closePath()};
+    // tiga lapis: merah luar → jingga → inti kuning; semua lidah per lapis agar menyatu
+    [[P[0],1.08,1.25,.55],[P[1],1,1,.95],[P[2],.72,.62,1],[P[3],.4,.3,1]].forEach(([c,ls,ws,al])=>{ctx.globalAlpha=a*al;ctx.fillStyle=c;ctx.beginPath();for(const q of T)shape(q,ls,ws);ctx.fill()});
+    // potongan api lepas dari ujung lalu padam + bara naik
+    ctx.globalCompositeOperation='lighter';
+    for(const q of T){const[bx,by,nx,L,wd,sd]=q;if(((sd*7)|0)%2)continue;const ph=((t*.9+sd*37)%28)/28,r=Math.max(2,Math.round(5*(1-ph))),X=bx+nx*L*.5+Math.sin(t*.25+sd)*3,Y=by-L*(nx?.9:1)-ph*16;ctx.globalAlpha=a*(1-ph);ctx.fillStyle=ph<.35?P[3]:P[2];ctx.fillRect(Math.round(X-r/2),Math.round(Y-r/2),r,r)}
+    for(let k=0;k<12;k++){const q=(k*97+t*(1.2+(k%3)*.4))%(h+40),X=k%2?X0-6-(k%4)*3:X0+W0+4+(k%4)*3;ctx.globalAlpha=a*Math.max(0,1-q/(h+40));px(X+Math.sin(t*.1+k)*3,y+h-q,2,P[2+(k&1)])}}
   else if(el===1){// es: awan dingin melayang + salju
     for(let k=0;k<30;k++){const[X,Y,nx,ny]=per(k/30+t*.0012),o=5+Math.sin(t*.04+k*1.7)*4,r=8+Math.round(Math.sin(t*.03+k)*3+3),cx=X+nx*o,cy=Y+ny*o;
       ctx.globalAlpha=a*.42;ctx.fillStyle='#bfe8ff';ctx.fillRect(Math.round(cx-r),Math.round(cy-r/2),r*2,r);ctx.fillRect(Math.round(cx-r/2),Math.round(cy-r),r,r*2);
@@ -927,7 +939,7 @@ function drawSel(){selT++;if(selI!==selL){selL=selI;selW=selT}ctx.fillStyle='rgb
   ctx.textAlign='right';ctx.font='bold 9px Pixelify,monospace';ctx.fillStyle='#9a9ab8';ctx.fillText('BISA DIMAINKAN '+CH.filter(c=>c.open).length+'/6',x0+cw*6+gap*5,23);
   selBox=[];
   for(let i=0;i<6;i++){const ch=CH[i],on=i===selI,x=x0+i*(cw+gap),y=y0-(on?4:0),cx=x+cw/2;selBox.push([x,y0-4,cw,chh+4]);
-    ctx.save();if(on){ctx.shadowColor=ch.c;ctx.shadowBlur=10+Math.sin(selT*.08)*5}
+    ctx.save();if(on){ctx.shadowColor=ch.c;ctx.shadowBlur=12}
     const g=ctx.createLinearGradient(0,y,0,y+chh);g.addColorStop(0,on?'rgba(20,24,44,.95)':'rgba(12,12,20,.9)');g.addColorStop(1,on?ch.c+'55':'rgba(20,20,28,.9)');ctx.fillStyle=g;ctx.fillRect(x,y,cw,chh);ctx.restore();
     selBack(i,on,x,y,cw,chh);
     // potret setengah badan, bagian bawah memudar
@@ -936,11 +948,12 @@ function drawSel(){selT++;if(selI!==selL){selL=selI;selW=selT}ctx.fillStyle='rgb
     // tubuh
     const fy=y+chh-26;ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(cx,fy,cw*.36,5,0,0,7);ctx.fill();
     if(on){const rg=ctx.createRadialGradient(cx,fy-60,4,cx,fy-60,cw*.75);rg.addColorStop(0,ch.c+'66');rg.addColorStop(1,ch.c+'00');ctx.fillStyle=rg;ctx.fillRect(x+2,y+ps+10,cw-4,chh-ps-14);
-      ctx.globalCompositeOperation='lighter';ctx.fillStyle=ch.c;ctx.beginPath();ctx.ellipse(cx,fy,cw*.34+Math.sin(selT*.1)*2,4,0,0,7);ctx.globalAlpha=.35;ctx.fill();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+      ctx.globalCompositeOperation='lighter';ctx.fillStyle=ch.c;ctx.beginPath();ctx.ellipse(cx,fy,cw*.34,4,0,0,7);ctx.globalAlpha=.35;ctx.fill();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
       if(!selNew(i,1,cx,fy,x,y,cw,chh))dS('b'+i+'_'+(Math.floor(selT/11)%6),cx,fy)}
     else if(!selNew(i,0,cx,fy,x,y,cw,chh)){ctx.globalAlpha=.8;dS('b'+i+'_0',cx,fy);ctx.globalAlpha=1}
     if(!ch.open){if(!on){ctx.fillStyle='rgba(0,0,8,.38)';ctx.fillRect(x+2,y+2,cw-4,chh-4)}lock(x+cw-14,y+17)}
     ctx.textAlign='center';ctx.font='bold '+(cw<90?8:9)+'px Pixelify,monospace';ctx.fillStyle='#000';ctx.fillText(ch.n,cx+1,y+chh-8);ctx.fillStyle=on?'#fff':(ch.open?'#bbb':'#666');ctx.fillText(ch.n,cx,y+chh-9);if(on)selFire(x,y,cw,chh,selT-selW,i)}
+  ctx.globalAlpha=1;ctx.textAlign='left';ctx.font='bold 15px Pixelify,monospace';ctx.fillStyle='#000';ctx.fillText('PILIH PENDEKAR',x0+2,25);ctx.fillStyle='#fff';ctx.fillText('PILIH PENDEKAR',x0,23);// judul di atas api
   // percikan elemen
   const sx=x0+selI*(cw+gap);if(selT%5===0)selSp.push({x:sx+6+R()*(cw-12),y:y0+chh-30,v:.5+R()*.8,l:60});
   ctx.globalCompositeOperation='lighter';ctx.fillStyle=C.c;for(const p of selSp){p.y-=p.v;p.l--;ctx.globalAlpha=p.l/60;ctx.fillRect(Math.round(p.x),Math.round(p.y),2,2)}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';selSp=selSp.filter(p=>p.l>0);
@@ -1070,7 +1083,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 46';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Pixelify,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 47';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Pixelify,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
