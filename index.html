@@ -338,13 +338,24 @@ const axR=u=>u.t<14?40+u.t*5:u.t<50?110+(u.t-14)*2.6:Math.max(30,204-(u.t-50)*11
 /* ---------- cerita Mode Petualangan ---------- */
 // pembicara: 'N' narasi, 'T' judul, 0-5 pendekar, atau kunci bos
 const STORY={
- pro:[['T','ELEMENTAL WARRIORS','Kisah Enam Penjuru'],
-  ['N','Seratus tahun lalu, enam pendekar elemen mengurung Raja Undead di bawah bumi dengan Segel Langit.'],
-  ['N','Selama segel itu utuh, Tanah Enam Penjuru hidup damai. Api, Air, Tanah, Angin, Kayu, dan Petir saling menjaga.'],
-  ['N','Hingga malam Bulan Ungu tiba. Segel retak, dan dari celahnya Jenderal Tengkorak memimpin pasukan undead keluar.'],
-  ['N','Dalam satu malam, lima pendekar ditangkap dan dikurung dalam penjara dari elemen mereka sendiri. Kekuatan mereka kini dipakai untuk menghancurkan negeri.'],
-  ['N','Hanya satu yang lolos. Air tidak bisa digenggam.'],
-  [1,'Mereka mengira aku akan lari. Mereka salah. Aku akan membebaskan saudara-saudaraku, satu per satu.']],
+ // prolog: panel komik. K = panel {r:[x,y,w,h] pecahan halaman, bg:latar, sky:warna langit, a:[[sprite,anim,x,y,skala,hadap,frame]], say:[pembicara,teks], cap:keterangan, fx, ln:garis efek, nw:halaman baru}
+ pro:[
+  ['K',{nw:1,r:[0,0,1,.47],sky:'#2a1a5a',bg:'temple',ln:'glow',cap:'SERATUS TAHUN LALU...',a:[[0,'idle',.18,.97,.88,1],[2,'idle',.31,.97,.88,1],[3,'idle',.44,.97,.88,1],[1,'idle',.57,.97,.88,-1],[4,'idle',.7,.97,.88,-1],[5,'idle',.83,.97,.88,-1]]},'Enam pendekar elemen berdiri di puncak Kuil Langit. Api, Air, Tanah, Angin, Kayu, dan Petir.'],
+  ['K',{r:[0,.53,.56,.47],sky:'#0c2a1a',bg:'f_undead',ln:'speed',a:[['raja','hurt',.55,1.02,.72,-1]],fx:[['fx','ring',.55,.45,1.1]]},'Dengan Segel Langit, mereka mengurung Raja Undead jauh di bawah bumi.'],
+  ['K',{r:[.6,.53,.4,.47],sky:'#081a10',bg:'f_undead',shout:1,a:[['raja','idle',.5,1.02,.5,-1]],say:['raja','Segel ini tidak akan bertahan selamanya...!']}],
+  ['K',{nw:1,r:[0,0,.48,.47],sky:'#5aa0e0',bg:'f_kayu',cap:'Seratus tahun berlalu dalam damai.',a:[[4,'idle',.35,.97,.82,1],[3,'idle',.62,.97,.82,-1]]},'Hutan tumbuh, sungai mengalir, dan anak-anak tidak lagi mengenal nama Raja Undead.'],
+  ['K',{r:[.52,0,.48,.47],sky:'#3a0a5a',bg:'sky',ln:'moon',cap:'Hingga malam itu.'},'Malam Bulan Ungu. Bulan berdarah ungu, dan bumi mulai berdetak.'],
+  ['K',{r:[0,.53,1,.47],sky:'#200830',bg:'f_undead',ln:'speed',shout:1,a:[['skel','walk',.15,.98,.42,1],['zomb','walk',.28,.98,.42,1],['boss','smash',.55,1.02,.45,-1,3],['skel','walk',.82,.98,.42,-1],['zomb','walk',.93,.98,.42,-1]],say:['boss','BANGKITLAH, PASUKANKU! SEGEL TELAH RETAK!']}],
+  ['K',{nw:1,r:[0,0,.36,1],sky:'#3a0a08',bg:'f_api',ln:'speed',a:[[0,'atk1',.5,.9,.72,1,3],['skel','hurt',.85,.9,.5,-1]],cap:'Para pendekar bertarung sepanjang malam.'},'Naga Api membakar ratusan tengkorak. Tapi untuk setiap yang jatuh, sepuluh bangkit lagi.'],
+  ['K',{r:[.4,0,.6,.47],sky:'#3a2a08',bg:'f_tanah',ln:'speed',a:[[2,'atk3',.3,.99,.85,1,3],['skel','walk',.62,.97,.42,-1],['zomb','walk',.76,.97,.42,-1],['skel','walk',.9,.97,.42,-1]],say:[2,'Pergi! Akan kutahan mereka di sini!']}],
+  ['K',{r:[.4,.53,.6,.47],sky:'#1a0828',bg:'f_undead',ln:'rain',a:[['pjapi','idle',.14,1.02,.4,-1],['pjtanah','idle',.38,1.02,.4,-1],['pjangin','idle',.62,1.02,.4,-1],['pjkayu','idle',.86,1.02,.4,-1]],cap:'Satu per satu mereka tumbang.'},'Mereka dikurung dalam penjara dari elemen mereka sendiri. Kekuatan mereka kini dipakai untuk menghancurkan negeri.'],
+  ['K',{nw:1,r:[0,0,.5,.47],sky:'#2a0a4a',bg:'f_petir',ln:'speed',shout:1,a:[['pjpetir','idle',.5,1.03,.6,-1]],say:[5,'Lari, Beruang! Jangan biarkan mereka menangkap kita semua!']}],
+  ['K',{r:[.54,0,.46,.47],sky:'#0a2a4a',bg:'f_es',ln:'speed',a:[[1,'run',.5,.95,.66,1]],fx:[['fx','splash',.3,.95,1.3]],cap:'Hanya satu yang lolos.'},'Air tidak bisa digenggam.'],
+  ['K',{r:[0,.53,1,.47],sky:'#14061e',bg:'f_undead',a:[['boss','idle',.72,1.02,.5,-1],['skel','walk',.35,.98,.4,1],['skel','walk',.48,.98,.4,1]],say:['boss','Biarkan dia lari. Tanpa saudara-saudaranya, dia bukan apa-apa.']}],
+  ['K',{nw:1,r:[0,0,.5,1],sky:'#061428',bg:'f_es',ln:'rain',a:[[1,'hurt',.5,.86,.82,1,3]],cap:'Tiga hari ia bersembunyi di dasar danau.'},'Ia mendengar desanya terbakar. Ia mendengar saudara-saudaranya memanggil dari dalam penjara.'],
+  ['K',{r:[.54,0,.46,.47],sky:'#0a1e3a',bg:'f_es',ln:'glow',a:[[1,'idle',.5,1.05,1,1]],say:[1,'Mereka mengira aku akan lari.']}],
+  ['K',{r:[.54,.53,.46,.47],sky:'#0a2a5a',bg:'f_es',ln:'speed',shout:1,a:[[1,'special',.4,.98,1.0,1,7]],fx:[['fx','aura',.4,.98,1.4]],say:[1,'Mereka salah. Akan kubebaskan saudara-saudaraku, SATU PER SATU!']}],
+  ['T','ELEMENTAL WARRIORS','Kisah Enam Penjuru']],
  i1:[['T','BAB 1','KAWAH API'],[1,'Panas ini... Naga Api ada di dasar kawah. Penjaranya menyerap amarahnya, lalu menyemburkannya kembali.'],[1,'Bertahanlah, saudaraku. Aku datang.']],
  b1:[['N','Lahar meluap. Dari dalam kobaran terdengar raungan yang sangat dikenal.'],[0,'Pergi! Aku tidak bisa menahan api ini... ia akan membakarmu juga!']],
  w1:[[0,'Akhirnya, udara segar! Hah, lama juga kau datang, Beruang.'],[1,'Kau masih saja banyak bicara.'],[0,'Tombakku sudah lapar. Ke mana kita berikutnya?'],['N','Dari bibir kawah, tanah di barat terlihat berguncang. Lembah Batu memanggil.']],
@@ -365,17 +376,55 @@ const STORY={
  m6:[['raja','Hah... Kekuatan kalian mengingatkanku pada mereka. Pada saudara-saudaraku dulu.'],[1,'Saudara...?'],['raja','Dulu ada TUJUH pendekar. Aku yang ketujuh, Pendekar Bayangan. Mereka menyegelku karena takut pada kekuatanku!'],[5,'Bohong atau tidak, kau tetap harus jatuh!']],
  w6:[['raja','Tidak mungkin... enam elemen... bersatu lagi...'],['N','Raja Undead runtuh menjadi debu. Mahkotanya berguling dan retak di lantai istana.'],['N','Seluruh pasukan undead berhenti bergerak, lalu hancur bersama tuannya. Kabut hijau lenyap.'],[1,'Dia bilang dulu ada tujuh pendekar...'],[2,'Leluhur kita tidak pernah menceritakannya.'],[3,'Mungkin ada alasan mereka merahasiakannya.'],['N','Keenam pendekar memulihkan Segel Langit. Fajar pertama setelah malam Bulan Ungu menyinari Tanah Enam Penjuru.'],['N','Tetapi di tengah segel itu ada ruang ketujuh yang kosong. Dan dari mahkota yang retak, sebuah bayangan tipis merayap pergi...'],['T','TAMAT','...untuk sekarang']]};
 let ST=null;
+const stTx=q=>q[0]==='K'?(q[2]||(q[1].say?q[1].say[1]:q[1].cap)||''):q[1];
+function cmSprite(k){if(typeof k==='number'){if(k===1){if(HB.m){META.hero_b=HB.m;IM.hero_b=HB.img;return['hero_b',1]}return[heroI===1?'hero':'hero',1]}return['hero_'+HX[k].k,1]}return[k,-1]}
+function wrapTx(t,w){const W=t.split(' '),L=[];let l='';for(const x of W){const z=l?l+' '+x:x;if(ctx.measureText(z).width>w&&l){L.push(l);l=x}else l=z}if(l)L.push(l);return L}
+function cmBox(x,y,w,lines,lh,bg,fg,bd){const h=lines.length*lh+8;ctx.fillStyle='#000';ctx.fillRect(x-2,y-2,w+4,h+4);ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);if(bd){ctx.strokeStyle=bd;ctx.lineWidth=1;ctx.strokeRect(x+1.5,y+1.5,w-3,h-3)}ctx.fillStyle=fg;lines.forEach((l,i)=>ctx.fillText(l,x+6,y+4+lh*(i+.8)));return h}
+function drawComic(){const pg=ST&&ST.cm;if(!pg)return;ctx.save();ctx.fillStyle='rgba(4,2,10,.94)';ctx.fillRect(0,0,VW,VH);ctx.imageSmoothingEnabled=false;
+  const m=10,top=30,PW_=VW-m*2,PH=VH-top-m-6,last=pg[pg.length-1];
+  for(const p of pg){p.t++;const s=p.s,[rx,ry,rw,rh]=s.r,x=m+rx*PW_,y=top+ry*PH,w=rw*PW_,h=rh*PH,k=Math.min(1,p.t/9),e=1-Math.pow(1-k,3),sc=1.14-.14*e,T=p.t;
+    ctx.save();ctx.globalAlpha=e;ctx.translate(x+w/2,y+h/2);ctx.rotate((p.rot||0)*(1-e));ctx.scale(sc,sc);ctx.translate(-w/2,-h/2);
+    ctx.fillStyle='#000';ctx.fillRect(-4,-4,w+8,h+8);ctx.fillStyle='#efe6cf';ctx.fillRect(-2,-2,w+4,h+4);
+    ctx.save();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
+    const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,s.sky||'#1a1030');g.addColorStop(1,'#000');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    if(s.ln==='moon'){const mx=w*.62,my=h*.42,r=h*.26;const rg=ctx.createRadialGradient(mx,my,r*.4,mx,my,r*2.6);rg.addColorStop(0,'rgba(200,120,255,.55)');rg.addColorStop(1,'rgba(80,0,120,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,w,h);ctx.fillStyle='#e8c8ff';ctx.beginPath();ctx.arc(mx,my,r,0,7);ctx.fill();ctx.fillStyle='rgba(120,40,180,.5)';ctx.beginPath();ctx.arc(mx-r*.3,my-r*.2,r*.25,0,7);ctx.arc(mx+r*.35,my+r*.3,r*.18,0,7);ctx.fill()}
+    const bi=IM[s.bg==='sky'?'mtnA':s.bg];if(bi){const z=Math.max(h*.95/bi.height,w/bi.width*.9),bw=bi.width*z,off=(T*.15)%Math.max(1,bw-w);ctx.globalAlpha=e*.95;ctx.drawImage(bi,-Math.min(off,bw-w)-(bw-w)*.2*0,h-bi.height*z+(s.bg==='temple'?h*.08:0),bw,bi.height*z);ctx.globalAlpha=e}
+    ctx.fillStyle=(s.sky||'#000')+'55';ctx.fillRect(0,0,w,h);
+    if(s.ln==='glow'){const rg=ctx.createRadialGradient(w/2,h*.75,10,w/2,h*.75,w*.6);rg.addColorStop(0,'rgba(255,230,160,.35)');rg.addColorStop(1,'rgba(255,230,160,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,w,h)}
+    for(const a of s.a||[]){const[k,nat]=cmSprite(a[0]),an=a[1],n=nFrames(k,an),fi=a[6]!==undefined?a[6]:Math.floor(T/7)%n;ctx.globalCompositeOperation='source-over';
+      const X=w*a[2],Y=h*a[3]+(an==='idle'?0:0);drawF(IM[k],k,an,fi,X,Y,a[5],nat,e,a[4]*h/160)}
+    for(const f of s.fx||[]){ctx.globalCompositeOperation='lighter';drawF(IM[f[0]],f[0],f[1],Math.floor(T/5)%nFrames(f[0],f[1]),w*f[2],h*f[3],1,1,e*.9,f[4]*h/160)}
+    ctx.globalCompositeOperation='source-over';
+    if(s.ln==='speed'){ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.2;for(let i=0;i<28;i++){const an=i*.7+T*.002,r0=Math.min(w,h)*.42+((i*37+T*3)%30),cx=w/2,cy=h/2;ctx.beginPath();ctx.moveTo(cx+Math.cos(an)*r0,cy+Math.sin(an)*r0);ctx.lineTo(cx+Math.cos(an)*w,cy+Math.sin(an)*w);ctx.stroke()}}
+    if(s.ln==='rain'){ctx.strokeStyle='rgba(170,190,255,.28)';ctx.lineWidth=1;for(let i=0;i<40;i++){const rx_=(i*53+T*2)%(w+40)-20,ry_=(i*97+T*9)%(h+30)-30;ctx.beginPath();ctx.moveTo(rx_,ry_);ctx.lineTo(rx_-4,ry_+14);ctx.stroke()}}
+    const vg=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+    ctx.restore();
+    // teks panel: hanya panel terakhir yang diketik
+    const typing=p===last&&ST.L[ST.i]&&ST.L[ST.i][0]==='K',full=p.tx||'',tx=typing?full.slice(0,ST.n|0):full;
+    ctx.font='bold 11px sans-serif';ctx.textAlign='left';
+    let cy=4,capW=0;if(s.cap){const L=wrapTx(s.cap,Math.min(w-16,230));const bw=Math.min(w-12,Math.max(...L.map(l=>ctx.measureText(l).width))+14);capW=bw;cy+=cmBox(6,6,bw,L,13,'#ffe27a','#1a1206')+6}
+    if(s.say&&tx){const sp=s.say[0],ac=(s.a||[]).find(a=>a[0]===sp),vil=typeof sp==='string';ctx.font=(s.shout?'bold 12px':'bold 11px')+' sans-serif';
+      const L0=wrapTx(full,Math.min(w*.6,250)-(s.shout?20:0)),L=L0.map((l,i)=>{let k=L0.slice(0,i).join(' ').length+(i?1:0);return tx.length>k?l.slice(0,tx.length-k):''}),bw=Math.min(w-12,Math.max(70,...L0.map(l=>ctx.measureText(l).width))+(s.shout?34:16)),bh=L.length*14+10,ax=ac?w*ac[2]:w*.5,bx=clamp(ax-bw/2+(ac&&ac[2]>.5?-30:30),6,w-bw-6),by=Math.max(cy+4,6);
+      const tipY=ac?h*ac[3]-h*.62*ac[4]*(typeof sp==='string'?1.6:1):by+bh+20;
+      ctx.fillStyle='#000';ctx.beginPath();ctx.moveTo(clamp(ax,bx+12,bx+bw-12)-7,by+bh);ctx.lineTo(ax,Math.max(by+bh+10,Math.min(tipY,h-10)));ctx.lineTo(clamp(ax,bx+12,bx+bw-12)+7,by+bh);ctx.fill();
+      ctx.fillStyle=vil?'#1a0a24':'#fff';ctx.strokeStyle=vil?'#9cff8a':'#000';ctx.lineWidth=2.5;
+      if(s.shout){ctx.beginPath();const cx=bx+bw/2,cyy=by+bh/2,n=22;for(let i=0;i<=n;i++){const a2=i/n*Math.PI*2,rr=i%2?1:1.16;ctx.lineTo(cx+Math.cos(a2)*(bw/2+6)*rr,cyy+Math.sin(a2)*(bh/2+6)*rr)}ctx.closePath();ctx.fill();ctx.stroke()}
+      else{ctx.beginPath();ctx.roundRect(bx,by,bw,bh,9);ctx.fill();ctx.stroke()}
+      ctx.fillStyle=vil?'#c8ffb8':'#111';L.forEach((l,i)=>ctx.fillText(l,bx+(s.shout?17:8),by+5+14*(i+.8)))}
+    else if(tx&&!s.say){ctx.font='italic bold 11px sans-serif';const L=wrapTx(full,Math.min(w-20,300)).map((l,i,A)=>{let k=A.slice(0,i).join(' ').length+(i?1:0);return tx.length>k?l.slice(0,tx.length-k):''}),bw=Math.min(w-12,Math.max(...L.map(l=>ctx.measureText(l).width))+14);cmBox(w-bw-6,s.cap&&w-bw-12<capW+6?cy:6,bw,L,13,'rgba(12,8,30,.92)','#f0e8ff','#8a78d8')}
+    ctx.restore()}
+  ctx.fillStyle='#9a90c8';ctx.font='10px monospace';ctx.textAlign='right';ctx.fillText('ketuk / ⚔ lanjut ▶',VW-12,VH-3);ctx.restore()}
 function stPortrait(sp){const c=$('stP'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);let img,m;
   if(typeof sp==='number'){if(sp===1){img=HB.img||IM.hero;m=HB.m||META.hero}else{img=IM['hero_'+HX[sp].k];m=META['hero_'+HX[sp].k]}}else{img=IM[sp];m=META[sp]}
   if(!img||!m)return;const L=m.idle||m.walk||Object.values(m)[0],f=L[0],s=Math.min(c.width/f[2],c.height/f[3])*.98;g.imageSmoothingEnabled=false;g.drawImage(img,f[0],f[1],f[2],f[3],(c.width-f[2]*s)/2,c.height-f[3]*s,f[2]*s,f[3]*s)}
 let stB=0;function story(key,cb){if(!stB){stB=1;$('story').addEventListener('click',()=>stNext());$('stSkip').addEventListener('click',e=>{e.stopPropagation();if(ST){ST.i=ST.L.length;stNext()}})}const L=STORY[key];if(!L||mode!=='adv'){cb&&cb();return}ST={L,i:-1,cb,prev:state,n:0};state='story';for(const q in Q)Q[q]=false;for(const k in K)K[k]=false;$('pad').style.display='none';$('pauseBtn').style.display='none';$('story').style.display='block';$('toast').style.display='none';stNext()}
-function stNext(){if(!ST)return;const p=ST.L[ST.i];if(p&&ST.n<p[1].length&&p[0]!=='T'){ST.n=999;stShow();return}
-  if(++ST.i>=ST.L.length){stEnd();return}const q=ST.L[ST.i];ST.n=0;const T=q[0]==='T';$('stT').style.display=T?'flex':'none';$('stB').style.display=T?'none':'flex';
+function stNext(){if(!ST)return;const p=ST.L[ST.i];if(p&&p[0]!=='T'&&ST.n<stTx(p).length){ST.n=999;stShow();return}
+  if(++ST.i>=ST.L.length){stEnd();return}const q=ST.L[ST.i];ST.n=0;if(q[0]==='K'){if(q[1].nw||!ST.cm)ST.cm=[];ST.cm.push({s:q[1],t:0,tx:stTx(q),rot:(R()-.5)*.12});$('stT').style.display='none';$('stB').style.display='none';$('hud').style.visibility='hidden';sfx(q[1].shout?'hit':'swish');if(q[1].shout)shake(3,8);return}ST.cm=null;$('hud').style.visibility='';const T=q[0]==='T';$('stT').style.display=T?'flex':'none';$('stB').style.display=T?'none':'flex';
   if(T){$('stT1').textContent=q[1];$('stT2').textContent=q[2]||'';ST.n=999;sfx('special')}else{const n=q[0]==='N',hero=typeof q[0]==='number';$('stP').style.display=n?'none':'block';$('stN').style.display=n?'none':'block';
     $('stN').textContent=hero?CH[q[0]].n:BN[q[0]]||'';$('stN').style.color=hero?CH[q[0]].c:'#9cff8a';$('stX').style.fontStyle=n?'italic':'normal';$('stX').style.color=n?'#d8d0f0':'#fff';if(!n)stPortrait(q[0]);sfx('swish')}stShow()}
-function stShow(){const q=ST.L[ST.i];if(q[0]!=='T')$('stX').textContent=q[1].slice(0,ST.n)}
-function stEnd(){const s=ST;ST=null;$('story').style.display='none';state=s.prev;if(state==='play'){$('pad').style.display='flex';$('pauseBtn').style.display='block'}for(const q in Q)Q[q]=false;s.cb&&s.cb()}
-function stTick(){if(!ST)return;const q=ST.L[ST.i];if(q&&q[0]!=='T'&&ST.n<q[1].length){ST.n+=1.2;stShow();if((ST.n|0)%3===0&&q[1][ST.n|0]!==' ')tone(q[0]==='raja'?140:q[0]==='N'?520:700,0,.02,.012,'square')}
+function stShow(){const q=ST.L[ST.i];if(q[0]!=='T'&&q[0]!=='K')$('stX').textContent=q[1].slice(0,ST.n)}
+function stEnd(){const s=ST;ST=null;$('hud').style.visibility='';$('story').style.display='none';state=s.prev;if(state==='play'){$('pad').style.display='flex';$('pauseBtn').style.display='block'}for(const q in Q)Q[q]=false;s.cb&&s.cb()}
+function stTick(){if(!ST)return;const q=ST.L[ST.i];if(q&&q[0]!=='T'&&ST.n<stTx(q).length){const tx=stTx(q),sp=q[0]==='K'?(q[1].say?q[1].say[0]:'N'):q[0];ST.n+=1.2;stShow();if((ST.n|0)%3===0&&tx[ST.n|0]!==' ')tone(sp==='raja'||sp==='boss'?140:sp==='N'?520:700,0,.02,.012,'square')}
   if(pressed('atk')||pressed('jump')||pressed('sp'))stNext();if(pressed('back')){ST.i=ST.L.length;stNext()}}
 let GLK=null;function mkGolok(){GLK=document.createElement('canvas');GLK.width=160;GLK.height=62;const g=GLK.getContext('2d'),q=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},O='#0a1228';
   for(let x=34;x<158;x++){const t=(x-34)/124,top=Math.round(21-5*t+(t<.06?3:0)-(t>.8?((t-.8)/.2)**2*7:0)),be=36+17*Math.sin(Math.min(1,t/.82)*1.75)**2*(.35+.65*Math.min(1,t/.7)),bot=Math.round(t>.74?top+(be-top)*Math.sqrt(Math.max(0,1-((t-.74)/.26)**2)):be),h=bot-top;if(h<1)continue;q(O,x,top-1,1,h+3);for(let y=top;y<=bot;y++){const v=(y-top)/h,n=((x*7+y*13)%11)/11*.06;q(v+n<.14?'#123a86':v+n<.2?'#7fc4f4':v+n<.44?'#1f62c8':v+n<.66?'#2f8cea':v+n<.84?'#62c4fa':v<.94?'#c8f2ff':'#ffffff',x,y,1,1)}if(x>44&&x<132&&x%22<2)q('#bfeaff',x,top+Math.round(h*.3),1,Math.round(h*.22))}
@@ -511,7 +560,7 @@ function pickE(lv){const p=['skel','skel','zomb'];if(lv>=1)p.push('monk','dog');
 function spawn(type){const side=R()<(mode==='surv'?.5:.72)?1:-1,x=camX+(side>0?VW+50:-50),t=ET[type];let hp=BOSSES[type]?Math.round(t.hp*(1+bossLv*.35)):t.hp+Math.floor(time/3600),spM=1,dmgM=1,cdM=1,elite=false;
   if(mode==='surv'){if(BOSSES[type])dmgM=1+bossLv*.1;else{hp=t.hp+Math.floor(wv/3);spM=1+Math.min(.5,wv*.03);dmgM=1+wv*.04;cdM=Math.max(.55,1-wv*.03);if(wv>=4&&R()<Math.min(.35,(wv-3)*.05)){elite=true;hp=Math.round(hp*1.8);dmgM*=1.3;spM*=1.15}}}
   const e={type,x,y:GY,vy:0,face:-side,w:t.w,h:t.h,hp,max:hp,st:'walk',t:0,cd:40+R()*40,flash:0,kvx:0,hitBy:{},air:false,atk:'atk',anim:0,spM,dmgM,cdM,elite};enemies.push(e);return e}
-function spawnBoss(){boss=spawn(mode==='adv'?CHAP[chap].b:'boss');if(mode==='adv')setTimeout(()=>{if(state==='play')story('b'+chap)},900);$('boss').firstChild.nodeValue=BN[boss.type];bossLv++;orbT=0;setTimeout(()=>{if(state==='play'&&boss&&!orb&&P.pow<=0)spawnOrb()},1800);orbT=99999;boss.x=camX+VW+90;boss.face=-1;$('boss').style.display='block';banner(BN[boss.type]+' DATANG','#ffcf7a');sfx('bossroar');shake(5,30)}
+function spawnBoss(){boss=spawn(mode==='adv'?CHAP[chap].b:'boss');if(mode==='adv')setTimeout(()=>{if(state==='play')story('b'+chap)},900);$('boss').firstChild.nodeValue=BN[boss.type];bossLv++;orbT=110;boss.x=camX+VW+90;boss.face=-1;$('boss').style.display='block';banner(BN[boss.type]+' DATANG','#ffcf7a');sfx('bossroar');shake(5,30)}
 function addHP(n){const toHp=Math.min(n,100-P.hp);P.hp+=toHp;const rest=n-toHp,toSh=Math.min(rest,100-P.sh);P.sh+=toSh;return[toHp,toSh]}
 function hurtP(dmg,from){if(P.inv>0||P.st==='sp')return;wvHit=true;if(P.sh>0){const a=Math.min(P.sh,dmg);P.sh-=a;dmg-=a;fx('shatter',P.x,P.y-50,1,2);sfx('shield')}P.hp-=dmg;P.inv=60;P.st='hurt';P.t=0;P.vx=-Math.sign(from-P.x||1)*3.4;P.vy=-3.5;P.ground=false;combo=0;comboT=0;shake(5,12);flash=6;flashC='#ff2020';sfx('hurt');
   if(P.hp<=0){P.hp=0;gameOver()}}
@@ -684,7 +733,7 @@ function render(){if(!loaded)return;ctx.save();if(shakeT>0)ctx.translate(Math.ro
   ctx.font='bold 10px monospace';ctx.textAlign='center';for(const t of texts){ctx.globalAlpha=Math.min(1,t.life/10);if(IM.dnum&&typeof t.n==='number'){drawNum(t);continue}ctx.fillStyle='#000';ctx.fillText(t.n,Math.round(t.x-camX)+1,Math.round(t.y)+1);ctx.fillStyle=t.col;ctx.fillText(t.n,Math.round(t.x-camX),Math.round(t.y))}ctx.globalAlpha=1;
   ctx.restore();
   if(flash>0){ctx.globalAlpha=flash/16;ctx.fillStyle=flashC;ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1}
-  if(state==='select')drawSel();else if(state==='mode')drawMode();else if(state==='chap')drawChap();
+  if(state==='select')drawSel();else if(state==='mode')drawMode();else if(state==='chap')drawChap();else if(state==='story')drawComic();
   if(state==='play'||state==='pause')hud()}
 let hudLast='';
 function hud(){const s=`${P.sh|0}|${P.hp|0}|${P.en|0}|${score}|${combo}|${kills}|${boss?boss.hp:-1}|${Math.ceil(P.pow/60)}|${wv}|${wvLeft}|${wvBreak>0}|${enemies.length}`;$('pow').style.display=P.pow>0?'block':'none';$('powt').textContent=Math.ceil(P.pow/60)+' dtk';if(s===hudLast)return;hudLast=s;
