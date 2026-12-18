@@ -27,4 +27,4 @@ Catatan: paket gratis ElevenLabs membatasi jumlah gambar per hari (18 Des berhen
 Rasio gambar: pr4, pr7, pr10, pr15 = 3:2 (satu halaman penuh). pr5, pr6, pr8, pr9, pr11–pr14 = 1:1 (dua panel berdampingan).
 Gambar baru dikompres ke WebP (3:2 → 960×640, 1:1 → 720×720, kualitas 80) lalu dimasukkan ke AS.img.
 
-18 Des: semua 15 gambar (dari ChatGPT) dan voice over sudah di folder prolog/. Belum: v_ber1.mp3, v_ber2.mp3 (Beruang Es) dan m_pro.mp3 (musik latar).
+18 Des: semua 15 gambar (dari ChatGPT) dan voice over sudah di folder prolog/. v_ber1/v_ber2 (Beruang Es) dan m_pro.mp3 (musik latar 60 detik, berulang) juga sudah masuk.
