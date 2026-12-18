@@ -43,6 +43,9 @@ Jurus pamungkas: U0 pose pendekar + U1–U3 efek hewan.
 - Kera: SERIBU KERA RIMBA — roh kera daun bergantian menghantam, akar berduri menjerat
 - Cheetah: KILAT CHEETAH SERIBU SAYATAN — cheetah petir zig-zag mencakar, lalu sambaran petir ke tiap musuh
 
+Patokan ukuran: setiap lembar gerakan diawali 1 frame salinan pose pakem. Pemotong menskalakan seluruh lembar supaya frame itu = 100 px, lalu membuangnya, jadi ukuran badan sama di semua lembar (jongkok/lompat tidak ikut membesar/mengecil).
+Potong: `python3 tools/potong_gerak.py LEMBAR.png 1-api-naga run` → `a/src/1-api-naga/run.png` + `run.json` + `run-cek.png` (palet 64 warna dari pakem, tepi hijau dibuang).
+
 Pose diam: dari pakem, napas lewat kode (cutout). Gerak besar tetap frame gambar.
 
 ## Status
