@@ -46,6 +46,10 @@ Jurus pamungkas: U0 pose pendekar + U1–U3 efek hewan.
 Patokan ukuran: setiap lembar gerakan diawali 1 frame salinan pose pakem. Pemotong menskalakan seluruh lembar supaya frame itu = 100 px, lalu membuangnya, jadi ukuran badan sama di semua lembar (jongkok/lompat tidak ikut membesar/mengecil).
 Potong: `python3 tools/potong_gerak.py LEMBAR.png 1-api-naga run` → `a/src/1-api-naga/run.png` + `run.json` + `run-cek.png` (palet 64 warna dari pakem, tepi hijau dibuang).
 
+Bangun & pasang satu tokoh: simpan lembar di `sumber/TOKOH/` (nama seperti 1-api-naga), lalu
+`python3 tools/bangun_tokoh.py 1-api-naga n` (cek /tmp/ew/cek_hero_n.png) → `python3 tools/pasang_atlas.py n` → kode jurus/efek tokoh → `python3 tools/rilis.py --naik`.
+Naga (v39): semua gerakan, efek (latar hitam, digambar aditif), jurus TOMBAK NAGA MEMBARA, terpental bila kena ≥14, pose tumbang saat gugur. Pose menang (I4–6) sudah di atlas, belum dipakai.
+
 Pose diam: dari pakem, napas lewat kode (cutout). Gerak besar tetap frame gambar.
 
 ## Status
@@ -53,17 +57,17 @@ Pose diam: dari pakem, napas lewat kode (cutout). Gerak besar tetap frame gambar
 | Gambar | Api | Air | Tanah | Udara | Kayu | Petir |
 |---|---|---|---|---|---|---|
 | Lembar induk | PAKEM | PAKEM | PAKEM | PAKEM | PAKEM | PAKEM |
-| A Lari | belum | belum | belum | belum | belum | belum |
-| B Serang 1 | belum | belum | belum | belum | belum | belum |
-| C Serang 2 | belum | belum | belum | belum | belum | belum |
-| D Serang 3 | belum | belum | belum | belum | belum | belum |
-| E Lompat | belum | belum | belum | belum | belum | belum |
-| F Serangan udara | belum | belum | belum | belum | belum | belum |
-| G Dash khas | belum | belum | belum | belum | belum | belum |
-| H Terkena & bangkit | belum | belum | belum | belum | belum | belum |
-| I Kalah & menang | belum | belum | belum | belum | belum | belum |
-| FX1–FX5 Efek | belum | belum | belum | belum | belum | belum |
-| U0–U3 Jurus | belum | belum | belum | belum | belum | belum |
+| A Lari | TERPASANG | belum | belum | belum | belum | belum |
+| B Serang 1 | TERPASANG | belum | belum | belum | belum | belum |
+| C Serang 2 | TERPASANG | belum | belum | belum | belum | belum |
+| D Serang 3 | TERPASANG | belum | belum | belum | belum | belum |
+| E Lompat | TERPASANG | belum | belum | belum | belum | belum |
+| F Serangan udara | TERPASANG | belum | belum | belum | belum | belum |
+| G Dash khas | TERPASANG | belum | belum | belum | belum | belum |
+| H Terkena & bangkit | TERPASANG | belum | belum | belum | belum | belum |
+| I Kalah & menang | TERPASANG | belum | belum | belum | belum | belum |
+| FX1–FX5 Efek | TERPASANG | belum | belum | belum | belum | belum |
+| U0–U3 Jurus | TERPASANG | belum | belum | belum | belum | belum |
 
 ## Kekhasan per tokoh (18 Des) — selesai, pakem v3
 
