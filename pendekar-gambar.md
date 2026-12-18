@@ -1,49 +1,63 @@
-# Gambar sprite pendekar baru (dibuat di ChatGPT)
+# Buat ulang 6 pendekar (mulai 18 Des 2026)
 
-Lampirkan referensi-pendekar.png di setiap prompt. Satu gambar = satu pendekar, satu jenis gerakan.
-Hasil diunggah apa adanya; pemotongan frame, penghapusan latar, dan penyamaan ukuran dikerjakan Claude.
+Tujuan: keenam pendekar konsisten (tinggi, bentuk tubuh, potongan baju, arah, ukuran senjata).
+Urutan: Api (Naga) → Air (Beruang) → Tanah (Singa) → Udara (Pegasus) → Kayu (Kera) → Petir (Cheetah).
+Gambar dibuat pengguna di ChatGPT, diunggah apa adanya. Claude memotong frame, membuang latar hijau,
+menyamakan tinggi & garis kaki, dan mengunci warna ke palet lembar induk.
 
-## Deskripsi tokoh (ganti [TOKOH] di prompt)
+## Masalah versi lama
+- Pose diam campur: Naga & Beruang miring, empat lainnya menghadap depan
+- Sprite lari Naga/Pegasus/Kera/Cheetah lebih kecil dari pose diam
+- Bentuk tubuh & baju beda-beda (Singa berzirah tebal, Beruang lebih ramping, jubah Pegasus berubah-ubah)
+- Ukuran senjata tidak seimbang (palu & kapak terlalu besar)
 
-- Singa Bumi: young man, black and gold armored robe with a golden lion emblem, short black hair swept back with a spiky top, holding a large golden lion-head warhammer
-- Pegasus Angin: young man, flowing black and white robe with a silver pegasus emblem, long black hair in a high ponytail tied with a white ribbon, holding a white longbow, quiver of arrows on his back
-- Kera Rimba: young man, black and green robe with a monkey emblem, messy spiky black hair, holding a long wooden staff wrapped in green vines
-- Cheetah Petir: young man, black and purple robe with a cheetah emblem, spiky swept-back black hair, holding a purple battle axe with lightning patterns
-- Naga Api (hanya untuk lari & dash): young man, black and red robe with a red dragon emblem, short neat black hair, holding a long red spear with a red tassel
-- Beruang Es (hanya untuk dash): young man, black and blue robe with a polar bear emblem and fur collar, messy black hair, holding an icy blue curved golok blade
+## Langkah 0: lembar induk (1 gambar untuk keenamnya)
 
-## Aturan umum (sudah ada di setiap prompt)
-
-16-bit pixel art, menghadap KANAN, kaki di garis yang sama, ukuran sama tiap frame, latar hijau polos #00FF00, tanpa teks.
-
-## Tahap 1: pose diam (Singa, Pegasus, Kera, Cheetah)
-
-Masalah sekarang: keempatnya berdiri menghadap depan, sedangkan Beruang & Naga sudah miring siap tempur.
+Lampirkan referensi-pendekar.png. Hasil ini menjadi referensi semua gambar berikutnya.
 
 ```
-16-bit pixel art sprite sheet for a 90s arcade side-scrolling action game. One horizontal row of exactly 6 frames of the same character: [TOKOH]. Idle animation: side view facing RIGHT, three-quarter combat-ready stance, knees slightly bent, weapon held ready in front, subtle breathing loop (shoulders rise and fall, robe and hair sway gently). Full body in every frame, feet on the same baseline, identical size and scale in every frame, evenly spaced, frames not touching. Match the outfit, colors and face of the attached reference exactly. Plain solid pure green background (#00FF00), no shadow, no text, no frame borders.
+16-bit pixel art character lineup for a 90s arcade side-scrolling action game, ancient Chinese wuxia fantasy. Six young male warriors standing in one row from left to right, evenly spaced, all in the SAME idle pose: side view facing RIGHT, three-quarter combat-ready stance, knees slightly bent, weapon held ready in front, arms clearly separated from the body.
+All six share exactly the same body template: same height, same slim athletic build, same head size and face shape (about 20 years old), same outfit cut: black long-sleeved wuxia coat with high collar, waist sash, coat tails split and falling to the knees, black trousers, black boots with wrapped shins. Only the trim color, chest emblem, hair and weapon differ. Weapons are similar in overall size, no taller than the warrior.
+1. Fire: red trim and sash, red dragon emblem, short neat black hair, long red spear with red tassel.
+2. Water: icy blue trim and sash, white fur collar, polar bear emblem, messy shoulder-length black hair, curved icy blue golok sword.
+3. Earth: gold trim and sash, golden lion emblem, short black hair swept back with spiky top, golden lion-head warhammer with a long handle.
+4. Wind: white and silver trim and sash, pegasus emblem, long black hair in a high ponytail with a white ribbon, white longbow, quiver on his back.
+5. Wood: green trim and sash, monkey emblem, messy spiky black hair, long wooden staff wrapped in green vines.
+6. Lightning: purple trim and sash, cheetah emblem, spiky swept-back black hair, purple battle axe with lightning patterns.
+Crisp pixels, limited palette, consistent lighting from the upper left. Plain solid pure green background (#00FF00), no shadow, no text, no labels.
 ```
 
-## Tahap 2: lari (Naga, Pegasus, Kera, Cheetah)
+## Langkah 1–6: per pendekar (6 gambar tiap pendekar)
 
-Lari Singa & Beruang sudah benar; Naga, Pegasus, Kera, Cheetah masih ditegakkan lewat kode.
-
-```
-16-bit pixel art sprite sheet for a 90s arcade side-scrolling action game. One horizontal row of exactly 8 frames of the same character: [TOKOH]. Run cycle: side view facing RIGHT, body leaning forward, long strides, arms and robe swinging, weapon carried in one hand, a smooth looping run. Full body in every frame, identical size and scale in every frame, evenly spaced, frames not touching. Match the outfit, colors and face of the attached reference exactly. Plain solid pure green background (#00FF00), no shadow, no motion lines, no text.
-```
-
-## Tahap 3: dash (keenam pendekar)
+Lampirkan potongan tokoh dari lembar induk (Claude yang menyiapkan). Ganti [TOKOH] dengan baris tokohnya di atas.
+Awalan setiap prompt:
 
 ```
-16-bit pixel art sprite sheet for a 90s arcade side-scrolling action game. One horizontal row of exactly 4 frames of the same character: [TOKOH]. Dash move: side view facing RIGHT. Frame 1 crouching wind-up, frame 2 and 3 low explosive forward lunge with the body almost horizontal and the robe streaming behind, frame 4 skidding to a stop. Full body in every frame, identical scale, evenly spaced, frames not touching. Match the outfit, colors and face of the attached reference exactly. Plain solid pure green background (#00FF00), no shadow, no speed lines, no text.
+16-bit pixel art sprite sheet for a 90s arcade side-scrolling action game, same style as the attached reference. The character is exactly the one in the attached reference: same face, hair, outfit, colors, proportions and weapon size. One horizontal row of evenly spaced frames, frames not touching, side view facing RIGHT, full body in every frame, identical scale in every frame. Plain solid pure green background (#00FF00), no shadow, no motion lines, no text.
 ```
+
+Lalu tambahkan isi gerakan:
+
+| # | Gerakan | Isi prompt |
+|---|---------|-----------|
+| A | Lari | Exactly 8 frames: smooth looping run cycle, body leaning forward, long strides, coat tails and hair swinging, weapon carried in one hand. |
+| B | Serang 1+2 | Exactly 8 frames: frames 1–4 a fast horizontal strike with the weapon (wind-up, swing, full extension, recover); frames 5–8 a rising diagonal strike (wind-up, upward swing, weapon high, recover). |
+| C | Serang 3 | Exactly 6 frames: a powerful finishing blow, big wind-up, leaping overhead smash down to the ground, crouched impact pose, then return to stance. |
+| D | Lompat & udara | Exactly 8 frames: crouch, take-off, rising, peak, spinning mid-air weapon slash (2 frames), downward plunge strike, landing crouch. |
+| E | Jurus & terkena | Exactly 8 frames: frames 1–5 the elemental ultimate move: gathering power, weapon raised to the sky, dramatic strike pose; frames 6–8 getting hit: recoil backward, staggered, recovering. |
+| F | Dash | Exactly 4 frames: crouching wind-up, low explosive forward lunge with body almost horizontal and coat streaming behind (2 frames), skidding stop. |
+
+Pose diam tidak perlu gambar tambahan: diambil dari lembar induk dan dianimasikan bernapas lewat kode (teknik potongan / cutout).
+Efek jurus (fx_*) tetap memakai gambar lama dulu.
 
 ## Status
 
-| Gambar | Singa | Pegasus | Kera | Cheetah | Naga | Beruang |
+| Gambar | Api | Air | Tanah | Udara | Kayu | Petir |
 |---|---|---|---|---|---|---|
-| Pose diam | belum | belum | belum | belum | sudah | sudah |
-| Lari | sudah | belum | belum | belum | belum | sudah |
-| Dash | belum | belum | belum | belum | belum | belum |
-
-Layar pilih pendekar (menghadap depan) sengaja tidak diubah dulu: pose depan memang lazim di layar pilih karakter.
+| Lembar induk | belum | belum | belum | belum | belum | belum |
+| A Lari | belum | belum | belum | belum | belum | belum |
+| B Serang 1+2 | belum | belum | belum | belum | belum | belum |
+| C Serang 3 | belum | belum | belum | belum | belum | belum |
+| D Lompat & udara | belum | belum | belum | belum | belum | belum |
+| E Jurus & terkena | belum | belum | belum | belum | belum | belum |
+| F Dash | belum | belum | belum | belum | belum | belum |
