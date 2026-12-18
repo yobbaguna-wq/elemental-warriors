@@ -842,7 +842,7 @@ function portrait(i,on,x,y,w,h){const[fx,fy,pw,ph]=META.sel[(on?'p':'pg')+i],sc=
   ctx.save();ctx.globalAlpha=on?.95:.7;ctx.drawImage(pcv,x,y);ctx.restore()}
 cv.addEventListener('pointerdown',e=>{if(state!=='select'&&state!=='mode'&&state!=='chap')return;e.preventDefault();ac();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*VW/r.width,y=(e.clientY-r.top)*VH/r.height;
   const hit=b=>b&&x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3];
-  if(state==='chap'){if(hit(selBtn.cback)){state='mode';modeT=0;return}if(hit(selBtn.cgo)){chapGo();return}for(let n=1;n<=6;n++)if(hit(chapBox[n])){if(n===chapI)chapGo();else{chapI=n;chapT=0;sfx('swish')}return}return}
+  if(state==='chap'){if(hit(selBtn.cback)){state='mode';modeT=0;return}if(hit(selBtn.cgo)){chapGo();return}if(hit(selBtn.cpro)){chapPro();return}for(let n=1;n<=6;n++)if(hit(chapBox[n])){if(n===chapI)chapGo();else{chapI=n;chapT=0;sfx('swish')}return}return}
   if(state==='mode'){if(hit(selBtn.mback)){openSel();return}if(hit(selBtn.mgo)){modeGo();return}for(let i=0;i<2;i++)if(hit(modeBox[i])){if(i===modeI)modeGo();else{modeI=i;modeT=0;sfx('swish')}return}return}
   if(hit(selBtn.back)){toMenu();return}if(hit(selBtn.go)){selGo();return}
   for(let i=0;i<6;i++)if(hit(selBox[i])){selPick(i);return}});
@@ -864,26 +864,28 @@ function survUpd(){if(wvBreak>0){if(--wvBreak===0)startWave(wv+1);return}
 const MODES=[{k:'adv',n:'PETUALANGAN',c:'#4ab4ff'},{k:'surv',n:'BERTAHAN',c:'#ff7a4a'}];
 function openMode(){state='mode';modeT=0;for(const q in Q)Q[q]=false;enemies=[];fxs=[];waves=[];bears=[];heals=[];hits=[];texts=[];trail=[];orb=null;boss=null;auraSnd(false);music('msel');
   for(const i of['menu','over','hud','pad','pauseBtn','boss'])$(i).style.display='none'}
-function modeGo(){mode=MODES[modeI].k;sfx('power');if(mode==='adv'&&PROG.done){openChap();return}chapPick=0;startGame()}
-// pilih bab: terbuka setelah Raja Undead dikalahkan
+function modeGo(){mode=MODES[modeI].k;sfx('power');if(mode==='adv'&&(PROG.done||PROG.pro||PROG.c>1)){openChap();return}chapPick=0;startGame()}
+// pilih bab: bab yang sudah dicapai bisa diulang; setelah tamat semua terbuka. Tombol PROLOG memutar ulang prolog komik
 let chapPick=0,chapI=1,chapT=0,chapBox=[];
-function openChap(){state='chap';chapT=0;chapI=chapPick||chapI||1;for(const q in Q)Q[q]=false}
-function chapGo(){chapPick=chapI;sfx('power');startGame()}
-function chapInput(){if(pressed('atk')||pressed('jump'))chapGo();if(pressed('back')){state='mode';modeT=0}
+const chapMax=()=>PROG.done?6:Math.min(6,PROG.c);
+function openChap(){state='chap';chapT=0;chapI=Math.min(chapMax(),chapPick||Math.min(6,PROG.c));for(const q in Q)Q[q]=false}
+function chapPro(){sfx('power');story('pro')}
+function chapGo(){if(chapI>chapMax()){toast('Bab '+chapI+' belum terbuka. Selesaikan bab sebelumnya dulu.',1800);tone(140,90,.12,.06,'square');return}chapPick=chapI;sfx('power');startGame()}
+function chapInput(){if(pressed('atk')||pressed('jump'))chapGo();if(pressed('sp')){chapPro();return}if(pressed('back')){state='mode';modeT=0}
   for(const[d,v]of[['left',-1],['right',1]])if(pressed(d)){chapI=(chapI-1+v+6)%6+1;chapT=0;sfx('swish')}
   if(pressed('down')){chapI=chapI>3?chapI-3:chapI+3;sfx('swish')}}
 const CHC=[null,'#ff4a3a','#ffc83a','#cfe8ff','#7aee5a','#c06aff','#7affb0'];
 function drawChap(){chapT++;ctx.fillStyle='rgba(4,4,14,.72)';ctx.fillRect(0,0,VW,VH);
   const gap=10,cw=Math.min(190,Math.floor((VW-24-gap*2)/3)),chh=128,x0=Math.round((VW-cw*3-gap*2)/2),y0=44;
-  txt('PILIH BAB',x0,25,'#fff',15,'left');txt('TAMAT · MAINKAN ULANG BAB MANA SAJA',x0+cw*3+gap*2,23,'#ffcf7a',9,'right');chapBox=[];
-  for(let n=1;n<=6;n++){const C=CHAP[n],c=CHC[n],on=n===chapI,col=(n-1)%3,row=Math.floor((n-1)/3),x=x0+col*(cw+gap),y=y0+row*(chh+gap)-(on?3:0),cx=x+cw/2;chapBox[n]=[x,y,cw,chh];
+  txt('PILIH BAB',x0,25,'#fff',15,'left');txt(PROG.done?'TAMAT · MAINKAN ULANG BAB MANA SAJA':'PROGRES BAB '+chapMax()+'/6',x0+cw*3+gap*2,23,'#ffcf7a',9,'right');chapBox=[];
+  for(let n=1;n<=6;n++){const C=CHAP[n],lk=n>chapMax(),c=lk?'#55556a':CHC[n],on=n===chapI,col=(n-1)%3,row=Math.floor((n-1)/3),x=x0+col*(cw+gap),y=y0+row*(chh+gap)-(on?3:0),cx=x+cw/2;chapBox[n]=[x,y,cw,chh];
     ctx.save();if(on){ctx.shadowColor=c;ctx.shadowBlur=10+Math.sin(chapT*.08)*5}
     const g=ctx.createLinearGradient(0,y,0,y+chh);g.addColorStop(0,on?'rgba(20,24,44,.96)':'rgba(12,12,20,.92)');g.addColorStop(1,on?c+'55':c+'18');ctx.fillStyle=g;ctx.fillRect(x,y,cw,chh);ctx.restore();
     ctx.strokeStyle=on?c:'#3a3a4c';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,cw-2,chh-2);
     const f=Math.floor(chapT/(on?7:14));ctx.save();ctx.beginPath();ctx.rect(x+2,y+2,cw-4,chh-4);ctx.clip();ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+10,y+88,cw-20,4);
-    drawF(IM[C.b],C.b,'idle',f%nFrames(C.b,'idle'),cx,y+90,-1,-1,on?1:.6,C.b==='raja'?.42:.38);ctx.restore();
-    txt('BAB '+n,x+10,y+18,on?c:'#999',11,'left');txt(C.t,cx,y+108,on?'#fff':'#999',10);txt(BN[C.b],cx,y+122,on?'#ffcf7a':'#777',8)}
-  const by=VH-28;btn('cback',x0,by,84,22,'◀ MODE','#666');btn('cgo',x0+cw*3+gap*2-96,by,96,22,'MULAI ▶',CHC[chapI],Math.floor(chapT/20)%2)}
+    if(lk){txt('🔒',cx,y+62,'#888',26)}else drawF(IM[C.b],C.b,'idle',f%nFrames(C.b,'idle'),cx,y+90,-1,-1,on?1:.6,C.b==='raja'?.42:.38);ctx.restore();
+    txt('BAB '+n,x+10,y+18,on?c:'#999',11,'left');txt(lk?'TERKUNCI':C.t,cx,y+108,on?'#fff':'#999',10);txt(lk?'Selesaikan bab '+(n-1):BN[C.b],cx,y+122,on?'#ffcf7a':'#777',8)}
+  const by=VH-28;btn('cback',x0,by,84,22,'◀ MODE','#666');btn('cpro',Math.round(VW/2-55),by,110,22,'📖 PROLOG','#c8b8ff');btn('cgo',x0+cw*3+gap*2-96,by,96,22,'MULAI ▶',CHC[chapI],Math.floor(chapT/20)%2)}
 function modeInput(){if(pressed('atk')||pressed('jump'))modeGo();if(pressed('back'))openSel();
   for(const d of['left','right'])if(pressed(d)){modeI=1-modeI;modeT=0;sfx('swish')}}
 function txt(s,x,y,col,size,al){ctx.font='bold '+size+'px monospace';ctx.textAlign=al||'center';ctx.fillStyle='#000';ctx.fillText(s,x+1,y+1);ctx.fillStyle=col;ctx.fillText(s,x,y)}
@@ -904,7 +906,7 @@ function drawMode(){modeT++;ctx.fillStyle='rgba(4,4,14,.66)';ctx.fillRect(0,0,VW
   const gap=14,cw=Math.min(250,Math.floor((VW-24-gap)/2)),chh=256,x0=Math.round((VW-cw*2-gap)/2),y0=40,C=CH[selI];
   txt('PILIH MODE',x0,25,'#fff',15,'left');txt(C.n+' · '+C.e.toUpperCase(),x0+cw*2+gap,23,C.c,9,'right');
   modeBox=[];const sb=survBest[0];
-  const info=[[PROG.done?'TAMAT · PILIH BAB':'BAB '+Math.min(6,PROG.c)+' · '+CHAP[Math.min(6,PROG.c)].t,PROG.done?'Mainkan ulang bab':'Kalahkan 20 musuh,',PROG.done?'mana saja (1 sampai 6).':'lalu bos '+BN[CHAP[Math.min(6,PROG.c)].b]+'.','BAB '+Math.min(6,PROG.c)+'/6'+(PROG.done?' · TAMAT':''),'TERBAIK '+best],
+  const info=[[PROG.done?'TAMAT · PILIH BAB':PROG.pro||PROG.c>1?'PILIH BAB · BAB '+Math.min(6,PROG.c)+' TERBUKA':'BAB '+Math.min(6,PROG.c)+' · '+CHAP[Math.min(6,PROG.c)].t,PROG.done?'Mainkan ulang bab':'Kalahkan 20 musuh,',PROG.done?'mana saja (1 sampai 6).':'lalu bos '+BN[CHAP[Math.min(6,PROG.c)].b]+'.','BAB '+Math.min(6,PROG.c)+'/6'+(PROG.done?' · TAMAT':''),'TERBAIK '+best],
               ['GELOMBANG TANPA AKHIR','Bos tiap 5 gelombang,','musuh elite makin banyak.','PAPAN SKOR 5 BESAR',sb?'REKOR '+sb.s+' · GEL. '+sb.w:'REKOR: BELUM ADA']];
   for(let i=0;i<2;i++){const M=MODES[i],on=i===modeI,x=x0+i*(cw+gap),y=y0-(on?4:0),cx=x+cw/2;modeBox.push([x,y0-4,cw,chh+4]);
     ctx.save();if(on){ctx.shadowColor=M.c;ctx.shadowBlur=10+Math.sin(modeT*.08)*5}
