@@ -27,26 +27,23 @@ Ciri yang mengikat (tulis persis seperti ini di prompt):
 - Petir / Cheetah: spiky swept-back black hair, black coat with purple trim and sash, chest emblem: roaring spotted cheetah head with purple eyes and purple lightning, purple battle axe with lightning patterns
 Semua: same body template, black trousers, black boots with colored wraps, same height.
 
-## Lembar gerakan (diubah 18 Des sore: 8 lembar, maks 6 frame per gambar)
+## Lembar per tokoh (diubah 18 Des sore: 18 lembar)
 
-Prompt lengkap siap salin per tokoh ada di artifact "Prompt gerakan pendekar" (sumber: ciri v3 di atas).
-Lampiran ChatGPT: `pakem/lampiran/*.png` (potongan pakem v3 di latar hijau). Satu chat per tokoh.
-Alasan maks 6 frame: frame lebih besar dan lebih konsisten daripada 8 frame dalam satu gambar.
+Prompt lengkap siap salin: artifact "Prompt gerakan pendekar" (sumber `tools/prompt/prompt-pendekar.html`, gambar mini diisi saat dibuat).
+Lampiran ChatGPT: `pakem/lampiran/*.png`. Satu chat per tokoh. Maks 8 frame (lari), lainnya 6.
 
-| # | Lembar | Frame | Gerakan |
-|---|--------|-------|---------|
-| A | Lari | 6 | lari |
-| B | Serang 1 | 4 | serang 1 |
-| C | Serang 2 | 4 | serang 2 |
-| D | Serang 3 | 6 | serang pamungkas |
-| E | Lompat | 6 | ancang, naik/puncak, jatuh, mendarat |
-| F | Serangan udara | 6 | tebas putar udara, tukik, hantam mendarat |
-| G | Jurus | 6 | jurus elemen (pose saja, efek dari game) |
-| H | Terkena & dash | 3+3 | terkena, dash |
+Gerakan (latar hijau): A Lari 8 · B Serang 1 · C Serang 2 · D Serang 3 · E Lompat · F Serangan udara · G Dash khas · H Terkena & bangkit · I Kalah & menang.
+Efek: FX1 jejak serangan · FX2 hantaman tanah · FX3 percikan kena · FX4 jejak dash · FX5 aura tenaga.
+Latar efek: api, udara, petir = hitam (digambar aditif); air, tanah, kayu = magenta #FF00FF (dibuang seperti hijau).
+Jurus pamungkas: U0 pose pendekar + U1–U3 efek hewan.
+- Naga: TOMBAK NAGA MEMBARA — naga api melilit tombak, tombak dilempar jadi naga terbang mendatar, barisan tiang api
+- Beruang: GOLOK GLETSER BERUANG — golok es raksasa berpelindung kepala beruang jatuh dari langit, cincin duri es, pecah jadi serpihan
+- Singa: AUMAN SINGA BUMI — singa batu bangkit dari tanah, menerkam, auman memunculkan pilar batu + gempa
+- Pegasus: HUJAN BULU PEGASUS — pegasus angin di langit, kepakan sayap jadi hujan panah bulu
+- Kera: SERIBU KERA RIMBA — roh kera daun bergantian menghantam, akar berduri menjerat
+- Cheetah: KILAT CHEETAH SERIBU SAYATAN — cheetah petir zig-zag mencakar, lalu sambaran petir ke tiap musuh
 
-Pose diam: dari pakem, dianimasikan bernapas lewat kode (cutout). Cutout hanya untuk gerak kecil;
-gerak besar tetap frame gambar karena cutout terlihat kaku seperti wayang.
-Efek jurus (fx_*) tetap memakai gambar lama dulu.
+Pose diam: dari pakem, napas lewat kode (cutout). Gerak besar tetap frame gambar.
 
 ## Status
 
@@ -59,8 +56,11 @@ Efek jurus (fx_*) tetap memakai gambar lama dulu.
 | D Serang 3 | belum | belum | belum | belum | belum | belum |
 | E Lompat | belum | belum | belum | belum | belum | belum |
 | F Serangan udara | belum | belum | belum | belum | belum | belum |
-| G Jurus | belum | belum | belum | belum | belum | belum |
-| H Terkena & dash | belum | belum | belum | belum | belum | belum |
+| G Dash khas | belum | belum | belum | belum | belum | belum |
+| H Terkena & bangkit | belum | belum | belum | belum | belum | belum |
+| I Kalah & menang | belum | belum | belum | belum | belum | belum |
+| FX1–FX5 Efek | belum | belum | belum | belum | belum | belum |
+| U0–U3 Jurus | belum | belum | belum | belum | belum | belum |
 
 ## Kekhasan per tokoh (18 Des) — selesai, pakem v3
 

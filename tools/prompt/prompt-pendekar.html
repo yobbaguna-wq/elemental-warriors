@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt gerakan pendekar</title>
+<meta name="claude:search" content="Kumpulan prompt ChatGPT untuk menggambar lembar sprite gerakan, efek, dan jurus pamungkas enam pendekar game piksel Elemental Warriors. Pilih tokoh, lihat referensinya, lalu salin prompt tiap lembar dengan satu tombol. Gaya gelap ala game arkade 16-bit.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14121a;--card:#1f1c28;--ink:#f1eef7;--mut:#a9a3b8;--ac:#ff5a2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.4}
+.w{max-width:900px;margin:auto;padding:16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style></head><body>
+<style>
+header{background:var(--ac);color:#14121a}
+header h1{font-size:18px;margin:0 0 6px}header p{margin:0;font-size:15px}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:900px;margin:auto}
+#tabs button{flex:none;background:var(--card);color:var(--ink);padding:0 14px;border:2px solid transparent}
+#tabs button[aria-selected=true]{border-color:var(--ac);color:var(--ac)}
+</style>
+<header><div class="w"><h1>Prompt gerakan pendekar</h1><p>Pakem v3 · 18 lembar per tokoh: 9 gerakan, 5 efek, 4 jurus pamungkas</p></div></header>
+<nav id="tabs" role="tablist"></nav>
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.hero img{height:200px;image-rendering:pixelated;background:#00ff00;border-radius:12px;padding:8px}
+.hero h2{font-size:15px;color:var(--ac);margin:0 0 8px}
+.hero ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{height:170px;justify-self:start}}
+.ult{border-left:4px solid var(--ac);padding:10px 14px;margin-top:18px;background:var(--card);border-radius:0 12px 12px 0}
+.ult b{color:var(--ac)}.ult p{margin:4px 0 0;color:var(--mut);font-size:15px}
+h2.g{font-size:13px;margin:30px 0 0;color:var(--ac)}.gn{color:var(--mut);font-size:14px;margin:6px 0 0}
+.c{background:var(--card);border-radius:14px;padding:14px;margin-top:14px}
+.c .t{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.c h3{margin:0;font-size:17px}.c h3 span{color:var(--mut);font-weight:400;font-size:14px}
+.c button{background:var(--ac);color:#14121a;font-weight:600;padding:0 18px}
+.c pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--mut);margin:10px 0 0;max-height:7.5em;overflow:hidden}
+.c pre.o{max-height:none}
+.c .m{background:none;color:var(--mut);min-height:36px;padding:0;font-size:14px;text-decoration:underline}
+</style>
+<main class="w" id="main"></main>
+<script>
+{
+const TH=__THUMBS__;
+const PRE=n=>`16-bit pixel art sprite sheet for a 90s arcade side-scrolling action game, same pixel style as the attached reference image. The character must be exactly the one in the reference: same face, hair, outfit details, colors, proportions and weapon size. Wide landscape image with ONE single horizontal row of exactly ${n} frames, evenly spaced, frames not touching or overlapping. Side view facing RIGHT. Full body visible in every frame (from hair to boots, the whole weapon inside the frame). Same character height in every frame; feet on the same ground line unless the pose is airborne. Smooth in-between poses so the animation flows. Plain solid pure green background (#00FF00). No ground, no shadow, no motion lines, no magic effects, no glow, no text, no numbers, no frame borders.`;
+const BG={glow:'plain solid pure black (#000000); the effect is made only of bright glowing colors (the game blends it additively, so nothing in it may be dark)',solid:'plain solid pure magenta (#FF00FF); no magenta or pink anywhere in the effect itself'};
+const FPRE=(n,t,o)=>`16-bit pixel art visual effect sprite sheet for a 90s arcade side-scrolling action game, matching the pixel style of the attached reference image. Do NOT draw the character from the reference, only the effect. Wide landscape image with ONE single horizontal row of exactly ${n} frames, evenly spaced, frames not touching, each effect centered in its own frame${o?', oriented for an attack going to the RIGHT':''}. Element look: ${t.fx}. Background: ${BG[t.bg]}. No people, no text, no numbers, no frame borders.`;
+const T=[
+{id:'api-naga',nm:'Api · Naga',f:'1-api-naga.png',ac:'#ff5a2a',w:'spear',bg:'glow',fx:'orange, yellow and red flames with a white-hot core, embers and sparks',
+ c:'short neat black hair, long red headband with two long flowing tails, golden dragon-scale shoulder guards shaped like dragon heads on both shoulders, black coat with orange-red trim and red sash, coat hem shaped like orange-yellow flames, chest emblem: red-gold Chinese dragon head, red bracers, dark brown boots with gold wraps, long spear with steel tip and red tassel',
+ k:'red headband tails, dragon shoulder guards on BOTH shoulders, flame-shaped coat hem, red tassel on the spear',
+ dash:'a low flying spear lunge: crouched wind-up, explosive forward lunge with the spear thrust straight ahead and the body almost horizontal, holding the thrust, skidding stop with sparks of motion in the cloth, recover',
+ un:'TOMBAK NAGA MEMBARA',ud:'Tombak diangkat ke langit, naga api melilit naik di sepanjang tombak, lalu tombak dilempar: naga api terbang mendatar menembus seluruh layar dan meninggalkan barisan tiang api.',
+ sp:'1 firm stance, 2 crouch gathering power with the spear pulled back low, 3 thrusting the spear straight up to the sky with both hands, 4 holding it high (power coiling around it), 5 leaning back and hurling the spear forward with the whole body, 6 follow-through pose with the throwing arm extended forward and empty hands',
+ u:[['U1 · Naga melilit tombak','a fiery Chinese dragon made of flames spiraling upward around a vertical spear, coiling from the bottom to the top over the frames, growing larger and brighter; tall frames'],
+    ['U2 · Naga terbang','the flame dragon flying horizontally to the RIGHT, head forward with jaws wide open and a spear tip glowing in its mouth, long serpentine body trailing in a wave, a looping flight cycle'],
+    ['U3 · Tiang api','one pillar of fire erupting from the ground: small burst, rising, full blazing pillar, peak, breaking apart, fading embers']]},
+{id:'air-beruang',nm:'Air · Beruang',f:'2-air-beruang.png',ac:'#3fb6ff',w:'golok',bg:'solid',fx:'icy blue, cyan and white ice crystals, frost, snow and sharp ice shards',
+ c:'messy shoulder-length dark blue-black hair, thick white fur collar, bear-claw necklace, dark navy coat with icy blue trim and light blue sash, jagged ice crystal shards on the left forearm and shoulder, chest emblem: white polar bear head, navy boots with blue wraps, curved glowing icy-blue golok',
+ k:'white fur collar, ice crystal shards on the arm, white bear emblem, icy-blue golok',
+ dash:'a sliding ice dash: crouched wind-up, low forward slide on one bent leg as if skating on ice with the golok held back ready, a quick horizontal slash at the end of the slide, skidding stop, recover',
+ un:'GOLOK GLETSER BERUANG',ud:'Golok ditancapkan, langit membeku, lalu golok es raksasa (gletser) dengan pelindung berbentuk kepala beruang kutub mengaum jatuh dari langit, menancap di tengah, menyemburkan cincin duri es ke dua arah, lalu pecah jadi hujan serpihan.',
+ sp:'1 firm stance, 2 stabbing the golok point-down into the ground with both hands, 3 kneeling on one knee holding the golok hilt, 4 raising the free hand high to the sky as if calling, 5 standing up and looking up at the sky, 6 bracing pose with the golok pulled out and held ready',
+ u:[['U1 · Golok gletser jatuh','a colossal falling ice golok (a glacier blade) coming down point-first from the top edge to the bottom edge over the frames; its crossguard is carved as a roaring polar bear head with glowing blue eyes; frost and snow trailing behind; tall frames'],
+    ['U2 · Tancap & duri es','the giant ice golok stabbed upright in the ground, a ring of jagged ice spikes bursting outward to both sides and growing, the bear head guard roaring with frost breath; tall frames'],
+    ['U3 · Pecah jadi serpihan','the giant ice golok cracking, the polar bear head breaking last, shattering into many falling ice shards and snow, fading to sparkles; tall frames']]},
+{id:'tanah-singa',nm:'Tanah · Singa',f:'3-tanah-singa.png',ac:'#f2b632',w:'hammer',bg:'solid',fx:'brown and grey rock chunks, cracked earth, dust clouds and golden sparks',
+ c:'short spiky black hair, large brown stone shoulder pads each topped with a golden lion head, black coat with gold trim and gold sash, wide gold belt with round studs, heavy gold-banded bracers, chest emblem: golden lion head with full mane, gold boot wraps, large warhammer with a brown barrel-shaped head set exactly perpendicular to the handle and gold bands at both ends',
+ k:'golden lion heads on BOTH shoulders, wide studded gold belt, barrel hammer head perpendicular to the handle',
+ dash:'a charging bull rush: crouched wind-up, heavy forward charge with the hammer head held forward low near the ground, plowing forward, slamming to a stop with the hammer head hitting the ground, recover',
+ un:'AUMAN SINGA BUMI',ud:'Palu dihantamkan, tanah retak, singa raksasa dari batu dengan mata emas bangkit dari dalam bumi, menerkam ke depan, lalu mengaum hingga barisan pilar batu mencuat dan gempa mengguncang semua musuh di tanah.',
+ sp:'1 firm stance, 2 lifting the hammer high over the head with both hands, 3 jumping slightly with the hammer at its highest, 4 slamming the hammer down into the ground, 5 staying crouched over the hammer as the ground shakes, 6 rising up with the head thrown back in a mighty roar',
+ u:[['U1 · Singa batu bangkit','ground cracking open and a giant lion made of brown stone, with glowing golden eyes and a mane of jagged rocks, bursting up out of the earth, rubble falling off'],
+    ['U2 · Singa menerkam','the giant stone lion charging and pouncing to the RIGHT, front claws forward, mouth open, rocks crumbling from its body as it moves'],
+    ['U3 · Pilar batu','a jagged rock pillar erupting from cracked ground: crack, burst, full tall pillar, peak with dust, crumbling, settling dust']]},
+{id:'udara-pegasus',nm:'Udara · Pegasus',f:'4-udara-pegasus.png',ac:'#e8e8f0',w:'bow',bg:'glow',fx:'white and pale cyan wind streaks, swirling air currents, glowing white feathers',
+ c:'long black hair in a high ponytail with long white ribbons, white feathered wings worn as a shoulder mantle, black coat with white and silver trim, white sash with two long white ribbon tails, brown leather archer bracers, chest emblem: white winged horse (pegasus), quiver of arrows on his back, black boots with silver wraps, white curved longbow',
+ k:'white feather wings on the shoulders, white hair ribbons, two long white sash ribbons, quiver on the back',
+ dash:'a gliding wind step: light crouch, gliding forward with feet barely off the ground and the cloth streaming behind, landing on one foot while instantly drawing the bow, a quick forward shot (no arrow in flight), recover',
+ un:'HUJAN BULU PEGASUS',ud:'Pendekar melompat dan memanah ke langit, pegasus angin raksasa muncul membentangkan sayap; tiap kepakan merontokkan bulu bercahaya yang berubah jadi hujan panah ke seluruh layar.',
+ sp:'1 firm stance, 2 crouching low to jump, 3 leaping up drawing the bow aimed straight up at the sky, 4 at the top releasing the arrow straight up (no arrow in flight), 5 landing on one knee, 6 kneeling pose with the bow raised high',
+ u:[['U1 · Pegasus muncul','a huge luminous pegasus made of white wind and clouds appearing in the sky, forming from swirling air and then spreading enormous wings wide; wide frames'],
+    ['U2 · Kepak sayap','the wind pegasus hovering and flapping its huge wings in a loop (wings up, middle, down), shedding glowing white feathers that drift down; wide frames'],
+    ['U3 · Panah bulu jatuh','one glowing feather turning into an arrow of light that falls diagonally down and hits the ground with a small wind burst and scattering feathers']]},
+{id:'kayu-kera',nm:'Kayu · Kera',f:'5-kayu-kera.png',ac:'#8fd13a',w:'staff',bg:'solid',fx:'green leaves, twisting vines, wooden roots and lime-green sparkles',
+ c:'spiky reddish-brown hair, golden circlet with swirl ornaments on the forehead, green vines with leaves wrapped around both arms and the body, dark coat with lime-green trim and green sash, coat hem made of layered green leaves, chest emblem: green monkey head, olive boots with green wraps, long bamboo staff wrapped in vines with gold caps',
+ k:'golden circlet, vines with leaves on both arms, leaf-layered coat hem, vine-wrapped bamboo staff',
+ dash:'a pole-vault leap: running plant of the staff tip on the ground ahead, vaulting forward over it with the body in the air, swinging down, landing with a staff slam on the ground, recover',
+ un:'SERIBU KERA RIMBA',ud:'Tongkat diputar lalu ditancapkan, tiga roh kera dari daun dan sulur melompat keluar dan bergantian menghantamkan tongkat raksasa, lalu akar berduri mencuat dan menjerat musuh.',
+ sp:'1 firm stance, 2 spinning the staff overhead with one hand, 3 planting the staff upright in the ground, 4 crouching beside it with two fingers at the lips as if whistling, 5 standing and pointing the staff forward commanding the attack, 6 confident pose resting the staff on the shoulders',
+ u:[['U1 · Roh kera muncul','a burst of leaves and vines from which a small monkey spirit made of green leaves and vines pops out, landing in a crouch holding a vine staff'],
+    ['U2 · Kera menghantam','the leaf monkey spirit leaping high and slamming a giant vine-wrapped staff down to the RIGHT, then dissolving into leaves'],
+    ['U3 · Akar menjerat','thick wooden roots and thorny vines erupting from the ground and twisting upward around an empty space as if trapping someone, holding, then withering into falling leaves']]},
+{id:'petir-cheetah',nm:'Petir · Cheetah',f:'6-petir-cheetah.png',ac:'#c06bff',w:'axe',bg:'glow',fx:'violet, purple and white lightning bolts, electric sparks and crackling arcs',
+ c:'spiky swept-back black hair, large purple scarf wrapped around the neck with ends flowing behind, silver metal claw gauntlet on the left hand, black coat with purple trim and purple sash, coat hem with jagged lightning-bolt edges glowing violet, chest emblem: pink cheetah head, purple boots, purple battle axe with lightning pattern and a silver blade edge',
+ k:'purple scarf with flowing ends, silver claw gauntlet on the left hand, lightning-shaped coat hem, purple axe',
+ dash:'a blink dash: crouched sprinter start, ultra-fast low run pose with the body stretched like a cheetah, a claw swipe with the left gauntlet while passing, skidding stop low to the ground, recover',
+ un:'KILAT CHEETAH SERIBU SAYATAN',ud:'Pendekar lenyap dalam kilat, cheetah petir berlari zig-zag bolak-balik mencakar semua musuh berkali-kali, lalu pendekar muncul di udara dan menghantamkan kapak: petir menyambar setiap musuh.',
+ sp:'1 firm stance, 2 crouching very low like a sprinter with the axe pulled back, 3 a blurred forward lunge pose leaning far forward, 4 reappearing mid-leap with the axe raised high overhead, 5 slamming the axe straight down, 6 finishing pose crouched with the axe planted and the scarf settling',
+ u:[['U1 · Cheetah petir berlari','a cheetah made of violet lightning sprinting to the RIGHT at full speed, a looping gallop cycle with legs fully stretched, zigzag lightning trail behind'],
+    ['U2 · Cakaran kilat','three jagged purple-white claw slash marks of electricity appearing in an X-shaped flash, brightest, then crackling away'],
+    ['U3 · Sambaran petir','a vertical thunderbolt striking down from the top edge to the ground with a purple-white burst at the bottom, then fading sparks; tall frames']]}];
+const WN={spear:'spear',golok:'golok',hammer:'hammer',bow:'bow',staff:'staff',axe:'axe'};
+const RUN={spear:'spear held in the right hand, trailing low behind with the tip pointing back',golok:'golok held low in the right hand, blade pointing back',hammer:'hammer carried with both hands across the body, head up near the shoulder',bow:'bow held in the left hand, arms swinging naturally',staff:'staff held in the right hand, trailing diagonally behind',axe:'axe carried with both hands across the body, blade near the shoulder'};
+const A1={spear:'a fast straight forward thrust with the spear',golok:'a fast horizontal slash with the golok',hammer:'a heavy horizontal side swing with the hammer at waist height',bow:'a quick shot: nock arrow, draw, release (no arrow in flight), lower the bow',staff:'a fast straight forward jab with the end of the staff',axe:'a horizontal chop with the axe'};
+const A2={spear:'a wide horizontal sweep with the spear shaft',golok:'a rising diagonal slash from low to high',hammer:'a rising uppercut swing from near the ground upward',bow:'swinging the bow upward as a melee strike with the bow limb',staff:'a rising spinning swing from low to high',axe:'a rising diagonal chop from low to high'};
+const SL={spear:'frames 1–3: a long straight thrust streak with a burst at its tip (appear, brightest, fade); frames 4–6: a wide horizontal sweeping arc (appear, brightest, fade)',golok:'frames 1–3: a wide horizontal crescent slash arc (appear, brightest, fade); frames 4–6: a rising diagonal crescent slash arc from bottom-left to top-right (appear, brightest, fade)',hammer:'frames 1–3: a thick heavy horizontal swing arc (appear, brightest, fade); frames 4–6: a thick rising uppercut arc (appear, brightest, fade)',bow:'frames 1–3: a single arrow flying to the RIGHT wrapped in a spiral of wind, with a short glowing trail (3-frame loop); frames 4–6: a small wind burst where the arrow hits (appear, brightest, fade)',staff:'frames 1–3: a straight jab streak with a burst at its tip (appear, brightest, fade); frames 4–6: a full circular spinning arc rising upward (appear, brightest, fade)',axe:'frames 1–3: a wide horizontal chopping arc (appear, brightest, fade); frames 4–6: a rising diagonal chopping arc (appear, brightest, fade)'};
+const MV=[
+{nm:'A · Lari',g:'lari',n:8,a:t=>`Exactly 8 frames: one smooth looping run cycle (contact, down, passing, up, then the same on the other leg). Body leaning forward, long strides, coat tails, hair and cloth flowing back. Weapon: ${RUN[t.w]}.`},
+{nm:'B · Serang 1',g:'serang 1',n:6,a:t=>`Exactly 6 frames, first combo attack: 1 ready stance, 2 anticipation wind-up, 3 fast strike, 4 full extension, 5 follow-through, 6 recover to ready stance. The attack is ${A1[t.w]}.`},
+{nm:'C · Serang 2',g:'serang 2',n:6,a:t=>`Exactly 6 frames, second combo attack: 1 ready stance, 2 anticipation wind-up, 3 fast strike, 4 full extension, 5 follow-through, 6 recover to ready stance. The attack is ${A2[t.w]}.`},
+{nm:'D · Serang 3',g:'serang pamungkas',n:6,a:t=>t.w==='bow'?'Exactly 6 frames, finishing power shot: 1 quick step back, 2 drop to one knee, 3 draw the bow fully with a big arrow, 4 hold aim, 5 release with strong recoil (no arrow in flight), 6 stand back up to ready stance.':`Exactly 6 frames, finishing blow: 1 big wind-up, 2 small hop forward, 3 ${WN[t.w]} raised high overhead, 4 smashing down, 5 crouched impact pose with the ${WN[t.w]} hitting the ground line, 6 return to ready stance.`},
+{nm:'E · Lompat',g:'ancang, naik, puncak, jatuh, mendarat',n:6,a:t=>`Exactly 6 frames of a jump without attacking: 1 crouch before the jump, 2 take-off pushing up, 3 rising with knees tucked, 4 peak of the jump, 5 falling with legs extending down, 6 landing crouch. The ${WN[t.w]} is held ready.`},
+{nm:'F · Serangan udara',g:'tebas putar, tukik, hantam mendarat',n:6,a:t=>t.w==='bow'?'Exactly 6 frames, all airborne except the last: 1–3 a mid-air backflip while shooting downward-forward (no arrow in flight), 4 body tilting head-down aiming the bow down, 5 diving plunge with the bow pointed forward-down, 6 landing crouch with one hand touching the ground.':`Exactly 6 frames, all airborne except the last: 1–3 a full mid-air spinning ${WN[t.w]} slash (one 360° spin over 3 frames), 4 body tilting with the ${WN[t.w]} pointed down, 5 diving plunge straight down, 6 landing impact crouch with the ${WN[t.w]} striking the ground line.`},
+{nm:'G · Dash khas',g:'dash',n:6,a:t=>`Exactly 6 frames of a signature dash move: ${t.dash}.`},
+{nm:'H · Terkena & bangkit',g:'terkena ringan, terpental, bangkit',n:6,a:t=>`Exactly 6 frames: 1 light hit recoil with the head snapped back, 2 staggering back to stance; then a heavy hit: 3 flung backward off the feet, 4 lying flat on the back on the ground, 5 pushing up to one knee, 6 standing back up in ready stance. The ${WN[t.w]} stays in hand.`},
+{nm:'I · Kalah & menang',g:'tumbang, pose kemenangan',n:6,a:t=>`Exactly 6 frames: 1 exhausted, dropping to one knee, 2 collapsing forward, 3 lying face down defeated with the ${WN[t.w]} on the ground beside him; then victory: 4 standing up straight, 5 a stylish flourish spinning the ${WN[t.w]}, 6 heroic victory pose facing the viewer three-quarter, ${WN[t.w]} held proudly.`}];
+const FX=[
+{nm:'FX1 · Jejak serangan',g:'serang 1 & 2',n:6,o:1,a:t=>SL[t.w]+'.'},
+{nm:'FX2 · Hantaman tanah',g:'serang 3, tukik, mendarat',n:6,o:0,a:t=>'a ground impact burst for a heavy strike hitting the floor: 1 small flash at ground level, 2 burst spreading to both sides, 3 biggest with debris flying up, 4 debris falling, 5 settling, 6 last wisps. The burst sits on a flat ground line at the bottom of each frame.'},
+{nm:'FX3 · Percikan kena',g:'kena biasa & kritikal',n:6,o:1,a:t=>'hit sparks when an attack lands: frames 1–3 a small quick hit spark (appear, brightest, fade); frames 4–6 a big critical hit burst with radiating shards (appear, brightest, fade).'},
+{nm:'FX4 · Jejak dash',g:'dash',n:6,o:1,a:t=>'a horizontal dash trail left behind a fast-moving fighter going RIGHT: 1 start puff, 2 long streak, 3 longest streak with particles, 4 thinning, 5 breaking into particles, 6 last particles.'},
+{nm:'FX5 · Aura tenaga',g:'kumpul tenaga jurus & power-up',n:6,o:0,a:t=>'a looping power aura that would surround a standing fighter (empty space in the middle where the body goes): flames of energy rising from the ground around that space, frames 1–6 form a seamless loop; tall frames.'}];
+const UL=(t,i)=>({nm:t.u[i][0],g:'efek jurus',n:6,o:1,fx:1,a:()=>`Exactly 6 frames: ${t.u[i][1]}.`});
+const P=(t,s)=>s.fx?`${FPRE(s.n,t,s.o)}\n\nEffect: ${s.a(t)}`:`${PRE(s.n)}\n\nCharacter: ${t.c}.\nKeep these details identical in every frame: ${t.k}.\n\nAnimation: ${s.a(t)}`;
+const tabs=document.getElementById('tabs'),main=document.getElementById('main');
+let cur=0;try{cur=Math.max(0,T.findIndex(t=>t.id===location.hash.slice(1)))}catch(e){}
+let L=[];
+const card=(t,s,i)=>`<div class="c"><div class="t"><h3>${s.nm} <span>· ${s.n} frame · ${s.g}</span></h3><button data-s="${i}">Salin</button></div><pre id="p${i}">${P(t,s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre><button class="m" data-m="${i}">Lihat lengkap</button></div>`;
+function draw(){
+ const t=T[cur];document.documentElement.style.setProperty('--ac',t.ac);document.querySelector('header').style.background=t.ac;
+ const U0={nm:'U0 · Pose jurus',g:t.un.toLowerCase(),n:6,a:x=>`Exactly 6 frames of the ultimate move ${x.un}, POSE ONLY (the game adds the effects): ${x.sp}.`};
+ const gr=[['Gerakan','9 lembar, latar hijau. Pose diam tidak perlu digambar: diambil dari pakem dan digerakkan lewat kode.',MV],['Efek','5 lembar. Lampirkan gambar pendekar hanya sebagai acuan gaya; pendekar tidak ikut digambar.',FX.map(s=>({...s,fx:1}))],['Jurus pamungkas','4 lembar: pose pendekar, lalu 3 efek hewan.',[U0,UL(t,0),UL(t,1),UL(t,2)]]];
+ L=[];let h='';
+ for(const[g,d,ss]of gr){h+=`<h2 class="g">${g}</h2><p class="gn">${d}</p>`;for(const s of ss){h+=card(t,s,L.length);L.push(s)}}
+ tabs.innerHTML=T.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}">${x.nm}</button>`).join('');
+ main.innerHTML=`<section class="hero"><img src="${TH[t.f.replace('.png','')]}" alt="Referensi ${t.nm}"><div><h2>${t.nm}</h2><ol><li>Buka chat baru di ChatGPT.</li><li>Lampirkan <b>${t.f}</b> (latar hijau).</li><li>Salin prompt satu per satu, mulai dari A, di chat yang sama.</li><li>Kalau hasil mulai melenceng, buka chat baru dan lampirkan lagi.</li></ol></div></section><div class="ult"><b>${t.un}</b><p>${t.ud}</p></div>`+h;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;try{history.replaceState(null,'','#'+T[cur].id)}catch(_){location.hash=T[cur].id}draw();scrollTo(0,0)});
+main.addEventListener('click',async e=>{const b=e.target.closest('[data-s]'),m=e.target.closest('[data-m]');
+ if(m){const p=document.getElementById('p'+m.dataset.m);p.classList.toggle('o');m.textContent=p.classList.contains('o')?'Ringkas':'Lihat lengkap'}
+ if(b){const s=L[+b.dataset.s];let ok=true;try{await navigator.clipboard.writeText(P(T[cur],s))}catch(_){ok=false;const p=document.getElementById('p'+b.dataset.s);p.classList.add('o');const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r)}
+ b.textContent=ok?'Tersalin ✓':'Pilih & salin manual';setTimeout(()=>b.textContent='Salin',1800)}});
+addEventListener('hashchange',()=>{const i=T.findIndex(t=>t.id===location.hash.slice(1));if(i>=0&&i!==cur){cur=i;draw()}});
+draw();
+}
+</script></body></html>
