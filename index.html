@@ -937,7 +937,7 @@ function drawSel(){selT++;if(selI!==selL){selL=selI;selW=selT}ctx.fillStyle='rgb
   const gap=6,cw=Math.min(104,Math.floor((VW-16-gap*5)/6)),x0=Math.round((VW-(cw*6+gap*5))/2),y0=36,chh=290,ps=Math.min(92,cw-6),C=CH[selI];
   ctx.textAlign='left';ctx.font='bold 15px Pixelify,monospace';ctx.fillStyle='#000';ctx.fillText('PILIH PENDEKAR',x0+2,25);ctx.fillStyle='#fff';ctx.fillText('PILIH PENDEKAR',x0,23);
   ctx.textAlign='right';ctx.font='bold 9px Pixelify,monospace';ctx.fillStyle='#9a9ab8';ctx.fillText('BISA DIMAINKAN '+CH.filter(c=>c.open).length+'/6',x0+cw*6+gap*5,23);
-  selBox=[];
+  selBox=[];let fireAt=null;
   for(let i=0;i<6;i++){const ch=CH[i],on=i===selI,x=x0+i*(cw+gap),y=y0-(on?4:0),cx=x+cw/2;selBox.push([x,y0-4,cw,chh+4]);
     ctx.save();if(on){ctx.shadowColor=ch.c;ctx.shadowBlur=12}
     const g=ctx.createLinearGradient(0,y,0,y+chh);g.addColorStop(0,on?'rgba(20,24,44,.95)':'rgba(12,12,20,.9)');g.addColorStop(1,on?ch.c+'55':'rgba(20,20,28,.9)');ctx.fillStyle=g;ctx.fillRect(x,y,cw,chh);ctx.restore();
@@ -952,7 +952,8 @@ function drawSel(){selT++;if(selI!==selL){selL=selI;selW=selT}ctx.fillStyle='rgb
       if(!selNew(i,1,cx,fy,x,y,cw,chh))dS('b'+i+'_'+(Math.floor(selT/11)%6),cx,fy)}
     else if(!selNew(i,0,cx,fy,x,y,cw,chh)){ctx.globalAlpha=.8;dS('b'+i+'_0',cx,fy);ctx.globalAlpha=1}
     if(!ch.open){if(!on){ctx.fillStyle='rgba(0,0,8,.38)';ctx.fillRect(x+2,y+2,cw-4,chh-4)}lock(x+cw-14,y+17)}
-    ctx.textAlign='center';ctx.font='bold '+(cw<90?8:9)+'px Pixelify,monospace';ctx.fillStyle='#000';ctx.fillText(ch.n,cx+1,y+chh-8);ctx.fillStyle=on?'#fff':(ch.open?'#bbb':'#666');ctx.fillText(ch.n,cx,y+chh-9);if(on)selFire(x,y,cw,chh,selT-selW,i)}
+    ctx.textAlign='center';ctx.font='bold '+(cw<90?8:9)+'px Pixelify,monospace';ctx.fillStyle='#000';ctx.fillText(ch.n,cx+1,y+chh-8);ctx.fillStyle=on?'#fff':(ch.open?'#bbb':'#666');ctx.fillText(ch.n,cx,y+chh-9);if(on)fireAt=[x,y,cw,chh,selT-selW,i]}
+  if(fireAt)selFire(...fireAt);// efek bingkai di atas kartu tetangga
   ctx.globalAlpha=1;ctx.textAlign='left';ctx.font='bold 15px Pixelify,monospace';ctx.fillStyle='#000';ctx.fillText('PILIH PENDEKAR',x0+2,25);ctx.fillStyle='#fff';ctx.fillText('PILIH PENDEKAR',x0,23);// judul di atas api
   // percikan elemen
   const sx=x0+selI*(cw+gap);if(selT%5===0)selSp.push({x:sx+6+R()*(cw-12),y:y0+chh-30,v:.5+R()*.8,l:60});
@@ -1083,7 +1084,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 47';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Pixelify,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 48';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Pixelify,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
