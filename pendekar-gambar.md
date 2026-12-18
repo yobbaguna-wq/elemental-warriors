@@ -62,9 +62,13 @@ Efek jurus (fx_*) tetap memakai gambar lama dulu.
 | E Jurus & terkena | belum | belum | belum | belum | belum | belum |
 | F Dash | belum | belum | belum | belum | belum | belum |
 
-## Kekhasan per tokoh (18 Des, sedang dikerjakan)
+## Kekhasan per tokoh (18 Des) — selesai, pakem v3
 
-Pakem v2 (`pakem/lembar-induk.png`) seragam, hanya Beruang yang punya ciri tambahan (kerah bulu).
+Pakem v3 (`pakem/lembar-induk.png`, 18 Des sore) memuat kekhasan di bawah. v2 disimpan di `pakem/lembar-induk-v2.png`.
+Selisih dari rencana: syal Cheetah polos tanpa totol; daun Kera menutup lengan, badan & rok (bukan hanya lengan bawah).
+Saat membuat lembar gerakan, ciri berikut paling rawan berubah antar-frame, jadi sebut eksplisit di prompt: lidah api ujung jubah Naga, kristal es lengan Beruang, kepala singa di kedua bahu, sayap bahu + 2 pita Pegasus, daun Kera, gerigi petir + cakar kiri Cheetah.
+
+Pakem v2 seragam, hanya Beruang yang punya ciri tambahan (kerah bulu).
 Tiap tokoh diberi satu ciri siluet (kepala/bahu/pinggang) + satu ciri kecil, supaya tetap dikenali di ukuran 100 px.
 - Naga: pelindung bahu sisik naga merah-emas, ikat kepala merah berekor panjang, ujung jubah berpola lidah api
 - Beruang: kerah bulu (tetap), sarung tangan berlapis es, kalung cakar beruang
