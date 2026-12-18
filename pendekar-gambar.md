@@ -37,7 +37,7 @@ Efek: FX1 jejak serangan · FX2 hantaman tanah · FX3 percikan kena · FX4 jejak
 Latar efek: api, udara, petir = hitam (digambar aditif); air, tanah, kayu = magenta #FF00FF (dibuang seperti hijau).
 Jurus pamungkas: U0 pose pendekar + U1–U3 efek hewan.
 - Naga: TOMBAK NAGA MEMBARA — naga api melilit tombak, tombak dilempar jadi naga terbang mendatar, barisan tiang api
-- Beruang: GOLOK GLETSER BERUANG — golok es raksasa berpelindung kepala beruang jatuh dari langit, cincin duri es, pecah jadi serpihan
+- Beruang: TEBASAN GOLOK GLETSER — golok tumbuh jadi golok es raksasa berpelindung kepala beruang, ditebaskan ke depan dalam lengkungan besar, menghantam tanah: deretan duri es ke depan + awan beku (bukan jatuh dari langit)
 - Singa: AUMAN SINGA BUMI — singa batu bangkit dari tanah, menerkam, auman memunculkan pilar batu + gempa
 - Pegasus: HUJAN BULU PEGASUS — pegasus angin di langit, kepakan sayap jadi hujan panah bulu
 - Kera: SERIBU KERA RIMBA — roh kera daun bergantian menghantam, akar berduri menjerat
