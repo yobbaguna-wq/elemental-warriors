@@ -11,25 +11,25 @@ menyamakan tinggi & garis kaki, dan mengunci warna ke palet lembar induk.
 - Bentuk tubuh & baju beda-beda (Singa berzirah tebal, Beruang lebih ramping, jubah Pegasus berubah-ubah)
 - Ukuran senjata tidak seimbang (palu & kapak terlalu besar)
 
-## Langkah 0: lembar induk (1 gambar untuk keenamnya)
+## PAKEM (dikunci 18 Des 2026, jangan diubah)
 
-Lampirkan referensi-pendekar.png. Hasil ini menjadi referensi semua gambar berikutnya.
+Lembar induk: `pakem/lembar-induk.png`. Potongan per tokoh (latar transparan) untuk dilampirkan di ChatGPT:
+`pakem/1-api-naga.png`, `2-air-beruang`, `3-tanah-singa`, `4-udara-pegasus`, `5-kayu-kera`, `6-petir-cheetah`.
+Palet 32 warna per tokoh: `pakem/palet.json` (semua gambar baru dikunci ke palet ini).
+Tinggi pakem ±466 px di lembar induk = 100 px di game, satu skala yang sama untuk keenamnya.
 
-```
-16-bit pixel art character lineup for a 90s arcade side-scrolling action game, ancient Chinese wuxia fantasy. Six young male warriors standing in one row from left to right, evenly spaced, all in the SAME idle pose: side view facing RIGHT, three-quarter combat-ready stance, knees slightly bent, weapon held ready in front, arms clearly separated from the body.
-All six share exactly the same body template: same height, same slim athletic build, same head size and face shape (about 20 years old), same outfit cut: black long-sleeved wuxia coat with high collar, waist sash, coat tails split and falling to the knees, black trousers, black boots with wrapped shins. Only the trim color, chest emblem, hair and weapon differ. Weapons are similar in overall size, no taller than the warrior.
-1. Fire: red trim and sash, red dragon emblem, short neat black hair, long red spear with red tassel.
-2. Water: icy blue trim and sash, white fur collar, polar bear emblem, messy shoulder-length black hair, curved icy blue golok sword.
-3. Earth: gold trim and sash, golden lion emblem, short black hair swept back with spiky top, golden lion-head warhammer with a long handle.
-4. Wind: white and silver trim and sash, pegasus emblem, long black hair in a high ponytail with a white ribbon, white longbow, quiver on his back.
-5. Wood: green trim and sash, monkey emblem, messy spiky black hair, long wooden staff wrapped in green vines.
-6. Lightning: purple trim and sash, cheetah emblem, spiky swept-back black hair, purple battle axe with lightning patterns.
-Crisp pixels, limited palette, consistent lighting from the upper left. Plain solid pure green background (#00FF00), no shadow, no text, no labels.
-```
+Ciri yang mengikat (tulis persis seperti ini di prompt):
+- Api / Naga: short neat black hair, black coat with orange-red trim and sash, red dragon emblem on the chest, long spear with orange-red tassel
+- Air / Beruang: messy shoulder-length dark blue-black hair, dark navy coat with icy blue trim and sash, white fur collar, light blue polar bear emblem, curved glowing icy blue golok
+- Tanah / Singa: short spiky black hair swept back, black coat with gold trim and sash, golden lion emblem, large golden lion-head warhammer
+- Udara / Pegasus: long black hair in a high ponytail with long white ribbons, black coat with white and silver trim and sash, white pegasus emblem, quiver of arrows on his back, white curved longbow
+- Kayu / Kera: spiky reddish-brown hair and light stubble, black coat with lime-green trim and sash, green monkey emblem, long bamboo staff wrapped in vines with leaves
+- Petir / Cheetah: spiky swept-back black hair, black coat with purple trim and sash, purple cheetah emblem, purple battle axe with lightning patterns
+Semua: same body template, black trousers, black boots with colored wraps, same height.
 
 ## Langkah 1–6: per pendekar (6 gambar tiap pendekar)
 
-Lampirkan potongan tokoh dari lembar induk (Claude yang menyiapkan). Ganti [TOKOH] dengan baris tokohnya di atas.
+Lampirkan potongan tokoh dari folder pakem/. Ganti [TOKOH] dengan ciri pengikat tokohnya di atas.
 Awalan setiap prompt:
 
 ```
@@ -54,7 +54,7 @@ Efek jurus (fx_*) tetap memakai gambar lama dulu.
 
 | Gambar | Api | Air | Tanah | Udara | Kayu | Petir |
 |---|---|---|---|---|---|---|
-| Lembar induk | belum | belum | belum | belum | belum | belum |
+| Lembar induk | PAKEM | PAKEM | PAKEM | PAKEM | PAKEM | PAKEM |
 | A Lari | belum | belum | belum | belum | belum | belum |
 | B Serang 1+2 | belum | belum | belum | belum | belum | belum |
 | C Serang 3 | belum | belum | belum | belum | belum | belum |
