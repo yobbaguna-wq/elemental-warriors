@@ -1,4 +1,4 @@
-const CACHE = 'ew-v56';
+const CACHE = 'ew-v57';
 // aset game (nama file berisi sidik isi) disimpan di cache tetap; rilis baru hanya mengunduh file yang berubah
 const ACACHE = 'ew-aset';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
