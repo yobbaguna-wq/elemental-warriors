@@ -13,18 +13,18 @@ menyamakan tinggi & garis kaki, dan mengunci warna ke palet lembar induk.
 
 ## PAKEM (dikunci 18 Des 2026, jangan diubah)
 
-Lembar induk: `pakem/lembar-induk.png` (sudah diperbaiki Claude: lambang naga & beruang digambar ulang sebagai kepala, kepala palu singa dibuat lurus tegak lurus gagang; versi asli ChatGPT di `pakem/lembar-induk-asli.png`). Potong ulang dengan `python3 tools/pakem_potong.py`. Potongan per tokoh (latar transparan) untuk dilampirkan di ChatGPT:
+Lembar induk: `pakem/lembar-induk.png` (sudah diperbaiki Claude: lambang naga & beruang digambar ulang sebagai kepala, kepala palu singa dibuat lurus tegak lurus gagang; versi asli ChatGPT di `pakem/lembar-induk-asli.png`). Lambang dada (18 Des) diganti dengan gambar pengguna di `pakem/lambang/`, dipasang lewat `python3 tools/pakem_lambang.py`. Potong ulang dengan `python3 tools/pakem_potong.py`. Potongan per tokoh (latar transparan) untuk dilampirkan di ChatGPT:
 `pakem/1-api-naga.png`, `2-air-beruang`, `3-tanah-singa`, `4-udara-pegasus`, `5-kayu-kera`, `6-petir-cheetah`.
 Palet 32 warna per tokoh: `pakem/palet.json` (semua gambar baru dikunci ke palet ini).
 Tinggi pakem ±466 px di lembar induk = 100 px di game, satu skala yang sama untuk keenamnya.
 
 Ciri yang mengikat (tulis persis seperti ini di prompt):
-- Api / Naga: short neat black hair, black coat with orange-red trim and sash, red dragon head emblem (side view, open jaws, swept-back horns) on the chest, long spear with orange-red tassel
-- Air / Beruang: messy shoulder-length dark blue-black hair, dark navy coat with icy blue trim and sash, white fur collar, light blue polar bear head emblem (front view), curved glowing icy blue golok
-- Tanah / Singa: short spiky black hair swept back, black coat with gold trim and sash, golden lion emblem, large golden warhammer with a straight barrel-shaped head set exactly perpendicular to the handle, lion face on its side, gold bands at both ends
-- Udara / Pegasus: long black hair in a high ponytail with long white ribbons, black coat with white and silver trim and sash, white pegasus emblem, quiver of arrows on his back, white curved longbow
-- Kayu / Kera: spiky reddish-brown hair and light stubble, black coat with lime-green trim and sash, green monkey emblem, long bamboo staff wrapped in vines with leaves
-- Petir / Cheetah: spiky swept-back black hair, black coat with purple trim and sash, purple cheetah emblem, purple battle axe with lightning patterns
+- Api / Naga: short neat black hair, black coat with orange-red trim and sash, chest emblem: fiery red-gold Chinese dragon head in profile with flowing flame mane, long spear with orange-red tassel
+- Air / Beruang: messy shoulder-length dark blue-black hair, dark navy coat with icy blue trim and sash, white fur collar, chest emblem: roaring white polar bear head with a blue outline, curved glowing icy blue golok
+- Tanah / Singa: short spiky black hair swept back, black coat with gold trim and sash, chest emblem: roaring golden lion head with a full mane, large golden warhammer with a straight barrel-shaped head set exactly perpendicular to the handle, lion face on its side, gold bands at both ends
+- Udara / Pegasus: long black hair in a high ponytail with long white ribbons, black coat with white and silver trim and sash, chest emblem: white winged horse head (pegasus) in profile, quiver of arrows on his back, white curved longbow
+- Kayu / Kera: spiky reddish-brown hair and light stubble, black coat with lime-green trim and sash, chest emblem: roaring brown monkey king head with a golden headband framed by green vines, long bamboo staff wrapped in vines with leaves
+- Petir / Cheetah: spiky swept-back black hair, black coat with purple trim and sash, chest emblem: roaring spotted cheetah head with purple eyes and purple lightning, purple battle axe with lightning patterns
 Semua: same body template, black trousers, black boots with colored wraps, same height.
 
 ## Langkah 1–6: per pendekar (6 gambar tiap pendekar)
