@@ -340,21 +340,21 @@ const axR=u=>u.t<14?40+u.t*5:u.t<50?110+(u.t-14)*2.6:Math.max(30,204-(u.t-50)*11
 const STORY={
  // prolog: panel komik. K = panel {r:[x,y,w,h] pecahan halaman, bg:latar, sky:warna langit, a:[[sprite,anim,x,y,skala,hadap,frame]], say:[pembicara,teks], cap:keterangan, fx, ln:garis efek, nw:halaman baru}
  pro:[
-  ['K',{nw:1,r:[0,0,1,.47],sky:'#2a1a5a',bg:'temple',ln:'glow',cap:'SERATUS TAHUN LALU...',a:[[0,'idle',.18,.97,.88,1],[2,'idle',.31,.97,.88,1],[3,'idle',.44,.97,.88,1],[1,'idle',.57,.97,.88,-1],[4,'idle',.7,.97,.88,-1],[5,'idle',.83,.97,.88,-1]]},'Enam pendekar elemen berdiri di puncak Kuil Langit. Api, Air, Tanah, Angin, Kayu, dan Petir.'],
-  ['K',{r:[0,.53,.56,.47],sky:'#0c2a1a',bg:'f_undead',ln:'speed',a:[['raja','hurt',.55,1.02,.72,-1]],fx:[['fx','ring',.55,.45,1.1]]},'Dengan Segel Langit, mereka mengurung Raja Undead jauh di bawah bumi.'],
-  ['K',{r:[.6,.53,.4,.47],sky:'#081a10',bg:'f_undead',shout:1,a:[['raja','idle',.5,1.02,.5,-1]],say:['raja','Segel ini tidak akan bertahan selamanya...!']}],
-  ['K',{nw:1,r:[0,0,.48,.47],sky:'#5aa0e0',bg:'f_kayu',cap:'Seratus tahun berlalu dalam damai.',a:[[4,'idle',.35,.97,.82,1],[3,'idle',.62,.97,.82,-1]]},'Hutan tumbuh, sungai mengalir, dan anak-anak tidak lagi mengenal nama Raja Undead.'],
-  ['K',{r:[.52,0,.48,.47],sky:'#3a0a5a',bg:'sky',ln:'moon',cap:'Hingga malam itu.'},'Malam Bulan Ungu. Bulan berdarah ungu, dan bumi mulai berdetak.'],
-  ['K',{r:[0,.53,1,.47],sky:'#200830',bg:'f_undead',ln:'speed',shout:1,a:[['skel','walk',.15,.98,.42,1],['zomb','walk',.28,.98,.42,1],['boss','smash',.55,1.02,.45,-1,3],['skel','walk',.82,.98,.42,-1],['zomb','walk',.93,.98,.42,-1]],say:['boss','BANGKITLAH, PASUKANKU! SEGEL TELAH RETAK!']}],
-  ['K',{nw:1,r:[0,0,.36,1],sky:'#3a0a08',bg:'f_api',ln:'speed',a:[[0,'atk1',.5,.9,.72,1,3],['skel','hurt',.85,.9,.5,-1]],cap:'Para pendekar bertarung sepanjang malam.'},'Naga Api membakar ratusan tengkorak. Tapi untuk setiap yang jatuh, sepuluh bangkit lagi.'],
-  ['K',{r:[.4,0,.6,.47],sky:'#3a2a08',bg:'f_tanah',ln:'speed',a:[[2,'atk3',.3,.99,.85,1,3],['skel','walk',.62,.97,.42,-1],['zomb','walk',.76,.97,.42,-1],['skel','walk',.9,.97,.42,-1]],say:[2,'Pergi! Akan kutahan mereka di sini!']}],
-  ['K',{r:[.4,.53,.6,.47],sky:'#1a0828',bg:'f_undead',ln:'rain',a:[['pjapi','idle',.14,1.02,.4,-1],['pjtanah','idle',.38,1.02,.4,-1],['pjangin','idle',.62,1.02,.4,-1],['pjkayu','idle',.86,1.02,.4,-1]],cap:'Satu per satu mereka tumbang.'},'Mereka dikurung dalam penjara dari elemen mereka sendiri. Kekuatan mereka kini dipakai untuk menghancurkan negeri.'],
-  ['K',{nw:1,r:[0,0,.5,.47],sky:'#2a0a4a',bg:'f_petir',ln:'speed',shout:1,a:[['pjpetir','idle',.5,1.03,.6,-1]],say:[5,'Lari, Beruang! Jangan biarkan mereka menangkap kita semua!']}],
-  ['K',{r:[.54,0,.46,.47],sky:'#0a2a4a',bg:'f_es',ln:'speed',a:[[1,'run',.5,.95,.66,1]],fx:[['fx','splash',.3,.95,1.3]],cap:'Hanya satu yang lolos.'},'Air tidak bisa digenggam.'],
-  ['K',{r:[0,.53,1,.47],sky:'#14061e',bg:'f_undead',a:[['boss','idle',.72,1.02,.5,-1],['skel','walk',.35,.98,.4,1],['skel','walk',.48,.98,.4,1]],say:['boss','Biarkan dia lari. Tanpa saudara-saudaranya, dia bukan apa-apa.']}],
-  ['K',{nw:1,r:[0,0,.5,1],sky:'#061428',bg:'f_es',ln:'rain',a:[[1,'hurt',.5,.86,.82,1,3]],cap:'Tiga hari ia bersembunyi di dasar danau.'},'Ia mendengar desanya terbakar. Ia mendengar saudara-saudaranya memanggil dari dalam penjara.'],
-  ['K',{r:[.54,0,.46,.47],sky:'#0a1e3a',bg:'f_es',ln:'glow',a:[[1,'idle',.5,1.05,1,1]],say:[1,'Mereka mengira aku akan lari.']}],
-  ['K',{r:[.54,.53,.46,.47],sky:'#0a2a5a',bg:'f_es',ln:'speed',shout:1,a:[[1,'special',.4,.98,1.0,1,7]],fx:[['fx','aura',.4,.98,1.4]],say:[1,'Mereka salah. Akan kubebaskan saudara-saudaraku, SATU PER SATU!']}],
+  ['K',{img:'pr1',nw:1,r:[0,0,1,.47],sky:'#2a1a5a',bg:'temple',ln:'glow',cap:'SERATUS TAHUN LALU...',a:[[0,'idle',.18,.97,.88,1],[2,'idle',.31,.97,.88,1],[3,'idle',.44,.97,.88,1],[1,'idle',.57,.97,.88,-1],[4,'idle',.7,.97,.88,-1],[5,'idle',.83,.97,.88,-1]]},'Enam pendekar elemen berdiri di puncak Kuil Langit. Api, Air, Tanah, Angin, Kayu, dan Petir.'],
+  ['K',{img:'pr2',r:[0,.53,.56,.47],sky:'#0c2a1a',bg:'f_undead',ln:'speed',a:[['raja','hurt',.55,1.02,.72,-1]],fx:[['fx','ring',.55,.45,1.1]]},'Dengan Segel Langit, mereka mengurung Raja Undead jauh di bawah bumi.'],
+  ['K',{img:'pr3',r:[.6,.53,.4,.47],sky:'#081a10',bg:'f_undead',shout:1,a:[['raja','idle',.5,1.02,.5,-1]],say:['raja','Segel ini tidak akan bertahan selamanya...!']}],
+  ['K',{img:'pr4',nw:1,r:[0,0,.48,.47],sky:'#5aa0e0',bg:'f_kayu',cap:'Seratus tahun berlalu dalam damai.',a:[[4,'idle',.35,.97,.82,1],[3,'idle',.62,.97,.82,-1]]},'Hutan tumbuh, sungai mengalir, dan anak-anak tidak lagi mengenal nama Raja Undead.'],
+  ['K',{img:'pr5',r:[.52,0,.48,.47],sky:'#3a0a5a',bg:'sky',ln:'moon',cap:'Hingga malam itu.'},'Malam Bulan Ungu. Bulan berdarah ungu, dan bumi mulai berdetak.'],
+  ['K',{img:'pr6',r:[0,.53,1,.47],sky:'#200830',bg:'f_undead',ln:'speed',shout:1,a:[['skel','walk',.15,.98,.42,1],['zomb','walk',.28,.98,.42,1],['boss','smash',.55,1.02,.45,-1,3],['skel','walk',.82,.98,.42,-1],['zomb','walk',.93,.98,.42,-1]],say:['boss','BANGKITLAH, PASUKANKU! SEGEL TELAH RETAK!']}],
+  ['K',{img:'pr7',nw:1,r:[0,0,.36,1],sky:'#3a0a08',bg:'f_api',ln:'speed',a:[[0,'atk1',.5,.9,.72,1,3],['skel','hurt',.85,.9,.5,-1]],cap:'Para pendekar bertarung sepanjang malam.'},'Naga Api membakar ratusan tengkorak. Tapi untuk setiap yang jatuh, sepuluh bangkit lagi.'],
+  ['K',{img:'pr8',r:[.4,0,.6,.47],sky:'#3a2a08',bg:'f_tanah',ln:'speed',a:[[2,'atk3',.3,.99,.85,1,3],['skel','walk',.62,.97,.42,-1],['zomb','walk',.76,.97,.42,-1],['skel','walk',.9,.97,.42,-1]],say:[2,'Pergi! Akan kutahan mereka di sini!']}],
+  ['K',{img:'pr9',r:[.4,.53,.6,.47],sky:'#1a0828',bg:'f_undead',ln:'rain',a:[['pjapi','idle',.14,1.02,.4,-1],['pjtanah','idle',.38,1.02,.4,-1],['pjangin','idle',.62,1.02,.4,-1],['pjkayu','idle',.86,1.02,.4,-1]],cap:'Satu per satu mereka tumbang.'},'Mereka dikurung dalam penjara dari elemen mereka sendiri. Kekuatan mereka kini dipakai untuk menghancurkan negeri.'],
+  ['K',{img:'pr10',nw:1,r:[0,0,.5,.47],sky:'#2a0a4a',bg:'f_petir',ln:'speed',shout:1,a:[['pjpetir','idle',.5,1.03,.6,-1]],say:[5,'Lari, Beruang! Jangan biarkan mereka menangkap kita semua!']}],
+  ['K',{img:'pr11',r:[.54,0,.46,.47],sky:'#0a2a4a',bg:'f_es',ln:'speed',a:[[1,'run',.5,.95,.66,1]],fx:[['fx','splash',.3,.95,1.3]],cap:'Hanya satu yang lolos.'},'Air tidak bisa digenggam.'],
+  ['K',{img:'pr12',r:[0,.53,1,.47],sky:'#14061e',bg:'f_undead',a:[['boss','idle',.72,1.02,.5,-1],['skel','walk',.35,.98,.4,1],['skel','walk',.48,.98,.4,1]],say:['boss','Biarkan dia lari. Tanpa saudara-saudaranya, dia bukan apa-apa.']}],
+  ['K',{img:'pr13',nw:1,r:[0,0,.5,1],sky:'#061428',bg:'f_es',ln:'rain',a:[[1,'hurt',.5,.86,.82,1,3]],cap:'Tiga hari ia bersembunyi di dasar danau.'},'Ia mendengar desanya terbakar. Ia mendengar saudara-saudaranya memanggil dari dalam penjara.'],
+  ['K',{img:'pr14',r:[.54,0,.46,.47],sky:'#0a1e3a',bg:'f_es',ln:'glow',a:[[1,'idle',.5,1.05,1,1]],say:[1,'Mereka mengira aku akan lari.']}],
+  ['K',{img:'pr15',r:[.54,.53,.46,.47],sky:'#0a2a5a',bg:'f_es',ln:'speed',shout:1,a:[[1,'special',.4,.98,1.0,1,7]],fx:[['fx','aura',.4,.98,1.4]],say:[1,'Mereka salah. Akan kubebaskan saudara-saudaraku, SATU PER SATU!']}],
   ['T','ELEMENTAL WARRIORS','Kisah Enam Penjuru']],
  i1:[['T','BAB 1','KAWAH API'],[1,'Panas ini... Naga Api ada di dasar kawah. Penjaranya menyerap amarahnya, lalu menyemburkannya kembali.'],[1,'Bertahanlah, saudaraku. Aku datang.']],
  b1:[['N','Lahar meluap. Dari dalam kobaran terdengar raungan yang sangat dikenal.'],[0,'Pergi! Aku tidak bisa menahan api ini... ia akan membakarmu juga!']],
@@ -380,6 +380,8 @@ const stTx=q=>q[0]==='K'?(q[2]||(q[1].say?q[1].say[1]:q[1].cap)||''):q[1];
 function cmSprite(k){if(typeof k==='number'){if(k===1){if(HB.m){META.hero_b=HB.m;IM.hero_b=HB.img;return['hero_b',1]}return[heroI===1?'hero':'hero',1]}return['hero_'+HX[k].k,1]}return[k,-1]}
 function wrapTx(t,w){const W=t.split(' '),L=[];let l='';for(const x of W){const z=l?l+' '+x:x;if(ctx.measureText(z).width>w&&l){L.push(l);l=x}else l=z}if(l)L.push(l);return L}
 function cmBox(x,y,w,lines,lh,bg,fg,bd){const h=lines.length*lh+8;ctx.fillStyle='#000';ctx.fillRect(x-2,y-2,w+4,h+4);ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);if(bd){ctx.strokeStyle=bd;ctx.lineWidth=1;ctx.strokeRect(x+1.5,y+1.5,w-3,h-3)}ctx.fillStyle=fg;lines.forEach((l,i)=>ctx.fillText(l,x+6,y+4+lh*(i+.8)));return h}
+function cmBreath(k,X,Y,face,al,sc,T){const[fx,fy,w,h,ax,ay,ik]=frame(k,'idle',0),img=IM[ik||k],q=(1-Math.cos(T*Math.PI/40))/2,u=Math.round(q*3)/2,c1=Math.round(h*.3),c2=Math.round(h*.52),d=[[0,c1,u],[c1,c2-c1,u>.5?u-.5:u],[c2,h-c2,0]];
+  ctx.save();ctx.globalAlpha=al;ctx.translate(snap(X),snap(Y));ctx.scale(face*sc,sc);for(let i=2;i>=0;i--){const[s0,n,o]=d[i],e=i<2?2:0;ctx.drawImage(img,fx,fy+s0,w,n+e,-ax,s0-ay-o,w,n+e)}ctx.restore()}
 function drawComic(){const pg=ST&&ST.cm;if(!pg)return;ctx.save();ctx.fillStyle='rgba(4,2,10,.94)';ctx.fillRect(0,0,VW,VH);ctx.imageSmoothingEnabled=false;
   const m=10,top=30,PW_=VW-m*2,PH=VH-top-m-6,last=pg[pg.length-1];
   for(const p of pg){p.t++;const s=p.s,[rx,ry,rw,rh]=s.r,x=m+rx*PW_,y=top+ry*PH,w=rw*PW_,h=rh*PH,k=Math.min(1,p.t/9),e=1-Math.pow(1-k,3),sc=1.14-.14*e,T=p.t;
@@ -391,8 +393,9 @@ function drawComic(){const pg=ST&&ST.cm;if(!pg)return;ctx.save();ctx.fillStyle='
     const bi=IM[s.bg==='sky'?'mtnA':s.bg];if(bi){const z=Math.max(h*.95/bi.height,w/bi.width*.9),bw=bi.width*z,off=(T*.15)%Math.max(1,bw-w);ctx.globalAlpha=e*.95;ctx.drawImage(bi,-Math.min(off,bw-w)-(bw-w)*.2*0,h-bi.height*z+(s.bg==='temple'?h*.08:0),bw,bi.height*z);ctx.globalAlpha=e}
     ctx.fillStyle=(s.sky||'#000')+'55';ctx.fillRect(0,0,w,h);
     if(s.ln==='glow'){const rg=ctx.createRadialGradient(w/2,h*.75,10,w/2,h*.75,w*.6);rg.addColorStop(0,'rgba(255,230,160,.35)');rg.addColorStop(1,'rgba(255,230,160,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,w,h)}
-    for(const a of s.a||[]){const[k,nat]=cmSprite(a[0]),an=a[1],n=nFrames(k,an),fi=a[6]!==undefined?a[6]:Math.floor(T/7)%n;ctx.globalCompositeOperation='source-over';
-      const X=w*a[2],Y=h*a[3]+(an==='idle'?0:0);drawF(IM[k],k,an,fi,X,Y,a[5],nat,e,a[4]*h/160)}
+    const pim=s.img&&IM[s.img];if(pim){const z=Math.max(w/pim.width,h/pim.height)*(1.02+Math.min(.07,T*.0005)),iw=pim.width*z,ih=pim.height*z;ctx.imageSmoothingEnabled=true;ctx.drawImage(pim,(w-iw)*(s.fx!==undefined?s.fx:.5),(h-ih)*(s.fy!==undefined?s.fy:.5),iw,ih);ctx.imageSmoothingEnabled=false}
+    for(const a of pim?[]:s.a||[]){const[k,nat]=cmSprite(a[0]),an=a[1],n=nFrames(k,an),fi=a[6]!==undefined?a[6]:Math.floor(T/7)%n;ctx.globalCompositeOperation='source-over';
+      const X=w*a[2],Y=h*a[3];if(an==='idle'&&nat===1)cmBreath(k,X,Y,a[5],e,a[4]*h/160,T+a[2]*60);else drawF(IM[k],k,an,fi,X,Y,a[5],nat,e,a[4]*h/160)}
     for(const f of s.fx||[]){ctx.globalCompositeOperation='lighter';drawF(IM[f[0]],f[0],f[1],Math.floor(T/5)%nFrames(f[0],f[1]),w*f[2],h*f[3],1,1,e*.9,f[4]*h/160)}
     ctx.globalCompositeOperation='source-over';
     if(s.ln==='speed'){ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.2;for(let i=0;i<28;i++){const an=i*.7+T*.002,r0=Math.min(w,h)*.42+((i*37+T*3)%30),cx=w/2,cy=h/2;ctx.beginPath();ctx.moveTo(cx+Math.cos(an)*r0,cy+Math.sin(an)*r0);ctx.lineTo(cx+Math.cos(an)*w,cy+Math.sin(an)*w);ctx.stroke()}}
