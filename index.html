@@ -985,6 +985,8 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
     else{time++;camX+=.5;stepFx();if(state==='select')selInput();else if(state==='mode')modeInput();else if(state==='chap')chapInput();if(state==='over'){for(const e of enemies)e.t++}}}
   renderAt(acc/TICK);if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
+// label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
+{const v=document.createElement('div');v.textContent='versi 36';v.style.cssText='position:absolute;right:8px;bottom:6px;font:10px monospace;color:#8a84b0;pointer-events:none';$('menu').appendChild(v)}
 if(/uji/.test(location.hash))window.__g={get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
 }
 </script>
