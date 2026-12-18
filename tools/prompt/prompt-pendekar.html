@@ -20,7 +20,7 @@ header h1{font-size:18px;margin:0 0 6px}header p{margin:0;font-size:15px}
 #tabs button{flex:none;background:var(--card);color:var(--ink);padding:0 14px;border:2px solid transparent}
 #tabs button[aria-selected=true]{border-color:var(--ac);color:var(--ac)}
 </style>
-<header><div class="w"><h1>Prompt gerakan pendekar</h1><p>Pakem v3 · 18 lembar per tokoh: 9 gerakan, 5 efek, 4 jurus pamungkas</p></div></header>
+<header><div class="w"><h1>Prompt gerakan pendekar</h1><p>Pakem v3 · 20 gambar per tokoh: 9 gerakan, 5 efek, 4 jurus, 2 layar pilih</p></div></header>
 <nav id="tabs" role="tablist"></nav>
 <style>
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
@@ -50,7 +50,7 @@ Smooth in-between poses so the animation flows. Plain solid pure green backgroun
 const BG={glow:'plain solid pure black (#000000); the effect is made only of bright glowing colors (the game blends it additively, so nothing in it may be dark)',solid:'plain solid pure magenta (#FF00FF); no magenta or pink anywhere in the effect itself'};
 const FPRE=(n,t,o)=>`16-bit pixel art visual effect sprite sheet for a 90s arcade side-scrolling action game, matching the pixel style of the attached reference image. Do NOT draw the character from the reference, only the effect. Wide landscape image with ONE single horizontal row of exactly ${n} frames, evenly spaced, frames not touching, each effect centered in its own frame${o?', oriented for an attack going to the RIGHT':''}. Element look: ${t.fx}. Background: ${BG[t.bg]}. No people, no text, no numbers, no frame borders.`;
 const T=[
-{id:'api-naga',nm:'Api · Naga',f:'1-api-naga.png',ac:'#ff5a2a',w:'spear',bg:'glow',fx:'orange, yellow and red flames with a white-hot core, embers and sparks',
+{id:'api-naga',kp:'a giant Chinese fire dragon coiling upward in an S-shape, its roaring head with glowing eyes near the top',nm:'Api · Naga',f:'1-api-naga.png',ac:'#ff5a2a',w:'spear',bg:'glow',fx:'orange, yellow and red flames with a white-hot core, embers and sparks',
  c:'short neat black hair, long red headband with two long flowing tails, golden dragon-scale shoulder guards shaped like dragon heads on both shoulders, black coat with orange-red trim and red sash, coat hem shaped like orange-yellow flames, chest emblem: red-gold Chinese dragon head, red bracers, dark brown boots with gold wraps, long spear with steel tip and red tassel',
  k:'red headband tails, dragon shoulder guards on BOTH shoulders, flame-shaped coat hem, red tassel on the spear',
  dash:'a low flying spear lunge: crouched wind-up, explosive forward lunge with the spear thrust straight ahead and the body almost horizontal, holding the thrust, skidding stop with sparks of motion in the cloth, recover',
@@ -59,7 +59,7 @@ const T=[
  u:[['U1 · Naga melilit tombak','a fiery Chinese dragon made of flames spiraling upward around a vertical spear, coiling from the bottom to the top over the frames, growing larger and brighter; tall frames'],
     ['U2 · Naga terbang','the flame dragon flying horizontally to the RIGHT, head forward with jaws wide open and a spear tip glowing in its mouth, long serpentine body trailing in a wave, a looping flight cycle'],
     ['U3 · Tiang api','one pillar of fire erupting from the ground: small burst, rising, full blazing pillar, peak, breaking apart, fading embers']]},
-{id:'air-beruang',nm:'Air · Beruang',f:'2-air-beruang.png',ac:'#3fb6ff',w:'golok',bg:'solid',fx:'icy blue, cyan and white ice crystals, frost, snow and sharp ice shards',
+{id:'air-beruang',kp:'a giant roaring polar bear spirit made of ice and frost, standing on its hind legs with claws raised, snow swirling around',nm:'Air · Beruang',f:'2-air-beruang.png',ac:'#3fb6ff',w:'golok',bg:'solid',fx:'icy blue, cyan and white ice crystals, frost, snow and sharp ice shards',
  c:'messy shoulder-length dark blue-black hair, thick white fur collar, bear-claw necklace, dark navy coat with icy blue trim and light blue sash, jagged ice crystal shards on the left forearm and shoulder, chest emblem: white polar bear head, navy boots with blue wraps, curved glowing icy-blue golok',
  k:'white fur collar, ice crystal shards on the arm, white bear emblem, icy-blue golok',
  dash:'a sliding ice dash: crouched wind-up, low forward slide on one bent leg as if skating on ice with the golok held back ready, a quick horizontal slash at the end of the slide, skidding stop, recover',
@@ -68,7 +68,7 @@ const T=[
  u:[['U1 · Golok gletser jatuh','a colossal falling ice golok (a glacier blade) coming down point-first from the top edge to the bottom edge over the frames; its crossguard is carved as a roaring polar bear head with glowing blue eyes; frost and snow trailing behind; tall frames'],
     ['U2 · Tancap & duri es','the giant ice golok stabbed upright in the ground, a ring of jagged ice spikes bursting outward to both sides and growing, the bear head guard roaring with frost breath; tall frames'],
     ['U3 · Pecah jadi serpihan','the giant ice golok cracking, the polar bear head breaking last, shattering into many falling ice shards and snow, fading to sparkles; tall frames']]},
-{id:'tanah-singa',nm:'Tanah · Singa',f:'3-tanah-singa.png',ac:'#f2b632',w:'hammer',bg:'solid',fx:'brown and grey rock chunks, cracked earth, dust clouds and golden sparks',
+{id:'tanah-singa',kp:'a giant lion made of stone with glowing golden eyes, a mane of jagged glowing rocks and golden cracks, roaring',nm:'Tanah · Singa',f:'3-tanah-singa.png',ac:'#f2b632',w:'hammer',bg:'solid',fx:'brown and grey rock chunks, cracked earth, dust clouds and golden sparks',
  c:'short spiky black hair, large brown stone shoulder pads each topped with a golden lion head, black coat with gold trim and gold sash, wide gold belt with round studs, heavy gold-banded bracers, chest emblem: golden lion head with full mane, gold boot wraps, large warhammer with a brown barrel-shaped head set exactly perpendicular to the handle and gold bands at both ends',
  k:'golden lion heads on BOTH shoulders, wide studded gold belt, barrel hammer head perpendicular to the handle',
  dash:'a charging bull rush: crouched wind-up, heavy forward charge with the hammer head held forward low near the ground, plowing forward, slamming to a stop with the hammer head hitting the ground, recover',
@@ -77,7 +77,7 @@ const T=[
  u:[['U1 · Singa batu bangkit','ground cracking open and a giant lion made of brown stone, with glowing golden eyes and a mane of jagged rocks, bursting up out of the earth, rubble falling off'],
     ['U2 · Singa menerkam','the giant stone lion charging and pouncing to the RIGHT, front claws forward, mouth open, rocks crumbling from its body as it moves'],
     ['U3 · Pilar batu','a jagged rock pillar erupting from cracked ground: crack, burst, full tall pillar, peak with dust, crumbling, settling dust']]},
-{id:'udara-pegasus',nm:'Udara · Pegasus',f:'4-udara-pegasus.png',ac:'#e8e8f0',w:'bow',bg:'glow',fx:'white and pale cyan wind streaks, swirling air currents, glowing white feathers',
+{id:'udara-pegasus',kp:'a giant luminous pegasus made of white wind and clouds rearing up with huge wings spread wide',nm:'Udara · Pegasus',f:'4-udara-pegasus.png',ac:'#e8e8f0',w:'bow',bg:'glow',fx:'white and pale cyan wind streaks, swirling air currents, glowing white feathers',
  c:'long black hair in a high ponytail with long white ribbons, white feathered wings worn as a shoulder mantle, black coat with white and silver trim, white sash with two long white ribbon tails, brown leather archer bracers, chest emblem: white winged horse (pegasus), quiver of arrows on his back, black boots with silver wraps, white curved longbow',
  k:'white feather wings on the shoulders, white hair ribbons, two long white sash ribbons, quiver on the back',
  dash:'a gliding wind step: light crouch, gliding forward with feet barely off the ground and the cloth streaming behind, landing on one foot while instantly drawing the bow, a quick forward shot (no arrow in flight), recover',
@@ -86,7 +86,7 @@ const T=[
  u:[['U1 · Pegasus muncul','a huge luminous pegasus made of white wind and clouds appearing in the sky, forming from swirling air and then spreading enormous wings wide; wide frames'],
     ['U2 · Kepak sayap','the wind pegasus hovering and flapping its huge wings in a loop (wings up, middle, down), shedding glowing white feathers that drift down; wide frames'],
     ['U3 · Panah bulu jatuh','one glowing feather turning into an arrow of light that falls diagonally down and hits the ground with a small wind burst and scattering feathers']]},
-{id:'kayu-kera',nm:'Kayu · Kera',f:'5-kayu-kera.png',ac:'#8fd13a',w:'staff',bg:'solid',fx:'green leaves, twisting vines, wooden roots and lime-green sparkles',
+{id:'kayu-kera',kp:'a giant monkey king spirit made of glowing green leaves and vines, crouching on a branch holding a vine staff',nm:'Kayu · Kera',f:'5-kayu-kera.png',ac:'#8fd13a',w:'staff',bg:'solid',fx:'green leaves, twisting vines, wooden roots and lime-green sparkles',
  c:'spiky reddish-brown hair, golden circlet with swirl ornaments on the forehead, green vines with leaves wrapped around both arms and the body, dark coat with lime-green trim and green sash, coat hem made of layered green leaves, chest emblem: green monkey head, olive boots with green wraps, long bamboo staff wrapped in vines with gold caps',
  k:'golden circlet, vines with leaves on both arms, leaf-layered coat hem, vine-wrapped bamboo staff',
  dash:'a pole-vault leap: running plant of the staff tip on the ground ahead, vaulting forward over it with the body in the air, swinging down, landing with a staff slam on the ground, recover',
@@ -95,7 +95,7 @@ const T=[
  u:[['U1 · Roh kera muncul','a burst of leaves and vines from which a small monkey spirit made of green leaves and vines pops out, landing in a crouch holding a vine staff'],
     ['U2 · Kera menghantam','the leaf monkey spirit leaping high and slamming a giant vine-wrapped staff down to the RIGHT, then dissolving into leaves'],
     ['U3 · Akar menjerat','thick wooden roots and thorny vines erupting from the ground and twisting upward around an empty space as if trapping someone, holding, then withering into falling leaves']]},
-{id:'petir-cheetah',nm:'Petir · Cheetah',f:'6-petir-cheetah.png',ac:'#c06bff',w:'axe',bg:'glow',fx:'violet, purple and white lightning bolts, electric sparks and crackling arcs',
+{id:'petir-cheetah',kp:'a giant cheetah made of violet lightning leaping down from the top, claws out, crackling electric arcs',nm:'Petir · Cheetah',f:'6-petir-cheetah.png',ac:'#c06bff',w:'axe',bg:'glow',fx:'violet, purple and white lightning bolts, electric sparks and crackling arcs',
  c:'spiky swept-back black hair, large purple scarf wrapped around the neck with ends flowing behind, silver metal claw gauntlet on the left hand, black coat with purple trim and purple sash, coat hem with jagged lightning-bolt edges glowing violet, chest emblem: pink cheetah head, purple boots, purple battle axe with lightning pattern and a silver blade edge',
  k:'purple scarf with flowing ends, silver claw gauntlet on the left hand, lightning-shaped coat hem, purple axe',
  dash:'a blink dash: crouched sprinter start, ultra-fast low run pose with the body stretched like a cheetah, a claw swipe with the left gauntlet while passing, skidding stop low to the ground, recover',
@@ -125,16 +125,18 @@ const FX=[
 {nm:'FX3 · Percikan kena',g:'kena biasa & kritikal',n:6,o:1,a:t=>'hit sparks when an attack lands: frames 1–3 a small quick hit spark (appear, brightest, fade); frames 4–6 a big critical hit burst with radiating shards (appear, brightest, fade).'},
 {nm:'FX4 · Jejak dash',g:'dash',n:6,o:1,a:t=>'a horizontal dash trail left behind a fast-moving fighter going RIGHT: 1 start puff, 2 long streak, 3 longest streak with particles, 4 thinning, 5 breaking into particles, 6 last particles.'},
 {nm:'FX5 · Aura tenaga',g:'kumpul tenaga jurus & power-up',n:6,o:0,a:t=>'a looping power aura that would surround a standing fighter (empty space in the middle where the body goes): flames of energy rising from the ground around that space, frames 1–6 form a seamless loop; tall frames.'}];
+const SP1={nm:'P1 · Potret pilih',g:'potret setengah badan',n:1,raw:t=>`16-bit pixel art character select portrait for a 90s arcade action game, same character and pixel style as the attached reference: same face, hair, outfit, colors and weapon. Half-body bust from the top of the head down to the belt, three-quarter view facing slightly RIGHT, confident heroic expression, the weapon resting over one shoulder and partly visible, chest emblem clearly visible. Square 1:1 image, the character fills the frame and is cut off at the belt line. Character: ${t.c}. Plain solid pure green background (#00FF00), no shadow, no glow, no text, no border.`};
+const SP2={nm:'P2 · Latar kartu',g:'latar hewan di belakang tokoh',n:1,raw:t=>`16-bit pixel art backdrop for a tall character-select card in a 90s arcade action game, matching the pixel style of the attached reference image but do NOT draw the character. Tall portrait image (about 1:2.5). Subject: ${t.kp}, filling the upper two thirds of the image; the lower middle stays darker and emptier because a character will stand in front of it. Bright glowing colors only (the game blends it additively). Plain solid pure black background (#000000). No people, no text, no frame, no border.`};
 const UL=(t,i)=>({nm:t.u[i][0],g:'efek jurus',n:6,o:1,fx:1,a:()=>`Exactly 6 frames: ${t.u[i][1]}.`});
-const P=(t,s)=>s.fx?`${FPRE(s.n,t,s.o)}\n\nEffect: ${s.a(t)}`:`${PRE(s.n)}\n\nCharacter: ${t.c}.\nKeep these details identical in every frame: ${t.k}.\n\nAnimation: ${s.a(t)}`;
+const P=(t,s)=>s.raw?s.raw(t):s.fx?`${FPRE(s.n,t,s.o)}\n\nEffect: ${s.a(t)}`:`${PRE(s.n)}\n\nCharacter: ${t.c}.\nKeep these details identical in every frame: ${t.k}.\n\nAnimation: ${s.a(t)}`;
 const tabs=document.getElementById('tabs'),main=document.getElementById('main');
 let cur=0;try{cur=Math.max(0,T.findIndex(t=>t.id===location.hash.slice(1)))}catch(e){}
 let L=[];
-const card=(t,s,i)=>`<div class="c"><div class="t"><h3>${s.nm} <span>· ${s.n} frame · ${s.g}</span></h3><button data-s="${i}">Salin</button></div><pre id="p${i}">${P(t,s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre><button class="m" data-m="${i}">Lihat lengkap</button></div>`;
+const card=(t,s,i)=>`<div class="c"><div class="t"><h3>${s.nm} <span>· ${s.raw?'1 gambar':s.n+' frame'} · ${s.g}</span></h3><button data-s="${i}">Salin</button></div><pre id="p${i}">${P(t,s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre><button class="m" data-m="${i}">Lihat lengkap</button></div>`;
 function draw(){
  const t=T[cur];document.documentElement.style.setProperty('--ac',t.ac);document.querySelector('header').style.background=t.ac;
  const U0={nm:'U0 · Pose jurus',g:t.un.toLowerCase(),n:6,a:x=>`The 6 animation frames of the ultimate move ${x.un}, POSE ONLY (the game adds the effects): ${x.sp}.`};
- const gr=[['Gerakan','9 lembar, latar hijau. Pose diam tidak perlu digambar: diambil dari pakem dan digerakkan lewat kode.',MV],['Efek','5 lembar. Lampirkan gambar pendekar hanya sebagai acuan gaya; pendekar tidak ikut digambar.',FX.map(s=>({...s,fx:1}))],['Jurus pamungkas','4 lembar: pose pendekar, lalu 3 efek hewan.',[U0,UL(t,0),UL(t,1),UL(t,2)]]];
+ const gr=[['Gerakan','9 lembar, latar hijau. Pose diam tidak perlu digambar: diambil dari pakem dan digerakkan lewat kode.',MV],['Efek','5 lembar. Lampirkan gambar pendekar hanya sebagai acuan gaya; pendekar tidak ikut digambar.',FX.map(s=>({...s,fx:1}))],['Jurus pamungkas','4 lembar: pose pendekar, lalu 3 efek hewan.',[U0,UL(t,0),UL(t,1),UL(t,2)]],['Layar pilih','2 gambar: potret setengah badan (latar hijau) dan latar kartu hewan (latar hitam).',[SP1,SP2]]];
  L=[];let h='';
  for(const[g,d,ss]of gr){h+=`<h2 class="g">${g}</h2><p class="gn">${d}</p>`;for(const s of ss){h+=card(t,s,L.length);L.push(s)}}
  tabs.innerHTML=T.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}">${x.nm}</button>`).join('');
