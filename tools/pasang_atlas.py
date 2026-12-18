@@ -25,9 +25,12 @@ def simpan(img, nama):
 
 def ganti(s, key, img, meta):
     global h
-    lama = re.search(rf'"{key}":"(a/img/{key}-[0-9a-f]{{8}}\.webp)"', s).group(1)
     p = simpan(img, key)
-    s = s.replace(f'"{key}":"{lama}"', f'"{key}":"{p}"')
+    m = re.search(rf'"{key}":"(a/img/{key}-[0-9a-f]{{8}}\.webp)"', s)
+    if m: lama = m.group(1); s = s.replace(f'"{key}":"{lama}"', f'"{key}":"{p}"')
+    else:  # kunci baru: tambahkan ke AS.img dan AS.meta
+        lama = '-'; s = s.replace('const AS={"img":{', f'const AS={{"img":{{"{key}":"{p}",', 1)
+        s = s.replace('"meta":{', f'"meta":{{"{key}":{{}},', 1)
     a, b = obj_span(s, key)
     s = s[:a] + json.dumps(meta, separators=(',', ':')) + s[b:]
     print(key, lama, '->', p, img.size); return s
@@ -38,8 +41,10 @@ h = ganti(h, f'hero_{K}', hi, hm)
 
 # efek: gabung lama + baru
 fk = f'fx_{K}'
-a, b = obj_span(h, fk); om = json.loads(h[a:b])
-op = re.search(rf'"{fk}":"(a/img/{fk}-[0-9a-f]{{8}}\.webp)"', h).group(1); oi = Image.open(op).convert('RGBA')
+if f'"{fk}":"a/img/' in h:
+    a, b = obj_span(h, fk); om = json.loads(h[a:b])
+    op = re.search(rf'"{fk}":"(a/img/{fk}-[0-9a-f]{{8}}\.webp)"', h).group(1); oi = Image.open(op).convert('RGBA')
+else: om = {}; oi = None
 ni = Image.open(f'/tmp/ew/fxnew_{K}.png').convert('RGBA'); nm = json.load(open(f'/tmp/ew/fxnew_{K}.json'))
 tiles = []  # (key, [(img,ax,ay)])
 for k, v in om.items():

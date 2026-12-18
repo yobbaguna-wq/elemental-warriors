@@ -54,9 +54,23 @@ def tile(a, f, s):
     rgb = t.convert('RGB').resize((w, h), Image.BOX).quantize(palette=PAL, dither=Image.Dither.NONE).convert('RGB')
     rgb.putalpha(al); return rgb
 
-def lembar(nama, udara=False, patokan=True):
+def belah(fr, n):
+    # pisahkan frame yang menempel: potong komponen terlebar di kolom paling sepi
+    while len(fr) < n:
+        j = max(range(len(fr)), key=lambda k: fr[k]['x1'] - fr[k]['x0']); f = fr[j]
+        sub = f['m'][:, f['x0']:f['x1']]; col = sub.sum(0); w = len(col)
+        c = int(w * .3) + int(np.argmin(col[int(w * .3):int(w * .7)]))
+        out = []
+        for lo, hi in ((f['x0'], f['x0'] + c), (f['x0'] + c, f['x1'])):
+            mm = f['m'].copy(); mm[:, :lo] = False; mm[:, hi:] = False; ys, xs = np.where(mm)
+            out.append(dict(m=mm, x0=xs.min(), y0=ys.min(), x1=xs.max() + 1, y1=ys.max() + 1))
+        fr = fr[:j] + out + fr[j + 1:]
+    return fr
+
+def lembar(nama, udara=False, patokan=True, n=None):
     a = np.array(Image.open(f'{SRC}/{nama}.png').convert('RGBA'))
     fr = komponen(a)
+    if n: fr = belah(fr, n)
     ref = fr[0]
     s = TINGGI / (ref['y1'] - ref['y0'])
     if patokan: fr = fr[1:]
@@ -73,17 +87,20 @@ pf = dict(m=pk[..., 3] > 0); ys, xs = np.where(pf['m']); pf.update(x0=xs.min(), 
 sp = TINGGI / (pf['y1'] - pf['y0']); bx, by = badan(pf, sp)
 idle = (tile(pk, pf, sp), round(bx * sp), TINGGI)
 H['idle'] = [idle] * 6
-A, _ = lembar('A-lari'); H['run'] = A
-B, _ = lembar('B-serang1'); H['atk1'] = B
-C, _ = lembar('C-serang2'); H['atk2'] = C
-D, _ = lembar('D-serang3'); H['atk3'] = [D[0], D[1], D[2], D[3], D[4], D[4], D[5]]
-E, _ = lembar('E-lompat', udara=True); H['jump'] = E
-F, _ = lembar('F-udara', udara=True); H['air'] = [F[0], F[1], F[2], F[0], F[1], F[2]]
-Fg, _ = lembar('F-udara'); H['plunge'] = [F[3], F[4], Fg[5], Fg[5], B[0]]
-G, _ = lembar('G-dash'); H['dash'] = G
-Hh, _ = lembar('H-terkena'); H['hurt'] = [Hh[0], Hh[0], Hh[1], Hh[1]]; H['down'] = [Hh[2], Hh[3], Hh[4], Hh[5]]
-I, _ = lembar('I-kalah-menang'); H['lose'] = I[:3]; H['win'] = I[3:]
-U, _ = lembar('U0-pose', patokan=False); H['special'] = [U[0], U[1], U[2], U[3], U[3], U[3], U[4], U[5]]
+A, _ = lembar('A-lari', n=9); H['run'] = A
+B, _ = lembar('B-serang1', n=7); H['atk1'] = B
+C, _ = lembar('C-serang2', n=7); H['atk2'] = C
+D, _ = lembar('D-serang3', n=7); H['atk3'] = [D[0], D[1], D[2], D[3], D[4], D[4], D[5]]
+E, _ = lembar('E-lompat', udara=True, n=7); H['jump'] = E
+F, _ = lembar('F-udara', udara=True, n=7); H['air'] = [F[0], F[1], F[2], F[0], F[1], F[2]]
+Fg, _ = lembar('F-udara', n=7); H['plunge'] = [F[3], F[4], Fg[5], Fg[5], B[0]]
+G, _ = lembar('G-dash', n=7); H['dash'] = G
+Hh, _ = lembar('H-terkena', n=7); H['hurt'] = [Hh[0], Hh[0], Hh[1], Hh[1]]; H['down'] = [Hh[2], Hh[3], Hh[4], Hh[5]]
+I, _ = lembar('I-kalah-menang', n=7); H['lose'] = I[:3]; H['win'] = I[3:]
+if K == 'n':
+    U, _ = lembar('U0-pose', patokan=False); H['special'] = [U[0], U[1], U[2], U[3], U[3], U[3], U[4], U[5]]
+else:  # lembar jurus dengan frame patokan + 6 pose
+    U, _ = lembar('U0-pose', n=7); H['special'] = [U[5], U[0], U[1], U[1], U[1], U[2], U[3], U[4]]
 
 def atlas(groups, path, gap=2, maxw=1400):
     # groups: {anim: [(img,ax,ay),...]}; frame identik dipakai ulang
@@ -106,9 +123,14 @@ img, meta = atlas(H, f'{OUT}/hero_{K}')
 print('hero', img.size, {k: len(v) for k, v in meta.items()})
 
 # ---------- efek (latar hitam = aditif) ----------
+MAG = K in ('a', 's', 'k')  # air, tanah, kayu: latar magenta
+def latar(a):
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    if MAG: return (r > 170) & (b > 170) & (g < 110) & (abs(r - b) < 90)
+    return a.max(2) <= 24
 def potong_rata(nama, n):
     a = np.array(Image.open(f'{SRC}/{nama}.png').convert('RGB')).astype(int)
-    m = a.max(2) > 24
+    m = ~latar(a)
     col = m.sum(0).astype(float); W = a.shape[1]
     cuts = [0]
     for k in range(1, n):
@@ -130,20 +152,30 @@ def efek(nama, n, target, ukur='w', jangkar='c', idx=None, s=None):
     res = []
     for k, (a, x0, y0, x1, y1) in enumerate(fr):
         if idx is not None and k not in idx: continue
-        t = Image.fromarray(a[y0:y1, x0:x1].astype(np.uint8))
+        sub = a[y0:y1, x0:x1].copy(); bg = latar(sub)
+        if MAG:  # buang rona magenta di tepi
+            r, g = sub[..., 0], sub[..., 1]; sub[..., 0] = np.where(r > g + 25, g, r); sub[bg] = 0
+        t = Image.fromarray(sub.astype(np.uint8)); ta = Image.fromarray(((~bg) * 255).astype(np.uint8))
         w, h = max(1, round(t.width * s)), max(1, round(t.height * s))
-        t = t.resize((w, h), Image.BOX)
-        arr = np.array(t).astype(int); al = (arr.max(2) > 14).astype(np.uint8) * 255
+        t = t.resize((w, h), Image.BOX); ta = ta.resize((w, h), Image.BOX)
+        arr = np.array(t).astype(int)
+        al = (np.array(ta) > 128).astype(np.uint8) * 255 if MAG else (arr.max(2) > 14).astype(np.uint8) * 255
         im = Image.fromarray(np.dstack([arr, al]).astype(np.uint8), 'RGBA')
         if jangkar == 'c': ax, ay = w / 2, h / 2
         elif jangkar == 'kanan': ax, ay = w - 2, h / 2
         elif jangkar == 'bawah': ax, ay = w / 2, (dasar - y0) * s
+        elif jangkar == 'kiri': ax, ay = w * .1, (dasar - y0) * s
+        elif jangkar == 'gagang': ax, ay = w / 2, h
         res.append((im, round(ax), round(ay)))
     return res, s
 
 X = {}
-X['slash1'], s1 = efek('FX1-jejak', 6, 120, idx=[0, 1, 2], jangkar='kanan')
-X['slash2'], _ = efek('FX1-jejak', 6, 0, idx=[3, 4, 5], s=s1 * .9)
+if K == 'n':
+    X['slash1'], s1 = efek('FX1-jejak', 6, 120, idx=[0, 1, 2], jangkar='kanan')
+    X['slash2'], _ = efek('FX1-jejak', 6, 0, idx=[3, 4, 5], s=s1 * .9)
+else:
+    X['slash1'], s1 = efek('FX1-jejak', 6, 110, idx=[0, 1, 2])
+    X['slash2'], _ = efek('FX1-jejak', 6, 0, idx=[3, 4, 5], s=s1)
 X['spikes'], _ = efek('FX2-hantaman', 6, 150, jangkar='bawah')
 X['slash3'] = X['spikes']
 X['spark'], s3 = efek('FX3-percikan', 6, 78, idx=[0, 1, 2])
@@ -151,9 +183,14 @@ X['sparkb'], _ = efek('FX3-percikan', 6, 0, idx=[3, 4, 5], s=s3)
 X['trail'], _ = efek('FX4-dash', 6, 140, jangkar='kanan')
 au, _ = efek('FX5-aura', 6, 150, ukur='h', jangkar='bawah')
 X['aura'] = au; X['aura_in'] = au[:4]; X['aura_out'] = au[2:]
-X['geyser'], _ = efek('U3-tiang', 6, 96, ukur='h', jangkar='bawah')
-X['ncoil'], _ = efek('U1-lilit', 6, 150, ukur='h', jangkar='bawah')
-X['ndrag'], _ = efek('U2-naga', 6, 230, jangkar='kanan')
+if K == 'n':
+    X['geyser'], _ = efek('U3-tiang', 6, 96, ukur='h', jangkar='bawah')
+    X['ncoil'], _ = efek('U1-lilit', 6, 150, ukur='h', jangkar='bawah')
+    X['ndrag'], _ = efek('U2-naga', 6, 230, jangkar='kanan')
+if K == 'a':
+    X['bspirit'], _ = efek('U1-roh-beruang', 6, 175, ukur='h', jangkar='bawah')
+    X['gglac'], _ = efek('U2-golok', 1, 230, ukur='h', jangkar='gagang')
+    X['claw'], _ = efek('U3-cakar', 6, 260, jangkar='kiri')
 img2, meta2 = atlas(X, f'{OUT}/fxnew_{K}')
 print('fx', img2.size, {k: len(v) for k, v in meta2.items()})
 
