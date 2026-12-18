@@ -27,27 +27,25 @@ Ciri yang mengikat (tulis persis seperti ini di prompt):
 - Petir / Cheetah: spiky swept-back black hair, black coat with purple trim and sash, chest emblem: roaring spotted cheetah head with purple eyes and purple lightning, purple battle axe with lightning patterns
 Semua: same body template, black trousers, black boots with colored wraps, same height.
 
-## Langkah 1–6: per pendekar (6 gambar tiap pendekar)
+## Lembar gerakan (diubah 18 Des sore: 8 lembar, maks 6 frame per gambar)
 
-Lampirkan potongan tokoh dari folder pakem/. Ganti [TOKOH] dengan ciri pengikat tokohnya di atas.
-Awalan setiap prompt:
+Prompt lengkap siap salin per tokoh ada di artifact "Prompt gerakan pendekar" (sumber: ciri v3 di atas).
+Lampiran ChatGPT: `pakem/lampiran/*.png` (potongan pakem v3 di latar hijau). Satu chat per tokoh.
+Alasan maks 6 frame: frame lebih besar dan lebih konsisten daripada 8 frame dalam satu gambar.
 
-```
-16-bit pixel art sprite sheet for a 90s arcade side-scrolling action game, same style as the attached reference. The character is exactly the one in the attached reference: same face, hair, outfit, colors, proportions and weapon size. One horizontal row of evenly spaced frames, frames not touching, side view facing RIGHT, full body in every frame, identical scale in every frame. Plain solid pure green background (#00FF00), no shadow, no motion lines, no text.
-```
+| # | Lembar | Frame | Gerakan |
+|---|--------|-------|---------|
+| A | Lari | 6 | lari |
+| B | Serang 1 | 4 | serang 1 |
+| C | Serang 2 | 4 | serang 2 |
+| D | Serang 3 | 6 | serang pamungkas |
+| E | Lompat | 6 | ancang, naik/puncak, jatuh, mendarat |
+| F | Serangan udara | 6 | tebas putar udara, tukik, hantam mendarat |
+| G | Jurus | 6 | jurus elemen (pose saja, efek dari game) |
+| H | Terkena & dash | 3+3 | terkena, dash |
 
-Lalu tambahkan isi gerakan:
-
-| # | Gerakan | Isi prompt |
-|---|---------|-----------|
-| A | Lari | Exactly 8 frames: smooth looping run cycle, body leaning forward, long strides, coat tails and hair swinging, weapon carried in one hand. |
-| B | Serang 1+2 | Exactly 8 frames: frames 1–4 a fast horizontal strike with the weapon (wind-up, swing, full extension, recover); frames 5–8 a rising diagonal strike (wind-up, upward swing, weapon high, recover). |
-| C | Serang 3 | Exactly 6 frames: a powerful finishing blow, big wind-up, leaping overhead smash down to the ground, crouched impact pose, then return to stance. |
-| D | Lompat & udara | Exactly 8 frames: crouch, take-off, rising, peak, spinning mid-air weapon slash (2 frames), downward plunge strike, landing crouch. |
-| E | Jurus & terkena | Exactly 8 frames: frames 1–5 the elemental ultimate move: gathering power, weapon raised to the sky, dramatic strike pose; frames 6–8 getting hit: recoil backward, staggered, recovering. |
-| F | Dash | Exactly 4 frames: crouching wind-up, low explosive forward lunge with body almost horizontal and coat streaming behind (2 frames), skidding stop. |
-
-Pose diam tidak perlu gambar tambahan: diambil dari lembar induk dan dianimasikan bernapas lewat kode (teknik potongan / cutout).
+Pose diam: dari pakem, dianimasikan bernapas lewat kode (cutout). Cutout hanya untuk gerak kecil;
+gerak besar tetap frame gambar karena cutout terlihat kaku seperti wayang.
 Efek jurus (fx_*) tetap memakai gambar lama dulu.
 
 ## Status
@@ -56,11 +54,13 @@ Efek jurus (fx_*) tetap memakai gambar lama dulu.
 |---|---|---|---|---|---|---|
 | Lembar induk | PAKEM | PAKEM | PAKEM | PAKEM | PAKEM | PAKEM |
 | A Lari | belum | belum | belum | belum | belum | belum |
-| B Serang 1+2 | belum | belum | belum | belum | belum | belum |
-| C Serang 3 | belum | belum | belum | belum | belum | belum |
-| D Lompat & udara | belum | belum | belum | belum | belum | belum |
-| E Jurus & terkena | belum | belum | belum | belum | belum | belum |
-| F Dash | belum | belum | belum | belum | belum | belum |
+| B Serang 1 | belum | belum | belum | belum | belum | belum |
+| C Serang 2 | belum | belum | belum | belum | belum | belum |
+| D Serang 3 | belum | belum | belum | belum | belum | belum |
+| E Lompat | belum | belum | belum | belum | belum | belum |
+| F Serangan udara | belum | belum | belum | belum | belum | belum |
+| G Jurus | belum | belum | belum | belum | belum | belum |
+| H Terkena & dash | belum | belum | belum | belum | belum | belum |
 
 ## Kekhasan per tokoh (18 Des) — selesai, pakem v3
 
