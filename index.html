@@ -93,6 +93,14 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
   <p style="margin-top:10px">⚔ beruntun = kombo 3 sabetan · ⚔ di udara = tebasan putar · ▼+⚔ di udara = hantaman · ★ saat penuh = Jurus elemen<br>Efek suara: elevenlabs.io · Keyboard: A/D jalan · W lompat · J serang · K dash · L jurus · S bawah</p>
 </div>
 
+<div id="story" style="display:none;position:fixed;inset:0;z-index:6">
+ <div id="stT" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,2,14,.82);text-align:center"><div id="stT1" style="font:bold 15px monospace;letter-spacing:6px;color:#c8b8ff"></div><div id="stT2" style="font:bold 30px monospace;letter-spacing:3px;color:#fff;text-shadow:0 0 14px #8a6aff,3px 3px 0 #000;margin-top:8px"></div></div>
+ <div id="stB" style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(680px,96vw);min-height:92px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(#141030f0,#0a0818f8);border:2px solid #6a58b8;border-radius:8px;box-shadow:0 0 18px #3a2a8a88;padding:8px 12px 10px">
+  <canvas id="stP" width="84" height="96" style="flex:none;width:84px;height:96px;image-rendering:pixelated;margin-top:-34px"></canvas>
+  <div style="flex:1;text-align:left;align-self:stretch"><div id="stN" style="font:bold 13px monospace;letter-spacing:1px;margin-bottom:4px;text-shadow:1px 1px 0 #000"></div><div id="stX" style="font:14px/1.45 sans-serif;color:#fff;min-height:42px"></div><div style="text-align:right;font:11px monospace;color:#9a90c8">ketuk / ⚔ lanjut ▶</div></div>
+ </div>
+ <button class="btn" id="stSkip" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px">LEWATI ⏭</button>
+</div>
 <div class="ov" id="pause" style="display:none"><h2 style="margin:0 0 6px;text-shadow:2px 2px 0 #000">JEDA</h2><div><button class="btn" id="resBtn">LANJUT</button><button class="btn" id="exitBtn" style="border-color:#ff7a6a">KELUAR</button></div><div style="font-size:11px;color:#b8b8d0;margin-top:6px">Keluar = permainan ini tidak disimpan</div></div>
 <div class="ov" id="over" style="display:none">
   <h1 id="overT">KALAH</h1>
@@ -319,6 +327,48 @@ function updUlt(){for(const u of ults){u.t++;if(u.t<=0)continue;u.life--;const f
       if(u.t%9===4){const e=enemies.filter(e=>e.st!=='death'&&Math.abs(e.x-P.x)<330),q=e[R()*e.length|0],X=q?q.x:P.x+(R()-.5)*360;bolt(X+(R()-.5)*70,GY-330,X,GY);bolt(X+14,GY-330,X,GY);efx('fx_c','spikes',X,GY+2,1,3,.7);flash=2;flashC='#e0c0ff';noise(.2,5000,500,.25,'highpass');uArea(X-28,X+28,GY-200,{dmg:2,kb:2,launch:4,dir:0},u.id+'z'+u.t)}}}
   ults=ults.filter(u=>u.life>0)}
 const axR=u=>u.t<14?40+u.t*5:u.t<50?110+(u.t-14)*2.6:Math.max(30,204-(u.t-50)*11);
+/* ---------- cerita Mode Petualangan ---------- */
+// pembicara: 'N' narasi, 'T' judul, 0-5 pendekar, atau kunci bos
+const STORY={
+ pro:[['T','ELEMENTAL WARRIORS','Kisah Enam Penjuru'],
+  ['N','Seratus tahun lalu, enam pendekar elemen mengurung Raja Undead di bawah bumi dengan Segel Langit.'],
+  ['N','Selama segel itu utuh, Tanah Enam Penjuru hidup damai. Api, Air, Tanah, Angin, Kayu, dan Petir saling menjaga.'],
+  ['N','Hingga malam Bulan Ungu tiba. Segel retak, dan dari celahnya Jenderal Tengkorak memimpin pasukan undead keluar.'],
+  ['N','Dalam satu malam, lima pendekar ditangkap dan dikurung dalam penjara dari elemen mereka sendiri. Kekuatan mereka kini dipakai untuk menghancurkan negeri.'],
+  ['N','Hanya satu yang lolos. Air tidak bisa digenggam.'],
+  [1,'Mereka mengira aku akan lari. Mereka salah. Aku akan membebaskan saudara-saudaraku, satu per satu.']],
+ i1:[['T','BAB 1','KAWAH API'],[1,'Panas ini... Naga Api ada di dasar kawah. Penjaranya menyerap amarahnya, lalu menyemburkannya kembali.'],[1,'Bertahanlah, saudaraku. Aku datang.']],
+ b1:[['N','Lahar meluap. Dari dalam kobaran terdengar raungan yang sangat dikenal.'],[0,'Pergi! Aku tidak bisa menahan api ini... ia akan membakarmu juga!']],
+ w1:[[0,'Akhirnya, udara segar! Hah, lama juga kau datang, Beruang.'],[1,'Kau masih saja banyak bicara.'],[0,'Tombakku sudah lapar. Ke mana kita berikutnya?'],['N','Dari bibir kawah, tanah di barat terlihat berguncang. Lembah Batu memanggil.']],
+ i2:[['T','BAB 2','LEMBAH BATU'],[0,'Tanah ini gemetar seperti jantung yang ketakutan.'],[1,'Singa Bumi. Malam itu dialah yang paling lama menahan pasukan undead, supaya kami sempat melawan.']],
+ b2:[['N','Tebing-tebing runtuh. Penjara Tanah bangkit dari perut lembah.'],[2,'Jangan mendekat... Penjara ini memakai kekuatanku untuk mengubur kalian!']],
+ w2:[[2,'Kalian datang untukku... Aku berutang nyawa.'],[1,'Tidak ada utang di antara saudara.'],[2,'Dengar. Jenderal Tengkorak bukan pemimpin mereka. Dia hanya membuka jalan. Ada yang memerintahnya dari dalam segel.'],['N','Angin dingin turun dari langit. Di atas awan, Puncak Angin tertutup badai.']],
+ i3:[['T','BAB 3','PUNCAK ANGIN'],[2,'Pulau-pulau ini melayang karena kekuatan Pegasus. Kalau penjaranya jatuh, semuanya ikut jatuh.'],[0,'Kalau begitu jangan sampai jatuh!']],
+ b3:[['N','Badai berputar menjadi pusaran raksasa.'],[3,'Aku melihat kalian dari jauh sejak tadi. Tapi angin ini tidak mau mendengarku lagi...']],
+ w3:[[3,'Terima kasih. Dari atas sini aku bisa melihat seluruh negeri.'],[3,'Dan aku melihat sesuatu yang buruk. Hutan Rimba menghitam. Akar-akarnya bergerak sendiri.'],['N','Pegasus mengarahkan busurnya ke timur, ke hutan yang mulai layu.']],
+ i4:[['T','BAB 4','HUTAN RIMBA'],[3,'Hati-hati. Di hutan ini, pohon pun bisa jadi musuh.'],[0,'Kera Rimba pasti senang di sini. Dia selalu bersembunyi di dahan.']],
+ b4:[['N','Akar raksasa merobek tanah. Penjara Kayu terbuka seperti mulut.'],[4,'Hehe... biasanya aku yang mengerjai orang. Kali ini aku yang terjebak. Cepat bebaskan aku!']],
+ w4:[[4,'Bebas! Tongkatku rindu kepala tengkorak!'],[2,'Tinggal satu lagi. Cheetah Petir.'],[4,'Dia dikurung paling dekat dengan istana. Raja Undead takut padanya.'],['N','Langit di utara berubah ungu. Petir menyambar tanpa henti di Lembah Petir.']],
+ i5:[['T','BAB 5','LEMBAH PETIR'],[4,'Kristal-kristal ini menyimpan petir. Jangan disentuh!'],[1,'Cheetah tidak suka menunggu. Kita harus cepat.']],
+ b5:[['N','Langit pecah. Penjara Petir menyala menyilaukan.'],[5,'Kalian lambat.'],[5,'...Tapi kalian datang.']],
+ w5:[[5,'Enam pendekar, utuh kembali.'],[1,'Belum selesai. Segel Langit masih retak, dan Raja Undead masih di istananya.'],[5,'Kalau begitu, kita akhiri malam ini.'],['N','Untuk pertama kalinya dalam seratus tahun, keenam pendekar berdiri bersama. Di cakrawala, Istana Raja Undead menunggu.']],
+ i6:[['T','BAB 6','ISTANA RAJA UNDEAD'],['N','Istana itu dibangun dari tulang dan batu nisan. Kabut hijau merayap di lantainya.'],[2,'Apa pun yang terjadi di dalam, kita masuk bersama dan keluar bersama.'],[0,'Dan kita keluar sebagai pemenang!']],
+ b6:[['raja','Enam anak kecil yang mewarisi senjata leluhurnya. Kalian bahkan tidak tahu siapa aku.'],[1,'Kami tahu cukup. Kau yang mengurung saudara-saudara kami.'],['raja','Seratus tahun aku tidur di bawah kaki kalian. Malam ini, kegelapan kembali menjadi elemen ketujuh!']],
+ m6:[['raja','Hah... Kekuatan kalian mengingatkanku pada mereka. Pada saudara-saudaraku dulu.'],[1,'Saudara...?'],['raja','Dulu ada TUJUH pendekar. Aku yang ketujuh, Pendekar Bayangan. Mereka menyegelku karena takut pada kekuatanku!'],[5,'Bohong atau tidak, kau tetap harus jatuh!']],
+ w6:[['raja','Tidak mungkin... enam elemen... bersatu lagi...'],['N','Raja Undead runtuh menjadi debu. Mahkotanya berguling dan retak di lantai istana.'],['N','Seluruh pasukan undead berhenti bergerak, lalu hancur bersama tuannya. Kabut hijau lenyap.'],[1,'Dia bilang dulu ada tujuh pendekar...'],[2,'Leluhur kita tidak pernah menceritakannya.'],[3,'Mungkin ada alasan mereka merahasiakannya.'],['N','Keenam pendekar memulihkan Segel Langit. Fajar pertama setelah malam Bulan Ungu menyinari Tanah Enam Penjuru.'],['N','Tetapi di tengah segel itu ada ruang ketujuh yang kosong. Dan dari mahkota yang retak, sebuah bayangan tipis merayap pergi...'],['T','TAMAT','...untuk sekarang']]};
+let ST=null;
+function stPortrait(sp){const c=$('stP'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);let img,m;
+  if(typeof sp==='number'){if(sp===1){img=HB.img||IM.hero;m=HB.m||META.hero}else{img=IM['hero_'+HX[sp].k];m=META['hero_'+HX[sp].k]}}else{img=IM[sp];m=META[sp]}
+  if(!img||!m)return;const L=m.idle||m.walk||Object.values(m)[0],f=L[0],s=Math.min(c.width/f[2],c.height/f[3])*.98;g.imageSmoothingEnabled=false;g.drawImage(img,f[0],f[1],f[2],f[3],(c.width-f[2]*s)/2,c.height-f[3]*s,f[2]*s,f[3]*s)}
+let stB=0;function story(key,cb){if(!stB){stB=1;$('story').addEventListener('click',()=>stNext());$('stSkip').addEventListener('click',e=>{e.stopPropagation();if(ST){ST.i=ST.L.length;stNext()}})}const L=STORY[key];if(!L||mode!=='adv'){cb&&cb();return}ST={L,i:-1,cb,prev:state,n:0};state='story';for(const q in Q)Q[q]=false;for(const k in K)K[k]=false;$('pad').style.display='none';$('pauseBtn').style.display='none';$('story').style.display='block';$('toast').style.display='none';stNext()}
+function stNext(){if(!ST)return;const p=ST.L[ST.i];if(p&&ST.n<p[1].length&&p[0]!=='T'){ST.n=999;stShow();return}
+  if(++ST.i>=ST.L.length){stEnd();return}const q=ST.L[ST.i];ST.n=0;const T=q[0]==='T';$('stT').style.display=T?'flex':'none';$('stB').style.display=T?'none':'flex';
+  if(T){$('stT1').textContent=q[1];$('stT2').textContent=q[2]||'';ST.n=999;sfx('special')}else{const n=q[0]==='N',hero=typeof q[0]==='number';$('stP').style.display=n?'none':'block';$('stN').style.display=n?'none':'block';
+    $('stN').textContent=hero?CH[q[0]].n:BN[q[0]]||'';$('stN').style.color=hero?CH[q[0]].c:'#9cff8a';$('stX').style.fontStyle=n?'italic':'normal';$('stX').style.color=n?'#d8d0f0':'#fff';if(!n)stPortrait(q[0]);sfx('swish')}stShow()}
+function stShow(){const q=ST.L[ST.i];if(q[0]!=='T')$('stX').textContent=q[1].slice(0,ST.n)}
+function stEnd(){const s=ST;ST=null;$('story').style.display='none';state=s.prev;if(state==='play'){$('pad').style.display='flex';$('pauseBtn').style.display='block'}for(const q in Q)Q[q]=false;s.cb&&s.cb()}
+function stTick(){if(!ST)return;const q=ST.L[ST.i];if(q&&q[0]!=='T'&&ST.n<q[1].length){ST.n+=1.2;stShow();if((ST.n|0)%3===0&&q[1][ST.n|0]!==' ')tone(q[0]==='raja'?140:q[0]==='N'?520:700,0,.02,.012,'square')}
+  if(pressed('atk')||pressed('jump')||pressed('sp'))stNext();if(pressed('back')){ST.i=ST.L.length;stNext()}}
 let GLK=null;function mkGolok(){GLK=document.createElement('canvas');GLK.width=160;GLK.height=62;const g=GLK.getContext('2d'),q=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},O='#0a1228';
   for(let x=34;x<158;x++){const t=(x-34)/124,top=Math.round(21-5*t+(t<.06?3:0)-(t>.8?((t-.8)/.2)**2*7:0)),be=36+17*Math.sin(Math.min(1,t/.82)*1.75)**2*(.35+.65*Math.min(1,t/.7)),bot=Math.round(t>.74?top+(be-top)*Math.sqrt(Math.max(0,1-((t-.74)/.26)**2)):be),h=bot-top;if(h<1)continue;q(O,x,top-1,1,h+3);for(let y=top;y<=bot;y++){const v=(y-top)/h,n=((x*7+y*13)%11)/11*.06;q(v+n<.14?'#123a86':v+n<.2?'#7fc4f4':v+n<.44?'#1f62c8':v+n<.66?'#2f8cea':v+n<.84?'#62c4fa':v<.94?'#c8f2ff':'#ffffff',x,y,1,1)}if(x>44&&x<132&&x%22<2)q('#bfeaff',x,top+Math.round(h*.3),1,Math.round(h*.22))}
   q(O,2,23,33,12);for(let x=4;x<33;x++)q(x%6<3?'#24365e':'#4a6aa4',x,25-(x<9?1:0),1,8+(x<9?3:0));q(O,0,21,6,17);q('#c8a050',1,22,4,15);q(O,31,16,8,27);q('#d8b060',33,18,4,23);q('#fff0b0',33,18,1,23)}
@@ -430,7 +480,7 @@ function pickE(lv){const p=['skel','skel','zomb'];if(lv>=1)p.push('monk','dog');
 function spawn(type){const side=R()<(mode==='surv'?.5:.72)?1:-1,x=camX+(side>0?VW+50:-50),t=ET[type];let hp=BOSSES[type]?Math.round(t.hp*(1+bossLv*.35)):t.hp+Math.floor(time/3600),spM=1,dmgM=1,cdM=1,elite=false;
   if(mode==='surv'){if(BOSSES[type])dmgM=1+bossLv*.1;else{hp=t.hp+Math.floor(wv/3);spM=1+Math.min(.5,wv*.03);dmgM=1+wv*.04;cdM=Math.max(.55,1-wv*.03);if(wv>=4&&R()<Math.min(.35,(wv-3)*.05)){elite=true;hp=Math.round(hp*1.8);dmgM*=1.3;spM*=1.15}}}
   const e={type,x,y:GY,vy:0,face:-side,w:t.w,h:t.h,hp,max:hp,st:'walk',t:0,cd:40+R()*40,flash:0,kvx:0,hitBy:{},air:false,atk:'atk',anim:0,spM,dmgM,cdM,elite};enemies.push(e);return e}
-function spawnBoss(){boss=spawn(mode==='adv'?CHAP[chap].b:'boss');$('boss').firstChild.nodeValue=BN[boss.type];bossLv++;orbT=0;setTimeout(()=>{if(state==='play'&&boss&&!orb&&P.pow<=0)spawnOrb()},1800);orbT=99999;boss.x=camX+VW+90;boss.face=-1;$('boss').style.display='block';banner(BN[boss.type]+' DATANG','#ffcf7a');sfx('bossroar');shake(5,30)}
+function spawnBoss(){boss=spawn(mode==='adv'?CHAP[chap].b:'boss');if(mode==='adv')setTimeout(()=>{if(state==='play')story('b'+chap)},900);$('boss').firstChild.nodeValue=BN[boss.type];bossLv++;orbT=0;setTimeout(()=>{if(state==='play'&&boss&&!orb&&P.pow<=0)spawnOrb()},1800);orbT=99999;boss.x=camX+VW+90;boss.face=-1;$('boss').style.display='block';banner(BN[boss.type]+' DATANG','#ffcf7a');sfx('bossroar');shake(5,30)}
 function addHP(n){const toHp=Math.min(n,100-P.hp);P.hp+=toHp;const rest=n-toHp,toSh=Math.min(rest,100-P.sh);P.sh+=toSh;return[toHp,toSh]}
 function hurtP(dmg,from){if(P.inv>0||P.st==='sp')return;wvHit=true;if(P.sh>0){const a=Math.min(P.sh,dmg);P.sh-=a;dmg-=a;fx('shatter',P.x,P.y-50,1,2);sfx('shield')}P.hp-=dmg;P.inv=60;P.st='hurt';P.t=0;P.vx=-Math.sign(from-P.x||1)*3.4;P.vy=-3.5;P.ground=false;combo=0;comboT=0;shake(5,12);flash=6;flashC='#ff2020';sfx('hurt');
   if(P.hp<=0){P.hp=0;gameOver()}}
@@ -512,7 +562,7 @@ function updHeals(){for(const h of heals){h.t++;h.life--;
 function drawHeals(){ctx.globalCompositeOperation='lighter';for(const h of heals){if(h.life<120&&Math.floor(h.life/5)%2)continue;const X=h.x-camX;
   if(h.t<24)drawF(IM.fx,'fx','hp_drop',Math.floor(h.t/4),X,GY+2,1,1);else drawF(IM.fx,'fx','hp',Math.floor(h.t/5)%8,X,GY-20+Math.sin(h.t*.07)*3,1,1)}ctx.globalCompositeOperation='source-over'}
 function update(){time++;updP();stepCheck();updHeals();updWaves();updShots();updUlt();updBoss();updBears();updOrb();updEnemies();if(quake>0){quake--;shake(quake>60?3.2:2.2,2)}
-  if(mode==='surv')survUpd();else if(advDone){if(--winT===0)winGame()}else{if(!boss&&kills>=nextBoss)spawnBoss();
+  if(mode==='surv')survUpd();else if(advDone){if(--winT===0)winGame()}else{if(chap===6&&boss&&!boss.p2&&boss.hp<boss.max*.5){boss.p2=1;story('m6')}if(!boss&&kills>=nextBoss)spawnBoss();
   const alive=enemies.filter(e=>e.st!=='death'&&!IB(e)).length,maxE=boss?2:Math.min(7,3+Math.floor(kills/8));
   spawnT--;if(spawnT<=0&&alive<maxE){spawn(pickE(Math.max(chap-1,Math.floor(kills/5))));spawnT=Math.max(40,120-kills*2)|0}}
   if(comboT>0){comboT--;if(comboT===0)combo=0}
@@ -613,7 +663,7 @@ function hud(){const s=`${P.sh|0}|${P.hp|0}|${P.en|0}|${score}|${combo}|${kills}
   const c=$('combo');if(combo>=2){c.innerHTML=combo+' HIT<small>'+(combo>=30?'LUAR BIASA!':combo>=15?'HEBAT!':combo>=8?'BAGUS!':'KOMBO')+'</small>';c.style.opacity=1}else c.style.opacity=0}
 
 /* ---------- alur ---------- */
-function startGame(){setHero(selI);chap=Math.min(6,PROG.c);setScene(mode==='surv'?SSV[0]:SCH[chap]);$('hname').textContent=CH[selI].n;auraSnd(false);setTimeout(()=>bgm(true),50);resetP();heals=[];orb=null;orbT=0;bears=[];quake=0;enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];ults=[];clearBoss();texts=[];trail=[];camX=-VW/2;combo=0;comboT=0;score=0;time=0;spawnT=60;kills=0;nextBoss=20;bossLv=0;boss=null;hitstop=0;flash=0;wv=0;wvLeft=0;wvBreak=mode==='surv'?70:0;wvHit=false;advDone=false;winT=0;
+function startGame(){setHero(selI);chap=Math.min(6,PROG.c);setScene(mode==='surv'?SSV[0]:SCH[chap]);$('hname').textContent=CH[selI].n;auraSnd(false);setTimeout(()=>bgm(true),50);resetP();heals=[];orb=null;orbT=0;bears=[];quake=0;enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];ults=[];clearBoss();texts=[];trail=[];camX=-VW/2;combo=0;comboT=0;score=0;time=0;spawnT=60;kills=0;nextBoss=20;bossLv=0;boss=null;hitstop=0;flash=0;wv=0;wvLeft=0;wvBreak=mode==='surv'?70:0;wvHit=false;advDone=false;winT=0;if(mode==='adv')setTimeout(()=>{if(state==='play')story(chap===1&&!PROG.pro?'pro':'i'+chap,()=>{if(chap===1&&!PROG.pro){PROG.pro=1;saveProg();story('i1')}})},60);
   for(const q in Q)Q[q]=false;state='play';$('menu').style.display='none';$('over').style.display='none';$('hud').style.display='flex';$('pad').style.display='flex';$('pauseBtn').style.display='block';$('boss').style.display='none';
   $('best').textContent='TERBAIK '+(mode==='surv'?(survBest[0]?survBest[0].s:0):best);hudLast='';if(mode==='surv')toast('<b>MODE BERTAHAN</b> · bertahan selama mungkin. Tiap gelombang selesai: bonus skor + nyawa 15. Jenderal datang tiap 5 gelombang.',5000);else toast('<b>'+TIPS[heroI]+'</b><br>⚔ di udara = serangan udara · ▼+⚔ di udara = hantaman · ★ saat penuh = Jurus elemen',5000)}
 function gameOver(){state='over';auraSnd(false);bgm(false);
@@ -621,8 +671,8 @@ function gameOver(){state='over';auraSnd(false);bgm(false);
     setTimeout(()=>showOver('GUGUR',`Bertahan sampai <b>gelombang ${wv}</b> · skor <b>${score}</b> · ${kills} musuh${rec?'<br><span style="color:#ffd060">★ REKOR BARU ★</span>':''}`,ent),800)}
   else{if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
     setTimeout(()=>showOver('KALAH',`Skor <b>${score}</b> · musuh dikalahkan ${kills} · terbaik ${best}`),800)}}
-function winGame(){state='over';auraSnd(false);bgm(false);sfx('power');if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
-  showOver('BAB '+chap+' SELESAI',`${CHAP[chap].t} terbebas!${CHAP[chap].u>=0?' '+CH[CHAP[chap].u].n+' kini bisa dimainkan.':''}<br>Skor <b>${score}</b> · ${kills} musuh · terbaik ${best}<br><span style="color:#9a9ab8">${chap<6?'Berikutnya: Bab '+(chap+1)+' · '+CHAP[chap+1].t:'TAMAT! Raja Undead tumbang.'}</span>`)}
+let wonS=0;function winGame(){if(mode==='adv'&&!wonS){wonS=1;story('w'+chap,()=>{state='play';winGame()});return}wonS=0;state='over';auraSnd(false);bgm(false);sfx('power');if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
+  showOver('BAB '+chap+' SELESAI',`${CHAP[chap].t} terbebas!${CHAP[chap].u>=0?' '+CH[CHAP[chap].u].n+' kini bisa dimainkan.':''}<br>Skor <b>${score}</b> · ${kills} musuh · terbaik ${best}<br><span style="color:#9a9ab8">${chap<6?'Berikutnya: Bab '+(chap+1)+' · '+CHAP[chap+1].t:'TAMAT! Tanah Enam Penjuru kembali damai... untuk sekarang.'}</span>`)}
 function boardHTML(ent){if(!survBest.length)return'';let h='<p style="margin:4px 0 3px;color:#ffcf7a">PAPAN SKOR BERTAHAN</p><table><tr><th>#</th><th>SKOR</th><th>GEL.</th><th>MUSUH</th><th>TGL</th></tr>';
   survBest.forEach((r,i)=>{const d=new Date(r.t);h+=`<tr${r===ent?' class="me"':''}><td>${i+1}</td><td>${r.s}</td><td>${r.w}</td><td>${r.k}</td><td>${d.getDate()}/${d.getMonth()+1}</td></tr>`});return h+'</table>'}
 function showOver(t,s,ent){if(state!=='over')return;$('overT').textContent=t;$('overS').innerHTML=s;$('overL').innerHTML=mode==='surv'?boardHTML(ent):'';$('over').style.display='flex';$('pad').style.display='none'}
@@ -792,13 +842,14 @@ function renderAt(k){const L=movers(),c=camX;
 function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=Math.min(100,dt);
   if(SS>1&&state==='play'&&dt<200){slow=clamp(slow+(dt>24?1:-.5),0,90);if(slow>=90){SS=1;layout()}}
   while(acc>=TICK){acc-=TICK;keepPrev();
-    if(state==='pause'){if(pressed('back')||pressed('atk'))resumeGame()}
+    if(state==='story')stTick();
+    else if(state==='pause'){if(pressed('back')||pressed('atk'))resumeGame()}
     else if(state==='play'&&pressed('back'))pauseGame();
     else if(state==='play'){if(hitstop>0)hitstop--;else{update();for(const q in Q)Q[q]=false}}
     else{time++;camX+=.5;stepFx();if(state==='select')selInput();else if(state==='mode')modeInput();if(state==='over'){for(const e of enemies)e.t++}}}
   renderAt(acc/TICK);if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
-if(/uji/.test(location.hash))window.__g={wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
+if(/uji/.test(location.hash))window.__g={get ST(){return ST},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
 }
 </script>
 <script>
