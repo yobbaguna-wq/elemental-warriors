@@ -266,11 +266,19 @@ function damage(e,o){const dir=o.dir||Math.sign(e.x-P.x)||P.face,isB=IB(e),crit=
   hitstop=Math.max(hitstop,Math.ceil((o.stop||3)*.6));shake(o.shake||1.6,6);fx('spark',e.x-dir*e.w*.2,e.y-e.h*.55,dir,2);
   if(P.st==='atk'&&P.step===3&&!isB&&slowT<=0){slowMo(7,2);camZoom(1.05,10,P.x,P.y-50)}combo++;comboT=150;P.en=Math.min(100,P.en+(o.en===undefined?6:o.en));score+=5*(1+Math.floor(combo/10))*o.dmg;dmgText(e.x,e.y-e.h-6,o.dmg*7+(R()*4|0),crit?'crit':combo>=10?'#9fe0ff':'#fff');if(crit){hitstop=Math.max(hitstop,3);shake(2.6,7);critSnd()}sfx(e.type==='zomb'?'zhit':'hit');wHit();
   if(e.hp<=0)killE(e)}
-// serpihan tulang/daging saat musuh pecah
-const DBC={skel:['#e8e0c8','#c8bfa4','#7a2a20','#3a3030'],zomb:['#8a9a6a','#5a4a3a','#7a2a20','#c8bfa4'],arch:['#e8e0c8','#c8bfa4','#5a3a28','#2a2a3a'],dog:['#e8e0c8','#5a4a3a','#3a2a24','#c8bfa4']};
-function bones(e){const C=DBC[e.type]||DBC.skel;for(let i=0;i<10;i++){const w=3+R()*7,h=2+R()*3;debris.push({x:e.x+(R()-.5)*e.w*.6,y:GY-4-R()*e.h*.4,vx:(R()-.5)*6+e.kvx*.4,vy:-(2+R()*5),rot:R()*6,spin:(R()-.5)*.5,w,h,c:C[i%C.length],life:70+R()*30|0})}
+// serpihan saat musuh pecah: tulang-tulang kecil dan satu tengkorak (gambar pixel dibuat dengan kode)
+const BPX={skull:['..XXXXXXX..','.XWWWWWWWX.','XWWWWWWWWSX','XWWWWWWWWSX','XWBBWWWBBSX','XWBBWWWBBSX','XWWWWBWWWSX','.XSWWWWWSX.','..XWXWXWX..','...XXXXX...'],
+ bone:['.XX......XX.','XWWXXXXXXWWX','.XWWWWWWWSX.','XWSXXXXXXSSX','.XX......XX.'],
+ bone2:['.XX....XX.','XWWXXXXWWX','.XWWWWWSX.','XSSXXXXSSX','.XX....XX.'],
+ rib:['XXXX.....','XWWWXX...','.XXSWWXX.','...XXSWWX','.....XXXX']},
+ DBC={skel:['#ece4cc','#b8ae94'],zomb:['#b4bc90','#7e8a5e'],arch:['#ece4cc','#b8ae94'],dog:['#e4d8c0','#a89a80']},BSP={};
+function boneSpr(k,c){const id=k+c[0];if(BSP[id])return BSP[id];const m=BPX[k],cv=document.createElement('canvas');cv.width=m[0].length;cv.height=m.length;const g=cv.getContext('2d');
+  m.forEach((r,y)=>[...r].forEach((ch,x)=>{const col=ch==='X'?'#2a2018':ch==='W'?c[0]:ch==='S'?c[1]:ch==='B'?'#120c0a':null;if(col){g.fillStyle=col;g.fillRect(x,y,1,1)}}));return BSP[id]=cv}
+function bones(e){const C=DBC[e.type]||DBC.skel,top=GY-e.h*.55,ks=['bone','bone2','rib','bone','rib','bone2'];
+  debris.push({img:boneSpr('skull',C),x:e.x,y:top,vx:e.kvx*.5+(R()-.5)*2,vy:-(5+R()*2),rot:0,spin:(R()-.5)*.35,life:110,sc:1.5});
+  for(let i=0;i<6;i++)debris.push({img:boneSpr(ks[i],C),x:e.x+(R()-.5)*e.w*.6,y:GY-6-R()*e.h*.4,vx:(R()-.5)*6+e.kvx*.4,vy:-(2+R()*5),rot:R()*6,spin:(R()-.5)*.5,life:80+R()*30|0,sc:1.2+R()*.3});
   for(let i=0;i<6;i++)dust.push({x:e.x+(R()-.5)*30,y:GY-3,vx:(R()-.5)*2.4,vy:-R()*.8,r:4+R()*4,life:30,max:30})}
-function drawDebris(){for(const b of debris){ctx.save();ctx.globalAlpha=Math.min(1,b.life/20);ctx.translate(Math.round(b.x-camX),Math.round(b.y));ctx.rotate(b.rot);ctx.fillStyle='#000';ctx.fillRect(-b.w/2-1,-b.h/2-1,b.w+2,b.h+2);ctx.fillStyle=b.c;ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h);ctx.restore()}}
+function drawDebris(){for(const b of debris){const im=b.img,w=im.width*b.sc,h=im.height*b.sc;ctx.save();ctx.globalAlpha=Math.min(1,b.life/20);ctx.translate(Math.round(b.x-camX),Math.round(b.y-h*.4));ctx.rotate(b.rot);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}}
 function drawDust(){for(const d of dust){ctx.globalAlpha=Math.max(0,d.life/d.max)*.42;ctx.fillStyle=d.c||'#d8cdb8';ctx.beginPath();ctx.arc(d.x-camX,d.y,d.r,0,7);ctx.fill()}ctx.globalAlpha=1}
 function dustAt(x,n,dir,sp){for(let i=0;i<n;i++)dust.push({x:x+(R()-.5)*8,y:GY-2-R()*3,vx:dir*(.4+R()*sp)+(dir?0:(R()-.5)*2.4),vy:-(.15+R()*.5),r:2.5+R()*2.5,life:20+R()*12|0,max:30})}
 function dropHeal(x,n){for(let i=0;i<n;i++)heals.push({x:x+(i-(n-1)/2)*34,t:0,life:520})}
@@ -986,7 +994,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.textContent='versi 36';v.style.cssText='position:absolute;right:8px;bottom:6px;font:10px monospace;color:#8a84b0;pointer-events:none';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.textContent='versi 37';v.style.cssText='position:absolute;right:8px;bottom:6px;font:10px monospace;color:#8a84b0;pointer-events:none';$('menu').appendChild(v)}
 if(/uji/.test(location.hash))window.__g={get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
 }
 </script>
