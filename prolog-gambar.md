@@ -6,9 +6,9 @@ Masukkan ke game sebagai AS.img.pr1 … pr15; panel tanpa gambar memakai sprite 
 
 | # | Status | Adegan |
 |---|--------|--------|
-| pr1 | dibuat 18 Des | Enam pendekar di puncak Kuil Langit saat senja |
-| pr2 | dibuat 18 Des | Enam pendekar menyegel Raja Undead dengan lingkaran cahaya |
-| pr3 | dibuat 18 Des | Raja Undead dirantai, tangan menggapai, marah |
+| pr1 | MASUK GAME | Enam pendekar di puncak Kuil Langit saat senja |
+| pr2 | MASUK GAME | Enam pendekar menyegel Raja Undead dengan lingkaran cahaya |
+| pr3 | MASUK GAME | Raja Undead dirantai, tangan menggapai, marah |
 | pr4 | belum | Desa damai di tepi sungai, anak-anak main layangan, sawah, jembatan batu |
 | pr5 | belum | Festival lampion malam, anak-anak tertawa membawa lampion, barongsai |
 | pr6 | belum | Bulan Ungu raksasa di atas desa, warga & anak ketakutan (siluet) |
@@ -23,3 +23,6 @@ Masukkan ke game sebagai AS.img.pr1 … pr15; panel tanpa gambar memakai sprite 
 | pr15 | belum | Fajar: Beruang Es berdiri di atas air, golok terangkat, pusaran air & es |
 
 Catatan: paket gratis ElevenLabs membatasi jumlah gambar per hari (18 Des berhenti setelah 3 gambar).
+
+Rasio gambar: pr4, pr7, pr10, pr15 = 3:2 (satu halaman penuh). pr5, pr6, pr8, pr9, pr11–pr14 = 1:1 (dua panel berdampingan).
+Gambar baru dikompres ke WebP (3:2 → 960×640, 1:1 → 720×720, kualitas 80) lalu dimasukkan ke AS.img.
