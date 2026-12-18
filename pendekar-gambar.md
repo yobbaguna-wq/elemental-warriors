@@ -49,6 +49,8 @@ Potong: `python3 tools/potong_gerak.py LEMBAR.png 1-api-naga run` → `a/src/1-a
 Bangun & pasang satu tokoh: simpan lembar di `sumber/TOKOH/` (nama seperti 1-api-naga), lalu
 `python3 tools/bangun_tokoh.py 1-api-naga n` (cek /tmp/ew/cek_hero_n.png) → `python3 tools/pasang_atlas.py n` → kode jurus/efek tokoh → `python3 tools/rilis.py --naik`.
 Naga (v39): semua gerakan, efek (latar hitam, digambar aditif), jurus TOMBAK NAGA MEMBARA, terpental bila kena ≥14, pose tumbang saat gugur. Layar pilih (v40): tokoh dengan pose menang tampil baru — tidak dipilih = diam biasa (berwarna, agak redup), dipilih = berapi + pose menang + latar hewan.
+Kartu terpilih: bingkai berapi (warna per elemen, FPAL), tokoh pose menang. Font seluruh game: Pixelify Sans (OFL, tertanam base64). Kotak percakapan: bingkai piksel kayu-emas (pxBox/pxTip).
+Potret lama untuk prompt P1: `pakem/potret-lama/`.
 Gambar layar pilih: `python3 tools/sel_tokoh.py 1-api-naga 0 --latar latar.png --potret potret.png` (keduanya opsional; Naga sementara memakai naga lilit & potongan kepala pakem).
 
 Pose diam: dari pakem, napas lewat kode (cutout). Gerak besar tetap frame gambar.
