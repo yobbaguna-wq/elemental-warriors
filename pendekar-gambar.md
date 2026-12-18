@@ -61,3 +61,14 @@ Efek jurus (fx_*) tetap memakai gambar lama dulu.
 | D Lompat & udara | belum | belum | belum | belum | belum | belum |
 | E Jurus & terkena | belum | belum | belum | belum | belum | belum |
 | F Dash | belum | belum | belum | belum | belum | belum |
+
+## Kekhasan per tokoh (18 Des, sedang dikerjakan)
+
+Pakem v2 (`pakem/lembar-induk.png`) seragam, hanya Beruang yang punya ciri tambahan (kerah bulu).
+Tiap tokoh diberi satu ciri siluet (kepala/bahu/pinggang) + satu ciri kecil, supaya tetap dikenali di ukuran 100 px.
+- Naga: pelindung bahu sisik naga merah-emas, ikat kepala merah berekor panjang, ujung jubah berpola lidah api
+- Beruang: kerah bulu (tetap), sarung tangan berlapis es, kalung cakar beruang
+- Singa: bahu batu besar bermotif kepala singa emas, sarung tangan logam tebal, sabuk lebar berpaku emas
+- Pegasus: mantel bahu dari bulu sayap putih, pelindung lengan pemanah, pita sabuk putih panjang berkibar
+- Kera: lingkar kepala emas (seperti Sun Wukong), lilitan sulur & daun di lengan bawah, ujung jubah compang-camping bentuk daun
+- Cheetah: syal bulu cheetah bertotol di leher, sarung tangan bercakar logam, ujung jubah bergerigi bentuk petir
