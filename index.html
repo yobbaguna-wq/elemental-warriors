@@ -784,7 +784,7 @@ function updHeals(){for(const h of heals){h.t++;h.life--;
 function drawHeals(){ctx.globalCompositeOperation='lighter';for(const h of heals){if(h.life<120&&Math.floor(h.life/5)%2)continue;const X=h.x-camX;
   if(h.t<24)drawF(IM.fx,'fx','hp_drop',Math.floor(h.t/4),X,GY+2,1,1);else drawF(IM.fx,'fx','hp',Math.floor(h.t/5)%8,X,GY-20+Math.sin(h.t*.07)*3,1,1)}ctx.globalCompositeOperation='source-over'}
 function update(){time++;updBoom();updP();stepCheck();updHeals();updWaves();updShots();updUlt();updBoss();updBears();updOrb();updEnemies();if(quake>0){quake--;shake(quake>60?3.2:2.2,2)}
-  if(mode==='surv')survUpd();else if(advDone){if(--winT===0)winGame()}else{if(chap===6&&boss&&!boss.p2&&boss.hp<boss.max*.5){boss.p2=1;story('m6')}if(!boss&&kills>=nextBoss)spawnBoss();
+  if(mode==='surv')survUpd();else if(goPh)goUpd();else if(advDone){if(--winT===0)winGame()}else{if(chap===6&&boss&&!boss.p2&&boss.hp<boss.max*.5){boss.p2=1;story('m6')}if(!boss&&kills>=nextBoss)spawnBoss();
   const alive=enemies.filter(e=>e.st!=='death'&&!IB(e)).length,maxE=boss?2:Math.min(7,3+Math.floor(kills/8));
   spawnT--;if(spawnT<=0&&alive<maxE){spawn(pickE(Math.max(chap-1,Math.floor(kills/5))));spawnT=Math.max(40,120-kills*2)|0}}
   if(comboT>0){comboT--;if(comboT===0)combo=0}
@@ -885,7 +885,7 @@ function render(){if(!loaded)return;ctx.save();if(shakeT>0)ctx.translate(Math.ro
   ctx.restore();
   if(flash>0){ctx.globalAlpha=flash/16;ctx.fillStyle=flashC;ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1}
   if(state==='select')drawSel();else if(state==='mode')drawMode();else if(state==='chap')drawChap();else if(state==='story')drawComic();
-  if(state==='play'||state==='pause'){hud();fbTick()}}
+  if(state==='play'||state==='pause'){hud();fbTick();if(goPh||goF>0)drawGo()}}
 /* ---------- bar darah mewah (v59): bingkai elemen, isi mengalir, jejak kerusakan, menyusut halus, partikel tepi, getar ---------- */
 // palet tiap elemen: d gelap, m inti, l terang, g kilau, p warna partikel, gr gravitasi partikel, sp kecepatan aliran
 const FBE=[
@@ -956,15 +956,31 @@ function hud(){const s=`${P.sh|0}|${P.hp|0}|${P.en|0}|${score}|${combo}|${kills}
   const c=$('combo');if(combo>=2){c.innerHTML=combo+' HIT<small>'+(combo>=30?'LUAR BIASA!':combo>=15?'HEBAT!':combo>=8?'BAGUS!':'KOMBO')+'</small>';c.style.opacity=1}else c.style.opacity=0}
 
 /* ---------- alur ---------- */
-function startGame(){setHero(selI);fbReset();booms=[];chap=mode==='adv'&&chapPick?chapPick:Math.min(6,PROG.c);setScene(mode==='surv'?SSV[0]:SCH[chap]);$('hname').textContent=CH[selI].n;auraSnd(false);setTimeout(()=>bgm(true),50);resetP();chg=null;heals=[];orb=null;orbT=0;bears=[];quake=0;enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];ults=[];clearBoss();texts=[];trail=[];dust=[];debris=[];zoomK=1;zoomT=0;slowT=0;camX=-VW/2;combo=0;comboT=0;score=0;time=0;spawnT=60;kills=0;nextBoss=20;bossLv=0;boss=null;hitstop=0;flash=0;wv=0;wvLeft=0;wvBreak=mode==='surv'?70:0;wvHit=false;advDone=false;winT=0;if(mode==='adv')setTimeout(()=>{if(state==='play')story(chap===1&&!PROG.pro?'pro':'i'+chap,()=>{if(chap===1&&!PROG.pro){PROG.pro=1;saveProg();story('i1')}})},60);
+function startGame(){setHero(selI);fbReset();booms=[];chap=mode==='adv'&&chapPick?chapPick:Math.min(6,PROG.c);setScene(mode==='surv'?SSV[0]:SCH[chap]);$('hname').textContent=CH[selI].n;auraSnd(false);setTimeout(()=>bgm(true),50);resetP();chg=null;heals=[];orb=null;orbT=0;bears=[];quake=0;enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];ults=[];clearBoss();texts=[];trail=[];dust=[];debris=[];zoomK=1;zoomT=0;slowT=0;camX=-VW/2;combo=0;comboT=0;score=0;time=0;spawnT=60;kills=0;nextBoss=20;bossLv=0;boss=null;hitstop=0;flash=0;wv=0;wvLeft=0;wvBreak=mode==='surv'?70:0;wvHit=false;advDone=false;winT=0;goPh=0;goF=0;if(mode==='adv')setTimeout(()=>{if(state==='play')story(chap===1&&!PROG.pro?'pro':'i'+chap,()=>{if(chap===1&&!PROG.pro){PROG.pro=1;saveProg();story('i1')}})},60);
   for(const q in Q)Q[q]=false;state='play';$('menu').style.display='none';$('over').style.display='none';$('hud').style.display='flex';$('pad').style.display='flex';$('pauseBtn').style.display='block';$('boss').style.display='none';
   $('best').textContent='TERBAIK '+(mode==='surv'?(survBest[0]?survBest[0].s:0):best);hudLast='';if(mode==='surv')toast('<b>MODE BERTAHAN</b> · bertahan selama mungkin. Tiap gelombang selesai: bonus skor + nyawa 15. Jenderal datang tiap 5 gelombang.',5000);else toast('<b>'+TIPS[heroI]+'</b><br>⚔ di udara = serangan udara · ▼+⚔ di udara = hantaman · ★ saat penuh = Jurus elemen',5000)}
+// v63: transisi antar bab (Petualangan). Bos penjara tumbang -> cerita -> tulisan GO -> jalan ke kanan -> layar gelap -> bab berikutnya
+// goPh: 0 mati, 1 menunggu pemain berjalan ke kanan, 2 layar menggelap, 3 layar terang lagi lalu cerita pembuka bab
+let goPh=0,goT=0,goX=0,goF=0;const GO_JARAK=380;
+function startGo(){if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}advDone=false;winT=0;goPh=1;goT=0;goX=P.x;goF=0;enemies=enemies.filter(e=>e.st==='death');banner('MAJU KE KANAN ➜','#ffcf7a');sfx('power')}
+function goUpd(){goT++;
+  if(goPh===1){if(P.x-goX>=GO_JARAK){goPh=2;goF=0;sfx('swish2')}}
+  else if(goPh===2){goF=Math.min(1,goF+1/26);if(goF>=1)nextChap()}
+  else if(goPh===3){goF=Math.max(0,goF-1/30);if(goF<=0){goPh=0;story('i'+chap)}}}
+function nextChap(){chap=Math.min(6,chap+1);if(chapPick)chapPick=chap;setScene(SCH[chap]);
+  enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];heals=[];orb=null;orbT=0;bears=[];booms=[];clearBoss();boss=null;$('boss').style.display='none';
+  kills=0;nextBoss=20;spawnT=120;combo=0;comboT=0;advDone=false;winT=0;texts=[];dust=[];debris=[];hudLast='';goPh=3;goF=1}
+function drawGo(){if(goPh===1){const t=goT,dx=Math.sin(t*.12)*6,x=VW-96+dx,y=118;{ctx.save();ctx.globalAlpha=.75+.25*Math.sin(t*.2);
+    txt('GO',x,y,'#ffcf7a',30,'center');ctx.fillStyle='#000';ctx.beginPath();ctx.moveTo(x+30,y-24);ctx.lineTo(x+56,y-12);ctx.lineTo(x+30,y);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#ffcf7a';ctx.beginPath();ctx.moveTo(x+28,y-26);ctx.lineTo(x+54,y-14);ctx.lineTo(x+28,y-2);ctx.closePath();ctx.fill();ctx.restore()}
+    const k=clamp((P.x-goX)/GO_JARAK,0,1),bx=VW-130;ctx.fillStyle='#000';ctx.fillRect(bx-1,y+11,94,9);ctx.fillStyle='#ffcf7a';ctx.fillRect(bx,y+12,92,7);ctx.fillStyle='#3a1a08';ctx.fillRect(bx+1,y+13,90,5);ctx.fillStyle='#ffcf7a';ctx.fillRect(bx+1,y+13,90*k,5)}
+  if(goF>0){ctx.fillStyle='rgba(0,0,0,'+goF+')';ctx.fillRect(0,0,VW,VH);if(goPh===2&&goF>.85||goPh===3&&goF>.6){ctx.globalAlpha=goPh===2?(goF-.85)/.15:(goF-.6)/.4;txt('BAB '+(goPh===2?Math.min(6,chap+1):chap),VW/2,VH/2-10,'#ffcf7a',22);txt(CHAP[goPh===2?Math.min(6,chap+1):chap].t,VW/2,VH/2+18,'#ffffff',16);ctx.globalAlpha=1}}}
 function gameOver(){state='over';P.dieAt=performance.now();auraSnd(false);bgm(false);
   if(mode==='surv'){const ent={s:score,w:wv,k:kills,t:Date.now()};survBest.push(ent);survBest.sort((a,b)=>b.s-a.s);survBest=survBest.slice(0,5);const rec=survBest[0]===ent&&score>0;try{localStorage.setItem('ew_surv',JSON.stringify(survBest))}catch(e){}
     setTimeout(()=>showOver('GUGUR',`Bertahan sampai <b>gelombang ${wv}</b> · skor <b>${score}</b> · ${kills} musuh${rec?'<br><span style="color:#b8460a;font-weight:bold">★ REKOR BARU ★</span>':''}`,ent),800)}
   else{if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
     setTimeout(()=>showOver('KALAH',`Skor <b>${score}</b> · musuh dikalahkan ${kills} · terbaik ${best}`),800)}}
-let wonS=0;function winGame(){if(mode==='adv'&&!wonS){wonS=1;story('w'+chap,()=>{state='play';winGame()});return}wonS=0;if(chapPick)chapPick=Math.min(6,chap+1);state='over';auraSnd(false);bgm(false);sfx('power');if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
+let wonS=0;function winGame(){if(mode==='adv'&&!wonS){wonS=1;story('w'+chap,()=>{state='play';if(chap<6){wonS=0;startGo()}else winGame()});return}wonS=0;if(chapPick)chapPick=Math.min(6,chap+1);state='over';auraSnd(false);bgm(false);sfx('power');if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
   showOver('BAB '+chap+' SELESAI',`${CHAP[chap].t} terbebas!${CHAP[chap].u>=0?' '+CH[CHAP[chap].u].n+' kini bisa dimainkan.':''}<br>Skor <b>${score}</b> · ${kills} musuh · terbaik ${best}<br><span style="color:#6a4020">${chap<6?'Berikutnya: Bab '+(chap+1)+' · '+CHAP[chap+1].t:'TAMAT! Tanah Enam Penjuru kembali damai... untuk sekarang.'}</span>`)}
 function boardHTML(ent){if(!survBest.length)return'';let h='<p style="margin:4px 0 3px;color:#8a1406;font-weight:bold">PAPAN SKOR BERTAHAN</p><table><tr><th>#</th><th>SKOR</th><th>GEL.</th><th>MUSUH</th><th>TGL</th></tr>';
   survBest.forEach((r,i)=>{const d=new Date(r.t);h+=`<tr${r===ent?' class="me"':''}><td>${i+1}</td><td>${r.s}</td><td>${r.w}</td><td>${r.k}</td><td>${d.getDate()}/${d.getMonth()+1}</td></tr>`});return h+'</table>'}
@@ -1247,7 +1263,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 62';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 63';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
@@ -1256,7 +1272,7 @@ $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...'
 // tombol keluar: tutup aplikasi bila diizinkan; kalau tidak, beri petunjuk
 $('quitBtn').onclick=()=>{try{auraSnd(false);bgm(false)}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   try{window.close()}catch(e){}setTimeout(()=>{const b=$('quitBtn');b.textContent='TEKAN KEMBALI / BERANDA HP';setTimeout(()=>b.textContent='✕ KELUAR',3500)},300)};
-if(/uji/.test(location.hash))window.__g={killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
+if(/uji/.test(location.hash))window.__g={killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},get goPh(){return goPh},get chap(){return chap},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
 }
 </script>
 <script type="module" src="a/pixelfx/pfx.js"></script>
