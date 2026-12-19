@@ -56,6 +56,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   (GO, jalan ke kanan, layar gelap, bab berikutnya; `startGo`/`goUpd`/`nextChap`) · v64 pilihan Layar TV (CRT) MATI/RINGAN/KUAT.
 - Deskripsi teks pendekar untuk prompt: pakai bagian "Ciri yang mengikat" di `pendekar-gambar.md` (diperbarui 19 Des) atau
   `tools/prompt/prompt-pendekar.html`; acuan utama tetap gambar `pakem/lampiran/`.
-- v65 panel ending `end1` (prolog/end1.webp) di cerita w6 + lagu kemenangan `m_win` (prolog/m_win.mp3, diputar di w6 dan layar TAMAT; kalau file belum ada, game diam saja).
+- v65 panel ending `end1` (prolog/end1.webp) di cerita w6 + lagu kemenangan `m_win` (prolog/m_win.mp3, diputar di w6 dan layar TAMAT; kalau file belum ada, game diam saja). v66: m_win dipasang (Stable Audio, 59 dtk, bagian awal pelan, puncak mulai ±36 dtk).
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
