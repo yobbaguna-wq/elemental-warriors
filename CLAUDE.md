@@ -1,0 +1,57 @@
+# Elemental Warriors: catatan untuk Claude
+
+Game aksi side-scroller pixel 16-bit bertema wuxia, dimainkan di HP sebagai PWA di GitHub Pages
+(repo `yobbaguna-wq/elemental-warriors`, cabang `main` = situs langsung). Pengguna berbahasa Indonesia:
+balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di ChatGPT, lalu Claude merapikannya.
+
+## Peta repo
+- `index.html` (~600 KB): seluruh game dalam satu file. Skrip utama dibungkus blok `{ ... }`, jadi
+  variabelnya tidak global (lihat `window.__g` di bawah). Kanvas logis 640×360.
+- `a/img`, `a/snd`: aset dengan sidik isi di nama file (`nama-1a2b3c4d.webp`), dicache selamanya.
+- `a/pixelfx/`: salinan efek dari patch-gg/pixelfx (MIT, LICENSE + NOTICE ikut). Modul ES dimuat
+  `a/pixelfx/pfx.js` ke `window.PFX`. Menambah efek = salin file efek + `_lib.js` kategorinya
+  (cek dulu isinya: tidak boleh ada fetch/eval/akses jaringan), lalu daftarkan di `pfx.js`.
+  Jangan jalankan `npm ci` atau build di repo pixelfx (diblokir pemeriksaan keamanan).
+- `sw.js`: service worker. `CACHE='ew-vNN'`, daftar `FILES` (termasuk semua `a/pixelfx/*.js`) dan `ASSETS`.
+- `pakem/`: PAKEM 6 pendekar (dikunci 18 Des 2026, JANGAN diubah). Detail di `pendekar-gambar.md`.
+- `sumber/`: lembar mentah ChatGPT per tokoh. `prolog/` + `prolog-gambar.md`: komik prolog.
+- `tools/`: skrip Python (potong lembar, bangun atlas, pasang ke index.html, rilis). Baca komentar
+  baris pertama tiap skrip untuk cara pakainya.
+
+## Hal penting di kode
+- Pendekar `heroI`: 0 Naga Api (tombak), 1 Beruang Es (golok), 2 Singa Bumi (palu), 3 Pegasus Angin (panah),
+  4 Kera Rimba (tongkat), 5 Cheetah Petir (kapak, masih terkunci `CH[5].open=0`).
+- Garis tanah: `GL=312` untuk lapisan latar (gerbang, kuil), `GY=GL+GD` (GD=12) untuk kaki semua
+  karakter dan efek. Ubah `GD` untuk menaikkan atau menurunkan tempat berdiri.
+- Bos: `BOSSES`/`BN` (pjapi, pjtanah, pjangin, pjkayu, pjpetir = penjara elemen; raja = Raja Undead;
+  boss = Jenderal Tengkorak di Mode Bertahan). Kematian bos ada di `killE`, memanggil `boom(e)`.
+- Bar darah HUD: kanvas `#hpc` dan `#bossc`, digambar `fbTick()` tiap frame (blok "bar darah mewah").
+  Isi darah selalu merah; warna elemen dipakai di bingkai dan partikel.
+- Efek pixelfx: `pfx(nama,x,detik,opsi)`, `boom(e)` (ledakan bos, palet per penjara di `BPAL`),
+  `UFX` (efek tanah jurus pamungkas per pendekar, dipicu `ultFx()` dari `ult()`). Diperbarui 30 fps,
+  maksimal 3 sekaligus. Ledakan besar ±9 ms/langkah, jadi jangan tambah efek berat tanpa mengukur.
+- Jurus pamungkas asli (sprite) ada di `ult()` / `updUlt()`; efek pixelfx hanya tambahan visual.
+
+## Menguji di browser (wajib setelah mengubah gameplay atau tampilan)
+1. Server: `cd` ke repo, lalu `setsid nohup python3 -m http.server 8765 >/tmp/srv.log 2>&1 < /dev/null &`
+   (server biasa mati di antara giliran; nyalakan ulang kalau koneksi ditolak).
+2. Playwright Python + `/usr/bin/google-chrome` dengan `args=['--no-proxy-server']`.
+3. Buka `http://localhost:8765/index.html#uji`. Hash `#uji` membuat `window.__g` (state, P, enemies,
+   spawn, spawnBoss, killE, ult, pfx, booms, setMode, openSel, setSel, selGo, modeGo, stNext, chapX, camX, ...).
+4. Mulai main: `__g.openSel();__g.setSel(i);__g.selGo();__g.modeGo()`, lalu panggil `__g.stNext()`
+   berulang selama `__g.state==='story'`. Setelah `spawnBoss()` di Petualangan, tunggu ±1,6 detik dan
+   lewati lagi cerita bosnya sebelum menguji.
+5. Ambil screenshot dan lihat hasilnya. Untuk HP, ukur juga biaya per langkah kalau menambah efek.
+
+## Rilis
+1. `python3 tools/rilis.py --naik`: menyamakan daftar aset di sw.js dan menaikkan versi
+   (`'versi NN'` di index.html + `ew-vNN` di sw.js). Kalau menambah file di `a/pixelfx`, tambahkan juga
+   ke `FILES` di sw.js (rilis.py hanya mengurus `a/img` dan `a/snd`).
+2. Commit dengan format `vNN: ringkasan perubahan dalam Bahasa Indonesia`, lalu push ke `main`.
+3. Ingatkan pengguna menekan ⟳ PERBARUI di menu sampai label versi baru muncul.
+
+## Riwayat singkat
+- v59 bar darah mewah · v60 ledakan bos (pixelfx) · v61 efek jurus pixelfx ·
+  v62 karakter turun ke tengah jalan, bar bos pindah ke atas.
+- Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
+  alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
