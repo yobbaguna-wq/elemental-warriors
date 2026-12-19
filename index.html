@@ -19,6 +19,11 @@
 html,body{margin:0;height:100%;background:#000;color:#eee;font-family:Cinzel,monospace;overflow:hidden;touch-action:none}
 #view{position:fixed;left:50%;top:0;transform:translateX(-50%)}
 #c{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+/* v64: efek layar TV tabung (CRT), pilihan di menu: MATI / RINGAN / KUAT */
+#crt,#crtg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:none}
+#crtg{mix-blend-mode:screen;opacity:.5;image-rendering:auto}
+#crt.r1{display:block;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.32) 100%),repeating-linear-gradient(to bottom,transparent 0 calc(var(--sl)*.5),rgba(0,0,0,.16) calc(var(--sl)*.5) var(--sl))}
+#crt.r2{display:block;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(to bottom,transparent 0 calc(var(--sl)*.5),rgba(0,0,0,.3) calc(var(--sl)*.5) var(--sl)),repeating-linear-gradient(to right,rgba(255,40,40,.07) 0 var(--px),rgba(40,255,40,.07) var(--px) calc(var(--px)*2),rgba(40,80,255,.07) calc(var(--px)*2) calc(var(--px)*3))}
 #hud{position:absolute;left:0;top:0;right:0;padding:6px 8px;display:none;justify-content:space-between;align-items:flex-start;pointer-events:none;font-size:11px;font-weight:bold;text-shadow:1px 1px 0 #000}
 .bars{display:flex;flex-direction:column;gap:3px;width:36%;max-width:220px}
 .lbl{display:flex;justify-content:space-between}
@@ -91,6 +96,7 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
 <body>
 <div id="view">
   <canvas id="c" width="640" height="360"></canvas>
+  <canvas id="crtg" width="160" height="90"></canvas><div id="crt"></div>
   <div id="hud">
     <div class="bars">
       <div class="lbl"><span id="hname">BERUANG ES</span><span id="hpt">100</span></div>
@@ -113,7 +119,7 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
   <canvas id="logo" width="421" height="305"></canvas>
   <h2>PETUALANGAN · BERTAHAN</h2>
   <p class="desc">Mode Petualangan: bebaskan Kuil Senja, kalahkan 20 musuh lalu Jenderal Tengkorak. Mode Bertahan: gelombang musuh tanpa akhir, bos tiap 5 gelombang, kejar skor tertinggi. Ambil orb emas untuk aura air: serangan 2x lipat selama 15 detik. Orb merah dari musuh memulihkan 20 nyawa; kalau nyawa penuh, kelebihannya jadi Pelindung Es (bar oranye, maks +100).</p>
-  <div><button class="btn" id="startBtn">MULAI</button><button class="btn alt" id="muteBtn">Suara: NYALA</button><button class="btn alt" id="installBtn" style="display:none;border-color:#ffcf7a;color:#ffcf7a">⬇ PASANG APLIKASI</button></div>
+  <div><button class="btn" id="startBtn">MULAI</button><button class="btn alt" id="muteBtn">Suara: NYALA</button><button class="btn alt" id="crtBtn">Layar TV: MATI</button><button class="btn alt" id="installBtn" style="display:none;border-color:#ffcf7a;color:#ffcf7a">⬇ PASANG APLIKASI</button></div>
   <div><button class="btn alt" id="updBtn">⟳ PERBARUI</button><button class="btn alt" id="quitBtn" style="border-color:#ff7a6a;color:#ffb0a8">✕ KELUAR</button></div>
   <p style="margin-top:10px">⚔ beruntun = kombo 3 sabetan · ⚔ di udara = tebasan putar · ▼+⚔ di udara = hantaman · ★ saat penuh = Jurus elemen<br>Efek suara: elevenlabs.io · Keyboard: A/D jalan · W lompat · J serang · K dash · L jurus · S bawah</p>
 </div>
@@ -126,7 +132,7 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
  </div>
  <button class="btn" id="stSkip" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px">LEWATI ⏭</button>
 </div>
-<div class="ov" id="pause" style="display:none"><div class="pnl"><h2 style="margin:0 0 6px">JEDA</h2><div><button class="btn" id="resBtn">LANJUT</button><button class="btn" id="exitBtn" style="border-color:#ff7a6a">KELUAR</button></div><div style="font-size:11px;color:#5a2a10;margin-top:6px">Keluar = permainan ini tidak disimpan</div></div></div>
+<div class="ov" id="pause" style="display:none"><div class="pnl"><h2 style="margin:0 0 6px">JEDA</h2><div><button class="btn" id="resBtn">LANJUT</button><button class="btn alt" id="crtBtn2">Layar TV: MATI</button><button class="btn" id="exitBtn" style="border-color:#ff7a6a">KELUAR</button></div><div style="font-size:11px;color:#5a2a10;margin-top:6px">Keluar = permainan ini tidak disimpan</div></div></div>
 <div class="ov" id="over" style="display:none"><div class="pnl">
   <h1 id="overT">KALAH</h1>
   <p id="overS"></p>
@@ -1242,7 +1248,17 @@ function goFull(){const d=document.documentElement;try{const r=(d.requestFullscr
   try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
 $('fsBtn').onclick=()=>{if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}else goFull()};
 document.addEventListener('fullscreenchange',()=>setTimeout(layout,100));
-addEventListener('resize',layout);layout();
+// efek CRT: lapisan CSS di atas kanvas (garis scanline + pinggir gelap), mode KUAT menambah pola RGB dan cahaya lembut.
+// Jarak scanline dibulatkan ke piksel layar asli (minimal 3) supaya tidak muncul pola bergelombang di HP.
+let crtM=0;try{crtM=+localStorage.getItem('ew_crt')||0}catch(e){}
+const crtE=$('crt'),crtG=$('crtg'),crtX=crtG.getContext('2d'),crtT=document.createElement('canvas');crtT.width=80;crtT.height=45;const crtTX=crtT.getContext('2d');
+function crtLayout(){const d=devicePixelRatio||1,h=$('view').getBoundingClientRect().height||VH,p=Math.max(3,Math.round(h*d/VH));crtE.style.setProperty('--sl',(p/d)+'px');crtE.style.setProperty('--px',(1/d)+'px')}
+function crtSet(m){crtM=m;crtE.className=m?'r'+m:'';crtG.style.display=m===2?'block':'none';const t='Layar TV: '+['MATI','RINGAN','KUAT'][m];$('crtBtn').textContent=t;$('crtBtn2').textContent=t;try{localStorage.setItem('ew_crt',m)}catch(e){}crtLayout()}
+// cahaya lembut: kanvas diperkecil (otomatis kabur), dikalikan dengan dirinya agar hanya bagian terang yang bersinar, lalu dibesarkan halus
+let crtN=0;function crtGlow(){if(crtM!==2||(++crtN&1))return;crtTX.globalCompositeOperation='copy';crtTX.drawImage(cv,0,0,80,45);crtTX.globalCompositeOperation='multiply';crtTX.drawImage(crtT,0,0);crtTX.drawImage(crtT,0,0);crtX.imageSmoothingEnabled=true;crtX.globalCompositeOperation='copy';crtX.drawImage(crtT,0,0,160,90)}
+for(const b of['crtBtn','crtBtn2'])$(b).onclick=()=>{crtSet((crtM+1)%3);sfx('swish')};
+addEventListener('resize',()=>setTimeout(crtLayout,120));
+addEventListener('resize',layout);layout();crtSet(crtM);
 
 /* ---------- loop ---------- */
 let last=performance.now(),acc=0,slow=0,camP=0;const TICK=1000/60;
@@ -1260,10 +1276,10 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
     else if(state==='play'&&pressed('back'))pauseGame();
     else if(state==='play'){if(chg){chgTick();for(const q in Q)Q[q]=false}else if(hitstop>0)hitstop--;else if(slowT>0&&(slowT--,(++slowC)%slowN)){}else{update();for(const q in Q)Q[q]=false}}
     else{time++;camX+=.5;stepFx();if(state==='select')selInput();else if(state==='mode')modeInput();else if(state==='chap')chapInput();if(state==='over'){for(const e of enemies)e.t++}}}
-  renderAt(acc/TICK);if(state==='menu')drawLogo()}
+  renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 63';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 64';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
