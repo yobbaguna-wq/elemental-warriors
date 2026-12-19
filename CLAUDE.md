@@ -61,6 +61,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   dimuat `arenaLoad`/`arenaApply` saat `setScene`. Ketujuh arena (api, es, tanah, angin, kayu, petir, undead) sudah memakai gambar
   dari ZIP "Latar_Warna_Natural_Semua" (sumber mentah di sumber/arena-NAMA/, berkas ar_*.webp di a/img). Tinggi hasil: sky/fg 360,
   far 300, near 280, land 250, mid 220, props 200 (baris kosong atas dipotong, rata bawah); lantai diskalakan supaya tebal ±56 px;
-  dahan skala 0,25, digambar acak `drawBranch()`. Tanah tanpa dahan, undead tanpa lantai (pakai 'ground' lama).
+  dahan skala 0,25, digambar acak `drawBranch()`. Tanah tanpa dahan, undead tanpa lantai (pakai 'ground' lama). v69: langit & gunung jauh undead diganti versi bulan merah (pilihan pengguna).
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
