@@ -28,3 +28,7 @@ Rasio gambar: pr4, pr7, pr10, pr15 = 3:2 (satu halaman penuh). pr5, pr6, pr8, pr
 Gambar baru dikompres ke WebP (3:2 → 960×640, 1:1 → 720×720, kualitas 80) lalu dimasukkan ke AS.img.
 
 18 Des: semua 15 gambar (dari ChatGPT) dan voice over sudah di folder prolog/. v_ber1/v_ber2 (Beruang Es) dan m_pro.mp3 (musik latar 60 detik, berulang) juga sudah masuk.
+
+19 Des 2026 (prolog v2): ke-15 gambar diganti versi lukisan semi-realistis dari Gemini (pendekar gaya baru). Ukuran: 3:2 → 1080×720, 1:1 → 800×800, pr3 tegak 640×960 (WebP q80).
+Kamera sinematik per panel di STORY.pro: pan:[fx0,fy0,fx1,fy1] dan zm:[awal,akhir] (±5 detik), hit:1 = guncangan + kilat putih saat panel muncul,
+bx = posisi tengah balon (pecahan lebar) terpisah dari tip = titik ujung ekor balon. Efek sprite (fx) tidak digambar lagi di atas panel bergambar.
