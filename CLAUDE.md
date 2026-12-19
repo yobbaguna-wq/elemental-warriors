@@ -57,5 +57,8 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - Deskripsi teks pendekar untuk prompt: pakai bagian "Ciri yang mengikat" di `pendekar-gambar.md` (diperbarui 19 Des) atau
   `tools/prompt/prompt-pendekar.html`; acuan utama tetap gambar `pakem/lampiran/`.
 - v65 panel ending `end1` (prolog/end1.webp) di cerita w6 + lagu kemenangan `m_win` (prolog/m_win.mp3, diputar di w6 dan layar TAMAT; kalau file belum ada, game diam saja). v66: m_win dipasang (Stable Audio, 59 dtk, bagian awal pelan, puncak mulai ±36 dtk).
+- v67 arena khusus dari gambar pengguna: `ARN[nama]` (sky, far, near, land, props, fg, br + kotak dahan `brR`), dimuat
+  `arenaLoad`/`arenaApply` saat `setScene`. Lantai tetap 'ground' lama yang diwarnai. Dahan acak `drawBranch()` (tidak di-tile).
+  Sudah: undead (sumber/arena-undead/). Gambar 2172x724 diperkecil: sky/fg tinggi 360, far 300, near 280, land 250, props 200; dahan skala 0,25.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).

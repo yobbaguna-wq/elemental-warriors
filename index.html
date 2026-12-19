@@ -825,7 +825,18 @@ function gradeImg(im,ramp,keep){const c=document.createElement('canvas');c.width
 function setScene(k){if(k===scKey)return;scKey=k||'';if(!k){SCN=null;return}const s=SCD[k],I={};
   I.sky=gradeImg(IM.sky,s.sky);I.mtnB=gradeImg(IM.mtnB,s.m);if(s.tp)I.temple=gradeImg(IM.temple,s.t,true);I.gate=gradeImg(IM.gate,s.g,true);I.ground=gradeImg(IM.ground,s.gr);I.fg=gradeImg(IM.fg,s.fg);
   const c=document.createElement('canvas'),f=IM[s.f];c.width=f.width;c.height=f.height;const g=c.getContext('2d');g.drawImage(f,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba('+s.hz+')';g.fillRect(0,0,c.width,c.height);I.feat=c;
-  const L=[['sky',.02,0,'top'],['mtnB',.08,GL-34],['feat',s.ff,GL+(s.tp?-6:16)]];if(s.tp)L.push(['temple',.26,GL+26]);L.push(['gate',.48,GL+10],['ground',1,VH]);SCN={k,I,L,w:s.w,lz:s.lz}}
+  const L=[['sky',.02,0,'top'],['mtnB',.08,GL-34],['feat',s.ff,GL+(s.tp?-6:16)]];if(s.tp)L.push(['temple',.26,GL+26]);L.push(['gate',.48,GL+10],['ground',1,VH]);SCN={k,I,L,w:s.w,lz:s.lz};if(ARN[k]){arenaLoad(k);arenaApply(k)}}
+// v67: arena khusus dari gambar pengguna (lapisan per elemen, sumber di sumber/arena-NAMA/). Dimuat saat arena dipakai;
+// setelah semua gambarnya siap, lapisan hasil pewarnaan ulang diganti. Lantai tetap memakai 'ground' lama yang diwarnai.
+const ARN={undead:{"sky":"a/img/ud_sky-d7ec5d1e.webp","far":"a/img/ud_far-722cdbaa.webp","near":"a/img/ud_near-ce59d2f5.webp","land":"a/img/ud_land-6bd10d4e.webp","props":"a/img/ud_props-416a3562.webp","fg":"a/img/ud_fg-095421f0.webp","br":"a/img/ud_br-18862218.webp","brR":[[0,0,124,161],[126,0,114,176],[242,0,106,138],[350,0,128,177]]}};const ARI={};
+function arenaLoad(k){const A=ARN[k];if(!A||ARI[k])return;const I={},ks=['sky','far','near','land','props','fg','br'];ARI[k]=I;let n=0;
+  for(const q of ks){const im=new Image();im.onload=()=>{I[q]=im;if(++n===ks.length){I.ok=1;if(scKey===k)arenaApply(k)}};im.onerror=()=>{ARI[k]=null};im.src=A[q]}}
+function arenaApply(k){const I=ARI[k];if(!SCN||SCN.k!==k||!I||!I.ok)return;Object.assign(SCN.I,{sky:I.sky,far:I.far,near:I.near,land:I.land,props:I.props,fg:I.fg});
+  SCN.L=[['sky',.02,0,'top'],['far',.06,GL-4],['near',.14,GL+8],['land',.26,GL+10],['props',.48,GL+14],['ground',1,VH]];SCN.br={im:I.br,R:ARN[k].brR}}
+// dahan menggantung: tidak di-tile, tapi ditaruh acak (tetap sama tiap lewat tempat yang sama) supaya tidak terlihat berulang
+function drawBranch(){const B=SCN&&SCN.br;if(!B)return;const f=1.25,SEG=520,c=camX*f,n0=Math.floor(c/SEG)-1,n1=Math.floor((c+VW)/SEG)+1;
+  for(let n=n0;n<=n1;n++){if(hs(n*1.7+.3)>.55)continue;const r=B.R[Math.floor(hs(n*7.1+.2)*B.R.length)],x=n*SEG+hs(n*3.3+.1)*(SEG-r[2])-c,sc=.8+hs(n*5.9+.4)*.35,fl=hs(n*9.7+.6)<.5;
+    ctx.save();ctx.translate(Math.round(x),-Math.round(hs(n*2.3+.7)*18));ctx.scale(fl?-sc:sc,sc);ctx.drawImage(B.im,r[0],r[1],r[2],r[3],fl?-r[2]:0,0,r[2],r[3]);ctx.restore()}}
 const hs=i=>{const v=Math.sin(i*127.1)*43758.5453;return v-Math.floor(v)},wr=(v,m)=>((v%m)+m)%m;
 function drawBack2(){if(!SCN||SCN.k!=='petir')return;const t=time%210,n=Math.floor(time/210);if(t<14){ctx.globalAlpha=(t%5<3?.4:.12);ctx.fillStyle='#b8a0ff';ctx.fillRect(0,0,VW,GY);ctx.globalAlpha=1-t/16;let x=hs(n)*VW,y=0;for(const[w,c]of[[4,'#a070ff'],[1.5,'#fff']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,0);let X=x;for(let i=1;i<9;i++){X+=(hs(n*9+i)-.5)*46;ctx.lineTo(X,i*25)}ctx.stroke()}ctx.globalAlpha=1}}
 function drawWeather(){const w=SCN.w,t=time+(state==='play'||state==='pause'||state==='over'?0:selT||0),W=VW+60;ctx.save();
@@ -886,7 +897,7 @@ function render(){if(!loaded)return;ctx.save();if(shakeT>0)ctx.translate(Math.ro
   for(const[k,f,yb,top]of SCN?SCN.L:LAY){if(k==='gate')drawBack2();if(SCN&&k==='ground'){const g=ctx.createLinearGradient(0,GY-150,0,GY);g.addColorStop(0,'rgba('+SCN.lz+',0)');g.addColorStop(1,'rgba('+SCN.lz+',.3)');ctx.fillStyle=g;ctx.fillRect(0,GY-150,VW,152)}drawLayer(k,f,yb,top)}
   drawMotes();
   if(state==='play'||state==='over'){const ds=enemies.filter(e=>e.st==='death'),al=enemies.filter(e=>e.st!=='death');for(const e of ds)drawEnemy(e);for(const e of al)if(IB(e))drawEnemy(e);for(const e of al)if(!IB(e))drawEnemy(e);drawDebris();drawDust();drawBoom();ctx.globalCompositeOperation='lighter';drawBears();ctx.globalCompositeOperation='source-over';drawOrb();drawHeals();drawAura();drawUltBack();drawHero();drawAuraFront();drawFx();drawCharge()}
-  drawLayer('fg',1.25,0,true);
+  drawLayer('fg',1.25,0,true);drawBranch();
   ctx.font='bold 10px Cinzel,monospace';ctx.textAlign='center';for(const t of texts){ctx.globalAlpha=Math.min(1,t.life/10);if(IM.dnum&&typeof t.n==='number'){drawNum(t);continue}ctx.fillStyle='#000';ctx.fillText(t.n,Math.round(t.x-camX)+1,Math.round(t.y)+1);ctx.fillStyle=t.col;ctx.fillText(t.n,Math.round(t.x-camX),Math.round(t.y))}ctx.globalAlpha=1;
   ctx.restore();
   if(flash>0){ctx.globalAlpha=flash/16;ctx.fillStyle=flashC;ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1}
@@ -1279,7 +1290,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 66';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 67';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
