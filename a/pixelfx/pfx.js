@@ -3,4 +3,10 @@
 import { createFrame, clearFrame, createFx, composite } from "./core/index.js";
 import * as big from "./fx/explosions/big-explosion.js";
 import * as dark from "./fx/shadow/dark-explosion.js";
-window.PFX = { createFrame, clearFrame, createFx, composite, big, dark };
+import * as pillar from "./fx/fire/flame-pillar.js";
+import * as icespk from "./fx/ice/ice-spikes.js";
+import * as espike from "./fx/nature/earth-spike.js";
+import * as tornado from "./fx/nature/tornado.js";
+import * as thorns from "./fx/nature/thorns.js";
+import * as strike from "./fx/lightning/lightning-strike.js";
+window.PFX = { createFrame, clearFrame, createFx, composite, big, dark, pillar, icespk, espike, tornado, thorns, strike };

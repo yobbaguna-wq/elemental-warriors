@@ -331,20 +331,26 @@ function dustAt(x,n,dir,sp){for(let i=0;i<n;i++)dust.push({x:x+(R()-.5)*8,y:GY-2
 function dropHeal(x,n){for(let i=0;i<n;i++)heals.push({x:x+(i-(n-1)/2)*34,t:0,life:520})}
 function killE(e){e.st='death';e.t=0;e.kvx*=.3;if(!IB(e)){const d=Math.sign(e.x-P.x)||-e.face||1;e.kvx=d*(3.5+R()*2);e.vy=-(4.5+R()*2.5);e.air=true;e.rot=0;e.spin=d*(.14+R()*.12);e.flash=10}kills++;if(IB(e))dropHeal(e.x,3);else if(R()<(e.elite?.3:.15))dropHeal(e.x,1);score+=(IB(e)?2000:e.type==='zomb'?60:40)*(e.elite?2:1);sfx('bone');shake(IB(e)?8:3,IB(e)?30:8);fx('shatter',e.x,e.y-e.h*.5,1,3);
   if(IB(e)){boom(e);slowMo(75,3);camZoom(1.22,95,e.x,e.y-e.h*.45);clearBoss();boss=null;$('boss').style.display='none';banner(BN[e.type]+' TUMBANG!','#ffcf7a');flash=12;flashC='#ffffff';addHP(40);if(mode==='adv'){advDone=true;winT=170;for(const o of enemies)if(o!==e&&o.st!=='death'){o.st='death';o.t=0;kills++;score+=40;fx('shatter',o.x,o.y-o.h*.5,1,3)}toast(chapWin(),3200)}else toast('Nyawa +40 (kelebihan jadi pelindung)',2500)}}
-/* ---------- ledakan bos tumbang & penjara hancur (pixelfx, MIT) ---------- */
-// palet 8 warna gelap→terang per penjara; null = palet api bawaan efek. Raja Undead memakai ledakan kegelapan.
+/* ---------- efek pixelfx (MIT): ledakan bos tumbang & penjara hancur, efek tanah jurus pamungkas ---------- */
+// palet 8 warna gelap→terang per penjara; tanpa palet = api bawaan efek. Raja Undead memakai ledakan kegelapan.
 const BPAL={pjtanah:['#2a1a08','#5a3a12','#8a5a1a','#b8821a','#d8a83a','#f0cc6a','#fff0b0','#ffffff'],
   pjangin:['#2a3450','#4a5a80','#7a8cb0','#a8bcd8','#cfe0f0','#e8f2ff','#f8fcff','#ffffff'],
   pjkayu:['#0a2a0a','#1a5a1a','#2a8a2a','#4ab83a','#7aee5a','#b8f87a','#e8ffc0','#ffffff'],
   pjpetir:['#1a0838','#3a1478','#6a2ac0','#9a4af0','#c06aff','#e0b0ff','#f8e8ff','#ffffff']};
 let booms=[];
-function boom(e){const X=window.PFX;if(!X)return;try{const raja=e.type==='raja',m=raja?X.dark:X.big,[W,H]=m.meta.size,[OX,OY]=m.meta.origin,o={x:0,y:0,seed:(R()*1e6)|0};
-  if(BPAL[e.type])o.palette=BPAL[e.type];const cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  booms=[{fx:X.createFx(m,o),fr:X.createFrame(W,H,-OX,-OY),cv,cx:cv.getContext('2d'),img:new ImageData(W,H),x:e.x,OX,OY,t:0,end:raja?3.6:3.4}]}catch(err){booms=[]}}
-function updBoom(){if(!booms.length)return;const X=window.PFX;for(const b of booms){if((b.k^=1))continue;try{b.t+=1/30;if(b.t>=b.end)b.fx.stop();b.fx.update(1/30);X.clearFrame(b.fr);b.fx.draw(b.fr);X.composite(b.fr,b.img.data,null);b.cx.putImageData(b.img,0,0)}catch(err){b.dead=1}}
+// k: nama efek di PFX, x: posisi dunia (alas efek di tanah), end: detik sebelum dihentikan (lalu memudar), o: opsi efek
+function pfx(k,x,end,o){const X=window.PFX;if(!X||!X[k])return;try{const m=X[k],[W,H]=m.meta.size,[OX,OY]=m.meta.origin,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  if(booms.length>=3)booms.shift();   // batasi agar ringan di HP
+  booms.push({fx:X.createFx(m,Object.assign({x:0,y:0,seed:(R()*1e6)|0},o)),fr:X.createFrame(W,H,-OX,-OY),cv,cx:cv.getContext('2d'),img:new ImageData(W,H),x,OX,OY,t:0,end})}catch(err){}}
+function boom(e){booms=[];if(e.type==='raja')pfx('dark',e.x,3.6);else pfx('big',e.x,3.4,BPAL[e.type]?{palette:BPAL[e.type]}:{})}
+// jurus pamungkas: [efek, jeda tick setelah jurus dilepas, jarak dari pendekar, detik tampil]
+const UFX={0:['pillar',10,120,2.2],1:['icespk',1,96,2.2],2:['espike',17,100,2.2],3:['tornado',4,200,1.7],4:['thorns',49,60,2],5:['strike',6,120,2]};
+function ultFx(){const u=UFX[heroI];if(!u)return;const f=P.face,x0=P.x;later(u[1],()=>{if(state==='play'||state==='pause')pfx(u[0],(heroI===4?P.x:x0)+f*u[2],u[3],{flip:f<0})})}
+function updBoom(){if(!booms.length)return;const X=window.PFX;for(const b of booms){if((b.k^=1))continue;try{b.t+=1/30;if(b.t>=b.end)b.fx.stop();b.fx.update(1/30);X.clearFrame(b.fr);b.fx.draw(b.fr);X.composite(b.fr,b.img.data,null);b.cx.putImageData(b.img,0,0)}catch(err){b.dead=1}}  // 30 fps: separuh beban, sesuai fps asli efek
   booms=booms.filter(b=>!b.dead&&!b.fx.done())}
-// panaskan efek sekali saat game dimuat supaya ledakan pertama tidak tersendat
-function warmBoom(){const X=window.PFX;if(!X){setTimeout(warmBoom,1500);return}try{for(const m of[X.big,X.dark]){const[W,H]=m.meta.size,[OX,OY]=m.meta.origin,fx=X.createFx(m,{x:0,y:0}),fr=X.createFrame(W,H,-OX,-OY),d=new Uint8ClampedArray(W*H*4);for(let i=0;i<8;i++){fx.update(1/30);X.clearFrame(fr);fx.draw(fr);X.composite(fr,d,null)}}}catch(err){}}
+// panaskan efek sekali saat game dimuat supaya kemunculan pertama tidak tersendat
+function warmBoom(){const X=window.PFX;if(!X){setTimeout(warmBoom,1500);return}const ks=['big','dark','pillar','icespk','espike','tornado','thorns','strike'];let i=0;
+  (function step(){const k=ks[i++];if(!k)return;try{const m=X[k],[W,H]=m.meta.size,[OX,OY]=m.meta.origin,fx=X.createFx(m,{x:0,y:0}),fr=X.createFrame(W,H,-OX,-OY),d=new Uint8ClampedArray(W*H*4);for(let j=0;j<6;j++){fx.update(1/30);X.clearFrame(fr);fx.draw(fr);X.composite(fr,d,null)}}catch(err){}setTimeout(step,120)})()}
 setTimeout(warmBoom,2500);
 function drawBoom(){for(const b of booms)ctx.drawImage(b.cv,Math.round(b.x-camX-b.OX),Math.round(GY-b.OY))}
 /* ---------- serangan khas tiap senjata ---------- */
@@ -405,7 +411,7 @@ const UN=['TOMBAK NAGA MEMBARA','TEBASAN GOLOK GLETSER','PALU PENGGUNCANG BUMI',
 let ults=[];
 const UO={stop:3,shake:4,en:0};
 function uArea(x0,x1,y0,o,key,ev){return area(x0,x1,y0,GY+4,Object.assign({once:!ev,every:ev},UO,o),key)}
-function ult(){wSwing(3);const f=P.face,id='ul'+(++uid);shake(8,22);
+function ult(){wSwing(3);const f=P.face,id='ul'+(++uid);shake(8,22);ultFx();
   if(heroI===0)ults.push({k:'ndrag',t:0,life:78,x:P.x+f*30,y:P.y-60,f,id});
   else if(heroI===1)ults.push({k:'gclaw',t:0,life:30,x:P.x+f*176,f,id});
   else if(heroI===2)ults.push({k:'hammer',t:0,life:52,x:P.x+f*135,f,id});
@@ -1241,7 +1247,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 60';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 61';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
@@ -1250,7 +1256,7 @@ $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...'
 // tombol keluar: tutup aplikasi bila diizinkan; kalau tidak, beri petunjuk
 $('quitBtn').onclick=()=>{try{auraSnd(false);bgm(false)}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   try{window.close()}catch(e){}setTimeout(()=>{const b=$('quitBtn');b.textContent='TEKAN KEMBALI / BERANDA HP';setTimeout(()=>b.textContent='✕ KELUAR',3500)},300)};
-if(/uji/.test(location.hash))window.__g={killE,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
+if(/uji/.test(location.hash))window.__g={killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
 }
 </script>
 <script type="module" src="a/pixelfx/pfx.js"></script>
