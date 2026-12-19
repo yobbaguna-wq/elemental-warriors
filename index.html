@@ -330,7 +330,23 @@ function drawDust(){for(const d of dust){ctx.globalAlpha=Math.max(0,d.life/d.max
 function dustAt(x,n,dir,sp){for(let i=0;i<n;i++)dust.push({x:x+(R()-.5)*8,y:GY-2-R()*3,vx:dir*(.4+R()*sp)+(dir?0:(R()-.5)*2.4),vy:-(.15+R()*.5),r:2.5+R()*2.5,life:20+R()*12|0,max:30})}
 function dropHeal(x,n){for(let i=0;i<n;i++)heals.push({x:x+(i-(n-1)/2)*34,t:0,life:520})}
 function killE(e){e.st='death';e.t=0;e.kvx*=.3;if(!IB(e)){const d=Math.sign(e.x-P.x)||-e.face||1;e.kvx=d*(3.5+R()*2);e.vy=-(4.5+R()*2.5);e.air=true;e.rot=0;e.spin=d*(.14+R()*.12);e.flash=10}kills++;if(IB(e))dropHeal(e.x,3);else if(R()<(e.elite?.3:.15))dropHeal(e.x,1);score+=(IB(e)?2000:e.type==='zomb'?60:40)*(e.elite?2:1);sfx('bone');shake(IB(e)?8:3,IB(e)?30:8);fx('shatter',e.x,e.y-e.h*.5,1,3);
-  if(IB(e)){slowMo(75,3);camZoom(1.22,95,e.x,e.y-e.h*.45);clearBoss();boss=null;$('boss').style.display='none';banner(BN[e.type]+' TUMBANG!','#ffcf7a');flash=12;flashC='#ffffff';addHP(40);if(mode==='adv'){advDone=true;winT=170;for(const o of enemies)if(o!==e&&o.st!=='death'){o.st='death';o.t=0;kills++;score+=40;fx('shatter',o.x,o.y-o.h*.5,1,3)}toast(chapWin(),3200)}else toast('Nyawa +40 (kelebihan jadi pelindung)',2500)}}
+  if(IB(e)){boom(e);slowMo(75,3);camZoom(1.22,95,e.x,e.y-e.h*.45);clearBoss();boss=null;$('boss').style.display='none';banner(BN[e.type]+' TUMBANG!','#ffcf7a');flash=12;flashC='#ffffff';addHP(40);if(mode==='adv'){advDone=true;winT=170;for(const o of enemies)if(o!==e&&o.st!=='death'){o.st='death';o.t=0;kills++;score+=40;fx('shatter',o.x,o.y-o.h*.5,1,3)}toast(chapWin(),3200)}else toast('Nyawa +40 (kelebihan jadi pelindung)',2500)}}
+/* ---------- ledakan bos tumbang & penjara hancur (pixelfx, MIT) ---------- */
+// palet 8 warna gelap→terang per penjara; null = palet api bawaan efek. Raja Undead memakai ledakan kegelapan.
+const BPAL={pjtanah:['#2a1a08','#5a3a12','#8a5a1a','#b8821a','#d8a83a','#f0cc6a','#fff0b0','#ffffff'],
+  pjangin:['#2a3450','#4a5a80','#7a8cb0','#a8bcd8','#cfe0f0','#e8f2ff','#f8fcff','#ffffff'],
+  pjkayu:['#0a2a0a','#1a5a1a','#2a8a2a','#4ab83a','#7aee5a','#b8f87a','#e8ffc0','#ffffff'],
+  pjpetir:['#1a0838','#3a1478','#6a2ac0','#9a4af0','#c06aff','#e0b0ff','#f8e8ff','#ffffff']};
+let booms=[];
+function boom(e){const X=window.PFX;if(!X)return;try{const raja=e.type==='raja',m=raja?X.dark:X.big,[W,H]=m.meta.size,[OX,OY]=m.meta.origin,o={x:0,y:0,seed:(R()*1e6)|0};
+  if(BPAL[e.type])o.palette=BPAL[e.type];const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  booms=[{fx:X.createFx(m,o),fr:X.createFrame(W,H,-OX,-OY),cv,cx:cv.getContext('2d'),img:new ImageData(W,H),x:e.x,OX,OY,t:0,end:raja?3.6:3.4}]}catch(err){booms=[]}}
+function updBoom(){if(!booms.length)return;const X=window.PFX;for(const b of booms){if((b.k^=1))continue;try{b.t+=1/30;if(b.t>=b.end)b.fx.stop();b.fx.update(1/30);X.clearFrame(b.fr);b.fx.draw(b.fr);X.composite(b.fr,b.img.data,null);b.cx.putImageData(b.img,0,0)}catch(err){b.dead=1}}
+  booms=booms.filter(b=>!b.dead&&!b.fx.done())}
+// panaskan efek sekali saat game dimuat supaya ledakan pertama tidak tersendat
+function warmBoom(){const X=window.PFX;if(!X){setTimeout(warmBoom,1500);return}try{for(const m of[X.big,X.dark]){const[W,H]=m.meta.size,[OX,OY]=m.meta.origin,fx=X.createFx(m,{x:0,y:0}),fr=X.createFrame(W,H,-OX,-OY),d=new Uint8ClampedArray(W*H*4);for(let i=0;i<8;i++){fx.update(1/30);X.clearFrame(fr);fx.draw(fr);X.composite(fr,d,null)}}}catch(err){}}
+setTimeout(warmBoom,2500);
+function drawBoom(){for(const b of booms)ctx.drawImage(b.cv,Math.round(b.x-camX-b.OX),Math.round(GY-b.OY))}
 /* ---------- serangan khas tiap senjata ---------- */
 const mk=(a,b,c)=>({1:Object.assign({},ATK0[1],a),2:Object.assign({},ATK0[2],b),3:Object.assign({},ATK0[3],c)});
 const ATKH={
@@ -761,7 +777,7 @@ function updHeals(){for(const h of heals){h.t++;h.life--;
  heals=heals.filter(h=>h.life>0)}
 function drawHeals(){ctx.globalCompositeOperation='lighter';for(const h of heals){if(h.life<120&&Math.floor(h.life/5)%2)continue;const X=h.x-camX;
   if(h.t<24)drawF(IM.fx,'fx','hp_drop',Math.floor(h.t/4),X,GY+2,1,1);else drawF(IM.fx,'fx','hp',Math.floor(h.t/5)%8,X,GY-20+Math.sin(h.t*.07)*3,1,1)}ctx.globalCompositeOperation='source-over'}
-function update(){time++;updP();stepCheck();updHeals();updWaves();updShots();updUlt();updBoss();updBears();updOrb();updEnemies();if(quake>0){quake--;shake(quake>60?3.2:2.2,2)}
+function update(){time++;updBoom();updP();stepCheck();updHeals();updWaves();updShots();updUlt();updBoss();updBears();updOrb();updEnemies();if(quake>0){quake--;shake(quake>60?3.2:2.2,2)}
   if(mode==='surv')survUpd();else if(advDone){if(--winT===0)winGame()}else{if(chap===6&&boss&&!boss.p2&&boss.hp<boss.max*.5){boss.p2=1;story('m6')}if(!boss&&kills>=nextBoss)spawnBoss();
   const alive=enemies.filter(e=>e.st!=='death'&&!IB(e)).length,maxE=boss?2:Math.min(7,3+Math.floor(kills/8));
   spawnT--;if(spawnT<=0&&alive<maxE){spawn(pickE(Math.max(chap-1,Math.floor(kills/5))));spawnT=Math.max(40,120-kills*2)|0}}
@@ -857,7 +873,7 @@ function render(){if(!loaded)return;ctx.save();if(shakeT>0)ctx.translate(Math.ro
   if(zoomK>1.002&&(state==='play'||state==='over'||state==='pause')){const fx_=clamp(zoomX-camX,VW*.2,VW*.8),fy_=clamp(zoomY,VH*.3,GY);ctx.translate(fx_,fy_);ctx.scale(zoomK,zoomK);ctx.translate(-fx_,-fy_)}
   for(const[k,f,yb,top]of SCN?SCN.L:LAY){if(k==='gate')drawBack2();if(SCN&&k==='ground'){const g=ctx.createLinearGradient(0,GY-150,0,GY);g.addColorStop(0,'rgba('+SCN.lz+',0)');g.addColorStop(1,'rgba('+SCN.lz+',.3)');ctx.fillStyle=g;ctx.fillRect(0,GY-150,VW,152)}drawLayer(k,f,yb,top)}
   drawMotes();
-  if(state==='play'||state==='over'){const ds=enemies.filter(e=>e.st==='death'),al=enemies.filter(e=>e.st!=='death');for(const e of ds)drawEnemy(e);for(const e of al)if(IB(e))drawEnemy(e);for(const e of al)if(!IB(e))drawEnemy(e);drawDebris();drawDust();ctx.globalCompositeOperation='lighter';drawBears();ctx.globalCompositeOperation='source-over';drawOrb();drawHeals();drawAura();drawUltBack();drawHero();drawAuraFront();drawFx();drawCharge()}
+  if(state==='play'||state==='over'){const ds=enemies.filter(e=>e.st==='death'),al=enemies.filter(e=>e.st!=='death');for(const e of ds)drawEnemy(e);for(const e of al)if(IB(e))drawEnemy(e);for(const e of al)if(!IB(e))drawEnemy(e);drawDebris();drawDust();drawBoom();ctx.globalCompositeOperation='lighter';drawBears();ctx.globalCompositeOperation='source-over';drawOrb();drawHeals();drawAura();drawUltBack();drawHero();drawAuraFront();drawFx();drawCharge()}
   drawLayer('fg',1.25,0,true);
   ctx.font='bold 10px Cinzel,monospace';ctx.textAlign='center';for(const t of texts){ctx.globalAlpha=Math.min(1,t.life/10);if(IM.dnum&&typeof t.n==='number'){drawNum(t);continue}ctx.fillStyle='#000';ctx.fillText(t.n,Math.round(t.x-camX)+1,Math.round(t.y)+1);ctx.fillStyle=t.col;ctx.fillText(t.n,Math.round(t.x-camX),Math.round(t.y))}ctx.globalAlpha=1;
   ctx.restore();
@@ -934,7 +950,7 @@ function hud(){const s=`${P.sh|0}|${P.hp|0}|${P.en|0}|${score}|${combo}|${kills}
   const c=$('combo');if(combo>=2){c.innerHTML=combo+' HIT<small>'+(combo>=30?'LUAR BIASA!':combo>=15?'HEBAT!':combo>=8?'BAGUS!':'KOMBO')+'</small>';c.style.opacity=1}else c.style.opacity=0}
 
 /* ---------- alur ---------- */
-function startGame(){setHero(selI);fbReset();chap=mode==='adv'&&chapPick?chapPick:Math.min(6,PROG.c);setScene(mode==='surv'?SSV[0]:SCH[chap]);$('hname').textContent=CH[selI].n;auraSnd(false);setTimeout(()=>bgm(true),50);resetP();chg=null;heals=[];orb=null;orbT=0;bears=[];quake=0;enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];ults=[];clearBoss();texts=[];trail=[];dust=[];debris=[];zoomK=1;zoomT=0;slowT=0;camX=-VW/2;combo=0;comboT=0;score=0;time=0;spawnT=60;kills=0;nextBoss=20;bossLv=0;boss=null;hitstop=0;flash=0;wv=0;wvLeft=0;wvBreak=mode==='surv'?70:0;wvHit=false;advDone=false;winT=0;if(mode==='adv')setTimeout(()=>{if(state==='play')story(chap===1&&!PROG.pro?'pro':'i'+chap,()=>{if(chap===1&&!PROG.pro){PROG.pro=1;saveProg();story('i1')}})},60);
+function startGame(){setHero(selI);fbReset();booms=[];chap=mode==='adv'&&chapPick?chapPick:Math.min(6,PROG.c);setScene(mode==='surv'?SSV[0]:SCH[chap]);$('hname').textContent=CH[selI].n;auraSnd(false);setTimeout(()=>bgm(true),50);resetP();chg=null;heals=[];orb=null;orbT=0;bears=[];quake=0;enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];ults=[];clearBoss();texts=[];trail=[];dust=[];debris=[];zoomK=1;zoomT=0;slowT=0;camX=-VW/2;combo=0;comboT=0;score=0;time=0;spawnT=60;kills=0;nextBoss=20;bossLv=0;boss=null;hitstop=0;flash=0;wv=0;wvLeft=0;wvBreak=mode==='surv'?70:0;wvHit=false;advDone=false;winT=0;if(mode==='adv')setTimeout(()=>{if(state==='play')story(chap===1&&!PROG.pro?'pro':'i'+chap,()=>{if(chap===1&&!PROG.pro){PROG.pro=1;saveProg();story('i1')}})},60);
   for(const q in Q)Q[q]=false;state='play';$('menu').style.display='none';$('over').style.display='none';$('hud').style.display='flex';$('pad').style.display='flex';$('pauseBtn').style.display='block';$('boss').style.display='none';
   $('best').textContent='TERBAIK '+(mode==='surv'?(survBest[0]?survBest[0].s:0):best);hudLast='';if(mode==='surv')toast('<b>MODE BERTAHAN</b> · bertahan selama mungkin. Tiap gelombang selesai: bonus skor + nyawa 15. Jenderal datang tiap 5 gelombang.',5000);else toast('<b>'+TIPS[heroI]+'</b><br>⚔ di udara = serangan udara · ▼+⚔ di udara = hantaman · ★ saat penuh = Jurus elemen',5000)}
 function gameOver(){state='over';P.dieAt=performance.now();auraSnd(false);bgm(false);
@@ -1225,7 +1241,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 59';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 60';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
@@ -1234,9 +1250,10 @@ $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...'
 // tombol keluar: tutup aplikasi bila diizinkan; kalau tidak, beri petunjuk
 $('quitBtn').onclick=()=>{try{auraSnd(false);bgm(false)}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   try{window.close()}catch(e){}setTimeout(()=>{const b=$('quitBtn');b.textContent='TEKAN KEMBALI / BERANDA HP';setTimeout(()=>b.textContent='✕ KELUAR',3500)},300)};
-if(/uji/.test(location.hash))window.__g={get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
+if(/uji/.test(location.hash))window.__g={killE,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get loaded(){return loaded},get Pc(){return P},META,IM};
 }
 </script>
+<script type="module" src="a/pixelfx/pfx.js"></script>
 <script>
 (function(){let dp=null;const b=document.getElementById('installBtn');
 const ok=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
