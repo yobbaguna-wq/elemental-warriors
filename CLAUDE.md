@@ -52,6 +52,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 
 ## Riwayat singkat
 - v59 bar darah mewah · v60 ledakan bos (pixelfx) · v61 efek jurus pixelfx ·
-  v62 karakter turun ke tengah jalan, bar bos pindah ke atas.
+  v62 karakter turun ke tengah jalan, bar bos pindah ke atas · v63 transisi antar bab Petualangan
+  (GO, jalan ke kanan, layar gelap, bab berikutnya; `startGo`/`goUpd`/`nextChap`) · v64 pilihan Layar TV (CRT) MATI/RINGAN/KUAT.
+- Deskripsi teks pendekar untuk prompt: pakai bagian "Ciri yang mengikat" di `pendekar-gambar.md` (diperbarui 19 Des) atau
+  `tools/prompt/prompt-pendekar.html`; acuan utama tetap gambar `pakem/lampiran/`.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
