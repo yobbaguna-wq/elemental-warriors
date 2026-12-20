@@ -298,7 +298,7 @@ function area(x0,x1,y0,y1,o,key){const L=Math.min(x0,x1),Rr=Math.max(x0,x1);let 
   for(const e of enemies){if(e.st==='death')continue;const a=e.x-e.w/2,b=e.x+e.w/2,c=e.y-e.h,d=e.y;if(b<L||a>Rr||d<y0||c>y1)continue;
     const last=e.hitBy[key];if(last!==undefined&&(o.once||time-last<(o.every||9999)))continue;e.hitBy[key]=time;damage(e,o);n++}return n}
 // ===== STAT PENDEKAR (tetap, tanpa naik level; skala 1-10, total 36). Kesulitan diatur dari sisi musuh. =====
-// urutan sesuai heroI: Naga, Beruang, Singa, Pegasus, Kera, Cheetah. DEX disimpan, belum dipakai rumus.
+// urutan sesuai heroI: Naga, Beruang, Singa, Pegasus, Kera, Cheetah.
 const STAT={
   s:[{STR:7,INT:10,AGI:5,VIT:5,DEX:5,LUK:4},{STR:7,INT:5,AGI:3,VIT:10,DEX:5,LUK:6},{STR:10,INT:4,AGI:3,VIT:9,DEX:6,LUK:4},
      {STR:4,INT:6,AGI:7,VIT:4,DEX:10,LUK:5},{STR:5,INT:5,AGI:7,VIT:6,DEX:3,LUK:10},{STR:8,INT:4,AGI:10,VIT:3,DEX:6,LUK:5}],
@@ -308,6 +308,10 @@ const STAT={
   krit:v=>v.LUK*.025,    // peluang kritikal
   hindar:v=>v.LUK*.015,  // peluang menghindar pukulan musuh
   gerak:v=>2+v.AGI*.2,   // kecepatan lari
+  energi:v=>1+v.INT*.05, // bar pamungkas terisi lebih cepat
+  tahan:v=>1-v.VIT*.02,  // pengali damage yang diterima
+  proyektil:v=>1+v.DEX*.03,// kecepatan panah/kapak lempar (jangkauan tetap)
+  jeda:v=>1-v.DEX*.03,   // pengali waktu pemulihan setelah pukulan kena
   hpMusuh:22             // darah musuh = darah lama × ini (satuan baru)
 };
 const SV=()=>STAT.s[heroI]||STAT.s[0];
@@ -315,7 +319,7 @@ const CRITA=.5;// aura menambah peluang kritikal +50%
 function damage(e,o){const dir=o.dir||Math.sign(e.x-P.x)||P.face,isB=IB(e),crit=R()<STAT.krit(SV())+(PW()?CRITA:0),u0=o.dmg,J=o.j||P.st==='sp'||ults.length>0,base=J?STAT.jurus(SV()):STAT.dmg(SV());o=Object.assign({},o,{dmg:Math.ceil(o.dmg*base*(PW()?2:1)*(crit?1.5:1))});if(o.frz&&!isB)e.frz=o.frz;e.hp-=o.dmg;e.flash=7;
   if(isB){e.kvx=dir*(o.kb||2)*.12;e.sq=.07;e.sqv=0}else{e.st='hurt';e.t=0;e.kvx=dir*(o.kb||2);e.sq=o.launch?-.24:.22+Math.min(.1,(o.kb||2)*.012);e.sqv=0;if(o.launch){e.vy=-o.launch;e.air=true}}
   hitstop=Math.max(hitstop,Math.ceil((o.stop||3)*.6));shake(o.shake||1.6,6);const xk=HX[heroI]&&'fx_'+HX[heroI].k;if(xk&&META[xk]&&META[xk].sparkb)fx(crit?'sparkb':'spark',e.x-dir*e.w*.2,e.y-e.h*.55,dir,2,{at:xk});else fx('spark',e.x-dir*e.w*.2,e.y-e.h*.55,dir,2);
-  if(P.st==='atk'&&P.step===3&&!isB&&slowT<=0){slowMo(7,2);camZoom(1.05,10,P.x,P.y-50)}combo++;comboT=150;P.en=Math.min(100,P.en+(o.en===undefined?6:o.en));score+=5*(1+Math.floor(combo/10))*u0;dmgText(e.x,e.y-e.h-6,o.dmg,crit?'crit':combo>=10?'#9fe0ff':'#fff');if(crit){hitstop=Math.max(hitstop,3);shake(2.6,7);critSnd()}sfx(e.type==='zomb'?'zhit':'hit');wHit();
+  if(P.st==='atk'&&P.step===3&&!isB&&slowT<=0){slowMo(7,2);camZoom(1.05,10,P.x,P.y-50)}combo++;comboT=150;P.en=Math.min(100,P.en+(o.en===undefined?6:o.en)*STAT.energi(SV()));score+=5*(1+Math.floor(combo/10))*u0;dmgText(e.x,e.y-e.h-6,o.dmg,crit?'crit':combo>=10?'#9fe0ff':'#fff');if(crit){hitstop=Math.max(hitstop,3);shake(2.6,7);critSnd()}sfx(e.type==='zomb'?'zhit':'hit');wHit();
   if(e.hp<=0)killE(e)}
 // serpihan saat musuh pecah: tulang-tulang kecil dan satu tengkorak (gambar pixel dibuat dengan kode)
 const BPX={skull:['..XXXXXXX..','.XWWWWWWWX.','XWWWWWWWWSX','XWWWWWWWWSX','XWBBWWWBBSX','XWBBWWWBBSX','XWWWWBWWWSX','.XSWWWWWSX.','..XWXWXWX..','...XXXXX...'],
@@ -609,7 +613,7 @@ const pw=()=>PW()?1.3:1;
 function later(n,f){hits.push({life:n,fn(){if(this.life===1)f()}})}
 function melee(life,x0,x1,o,every){const f=P.face,key='sw'+(++uid),p=pw();hits.push({life,fn:()=>area(P.x+f*x0,P.x+f*x1*p,P.y-110,P.y+4,Object.assign({dir:f,once:!every,every},o),key)})}
 function pillar(gx,f,o,sc,name){const key='gy'+(++uid);fx(name||'geyser',gx,GY+2,f,3,{sc:(sc||1)*(PW()?1.3:1)});hits.push({life:10,fn:()=>area(gx-28,gx+28,GY-110,GY+4,Object.assign({dmg:1,kb:2,launch:5,stop:2,dir:f,once:true},o),key)})}
-function arrow(vx,vy,o){shots.push(Object.assign({k:'arrow',x:P.x+P.face*8,y:P.y-64,vx,vy,t:0,life:30,dmg:1,id:'ar'+(++uid)},o||{}))}
+function arrow(vx,vy,o){const k=STAT.proyektil(SV()),s=Object.assign({k:'arrow',x:P.x+P.face*8,y:P.y-64,vx,vy,t:0,life:30,dmg:1,id:'ar'+(++uid)},o||{});s.vx*=k;s.vy*=k;s.life=Math.round(s.life/k);shots.push(s)}
 function nearest(x,y,r,f,skip){let b=null,bd=r;for(const e of enemies){if(e.st==='death'||skip&&skip.includes(e))continue;const dx=e.x-x;if(f&&dx*f<-10)continue;const d=Math.hypot(dx,e.y-e.h*.5-y);if(d<bd){bd=d;b=e}}return b}
 function chain(n){let x=P.x+P.face*20,y=P.y-60;const done=[];for(let i=0;i<n;i++){const e=nearest(x,y,i?130:170,0,done);if(!e)break;done.push(e);const ex=e.x,ey=e.y-e.h*.5;bolt(x,y,ex,ey);damage(e,{dmg:1,kb:2,stop:2});x=ex;y=ey}
   if(!done.length)bolt(x,y,x+P.face*70,y+50);noise(.18,4200,700,.22,'highpass')}
@@ -635,7 +639,7 @@ function airAttack(){const f=P.face,h=heroI,sc=PW()?1.45:1,r=62*(PW()?1.35:1);wS
 function landExtra(){if(heroI===3){const e=[...enemies].filter(e=>e.st!=='death'&&Math.abs(e.x-P.x)<230);for(let i=0;i<6;i++){const t=e.length?e[i%e.length].x+(R()-.5)*50:P.x+(i-2.5)*55;later(3+i*4,()=>shots.push({k:'arrow',x:t-30,y:GY-235,vx:2,vy:15,t:0,life:26,dmg:1,id:'rn'+(++uid)}))}}
   else if(heroI===2){for(const s of[-1,1])later(7,()=>pillar(P.x+s*150,s,{dmg:2,kb:4},.8,'spikes'))}}
 function updShots(){for(const s of shots){s.t++;s.life--;
-    if(s.k==='axe'){if(P.st!=='atk'){s.life=0;fx('spark',s.x,s.y,s.f,2);continue}if(s.t<12)s.vx=s.f*(22-s.t*1.5);else{const d=P.x-s.x;s.vx+=(Math.sign(d)*19-s.vx)*.4;s.y+=((P.y-52)-s.y)*.15;if(Math.abs(d)<24)s.life=0}s.x+=s.vx;
+    if(s.k==='axe'){if(P.st!=='atk'){s.life=0;fx('spark',s.x,s.y,s.f,2);continue}const pk=STAT.proyektil(SV());if(s.t<12)s.vx=s.f*(22-s.t*1.5)*pk;else{const d=P.x-s.x;s.vx+=(Math.sign(d)*19*pk-s.vx)*.4;s.y+=((P.y-52)-s.y)*.15;if(Math.abs(d)<24)s.life=0}s.x+=s.vx;
       area(s.x-24,s.x+24,s.y-26,s.y+26,{dmg:s.dmg,kb:s.t<12?3:-2,stop:1,dir:s.f,once:true},s.id+(s.t<12?'a':'b'));if(s.t%9===0)sfx('swish');continue}
     s.x+=s.vx;s.y+=s.vy;const x=s.vx>0?1:-1,n=area(s.x-(s.giant?60:12),s.x+(s.giant?60:12),s.y-(s.giant?22:6),s.y+(s.giant?22:6),{dmg:s.dmg*1,kb:s.big?6:2.2,stop:s.big?3:1,dir:x,once:true},s.id);
     if(n&&!s.pierce)s.life=0;if(s.y>=GY-2){s.life=0;fx('puff',s.x,GY+1,x,2,{sc:.6})}}
@@ -731,7 +735,7 @@ function spawn(type){const side=R()<(mode==='surv'?.5:.72)?1:-1,x=camX+(side>0?V
   hp=Math.round(hp*STAT.hpMusuh);const e={type,x,y:GY,vy:0,face:-side,w:t.w,h:t.h,hp,max:hp,st:'walk',t:0,cd:40+R()*40,flash:0,kvx:0,hitBy:{},air:false,atk:'atk',anim:0,spM,dmgM,cdM,elite};enemies.push(e);return e}
 function spawnBoss(){boss=spawn(mode==='adv'?CHAP[chap].b:'boss');if(mode==='adv')setTimeout(()=>{if(state==='play')story('b'+chap)},900);$('boss').firstChild.nodeValue=BN[boss.type];bossLv++;orbT=110;boss.x=camX+VW+90;boss.face=-1;$('boss').style.display='block';banner(BN[boss.type]+' DATANG','#ffcf7a');sfx('bossroar');shake(5,30)}
 function addHP(n){const toHp=Math.min(n,P.mx-P.hp);P.hp+=toHp;const rest=n-toHp,toSh=Math.min(rest,100-P.sh);P.sh+=toSh;return[toHp,toSh]}
-function hurtP(dmg,from){if(P.inv>0||P.st==='sp')return;if(R()<STAT.hindar(SV())){P.inv=24;dmgText(P.x,P.y-110,'HINDAR','#9fe0ff');sfx('dash');return}wvHit=true;if(P.sh>0){const a=Math.min(P.sh,dmg);P.sh-=a;dmg-=a;fx('shatter',P.x,P.y-50,1,2);sfx('shield')}P.hp-=dmg;P.inv=60;P.st='hurt';P.t=0;P.kd=META.hero.down&&dmg>=14?1:0;P.sq=.2;P.sqv=0;P.vx=-Math.sign(from-P.x||1)*3.4;P.vy=-3.5;P.ground=false;combo=0;comboT=0;shake(5,12);flash=6;flashC='#ff2020';sfx('hurt');
+function hurtP(dmg,from){if(P.inv>0||P.st==='sp')return;if(R()<STAT.hindar(SV())){P.inv=24;dmgText(P.x,P.y-110,'HINDAR','#9fe0ff');sfx('dash');return}dmg=Math.max(1,Math.round(dmg*STAT.tahan(SV())));wvHit=true;if(P.sh>0){const a=Math.min(P.sh,dmg);P.sh-=a;dmg-=a;fx('shatter',P.x,P.y-50,1,2);sfx('shield')}P.hp-=dmg;P.inv=60;P.st='hurt';P.t=0;P.kd=META.hero.down&&dmg>=14?1:0;P.sq=.2;P.sqv=0;P.vx=-Math.sign(from-P.x||1)*3.4;P.vy=-3.5;P.ground=false;combo=0;comboT=0;shake(5,12);flash=6;flashC='#ff2020';sfx('hurt');
   if(P.hp<=0){P.hp=0;gameOver()}}
 function updEnemies(){for(const e of enemies){const T=ET[e.type],dx=P.x-e.x,ad=Math.abs(dx);if(e.flash>0)e.flash--;sqSpring(e,e.air?-Math.min(.14,Math.abs(e.vy||0)*.02):0,IB(e)?.2:.28,.6);if(e.frz>0&&!e.air&&e.st!=='death'){e.frz--;continue}e.t++;
   if(e.st!=='death'&&e.st!=='hurt'&&e.st!=='atk')e.face=dx>0?1:-1;
@@ -763,7 +767,7 @@ function updP(){if(P.dashCd>0)P.dashCd--;if(P.inv>0)P.inv--;if(P.comboWin>0&&P.s
   if(!K.jump&&P.vy<-3&&P.st==='jump')P.vy+=.45;
   switch(P.st){
    case'atk':{const a=ATK[P.step],dur=seqDur(a.d),strike=seqStart(a.d,a.hitF);P.vx*=.75;if(P.t===strike-1)P.vx=P.face*a.lunge;if(P.t===strike)swing(P.step);
-     const can=P.step===3?strike+6:strike+5;if(!axeOut()&&(P.t>=dur||(P.buffer&&P.t>=can))){P.st='idle';P.comboWin=18;if(P.buffer)startAttack()}break}
+     const jd=STAT.jeda(SV()),can=strike+Math.round((P.step===3?6:5)*jd),end=strike+Math.round((dur-strike)*jd);if(!axeOut()&&(P.t>=end||(P.buffer&&P.t>=can))){P.st='idle';P.comboWin=18;if(P.buffer)startAttack()}break}
    case'air':P.vx+=(move*P.spd*.79-P.vx)*.15;P.vy=Math.min(P.vy,.7);if(P.t>=18){P.st='jump';if(P.buffer)startAttack()}break;
    case'landj':P.vx*=.6;if(P.t>=6)P.st='idle';break;
    case'dash':{dashStep();const dp=dashPose();if(P.t%2===0)trail.push({anim:dp[0],i:dp[1],x:P.x,y:P.y,face:P.face,life:heroI===5?16:12});if(P.t>=P.dashN)P.st=P.ground?'idle':'jump';break}
@@ -1317,7 +1321,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 71';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 72';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
