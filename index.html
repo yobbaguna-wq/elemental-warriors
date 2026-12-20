@@ -305,13 +305,13 @@ const STAT={
   dmg:v=>8+v.STR*2,      // serangan biasa per 1 satuan pukulan
   jurus:v=>10+v.INT*3,   // jurus pamungkas per 1 satuan pukulan
   hp:v=>60+v.VIT*12,     // darah maksimal
-  krit:v=>v.LUK*.025,    // peluang kritikal
+  krit:v=>v.LUK*.04,     // peluang kritikal (LUK = stat kritikal)
   hindar:v=>v.LUK*.015,  // peluang menghindar pukulan musuh
   gerak:v=>2+v.AGI*.2,   // kecepatan lari
   energi:v=>1+v.INT*.05, // bar pamungkas terisi lebih cepat
   tahan:v=>1-v.VIT*.02,  // pengali damage yang diterima
   proyektil:v=>1+v.DEX*.03,// kecepatan panah/kapak lempar (jangkauan tetap)
-  jeda:v=>1-v.DEX*.03,   // pengali waktu pemulihan setelah pukulan kena
+  cepat:v=>1+v.DEX*.03,  // kecepatan serangan darat (seluruh gerak pukulan)
   hpMusuh:22             // darah musuh = darah lama × ini (satuan baru)
 };
 const SV=()=>STAT.s[heroI]||STAT.s[0];
@@ -656,7 +656,7 @@ function drawShots(){if(!ARW)mkArrow();for(const s of shots){ctx.save();ctx.tran
 function startAttack(){P.buffer=false;
   if(!P.ground){if(K.down||P.airHits>=2){P.st='plunge';P.t=0;P.vx=0;sfx('dash');return}
     P.airHits++;P.st='air';P.t=0;P.vy=Math.min(P.vy,-1.6);airAttack();return}
-  const step=P.comboWin>0?(P.lastStep%3)+1:1;P.lastStep=step;P.comboWin=0;P.st='atk';P.step=step;P.t=0}
+  const step=P.comboWin>0?(P.lastStep%3)+1:1;P.lastStep=step;P.comboWin=0;P.st='atk';P.step=step;P.t=0;P.af=0;P.sw=0;P.lg=0}
 // pose dash: di udara kaki menggantung, di tanah menerjang dengan senjata ke depan
 // dash khas tiap pendekar: n=lama (frame), v=laju, r=jangkauan kena, o=daya kena
 const DSH={0:{n:12,v:10,cd:26,pose:['special',7],r:124,o:{dmg:2,kb:5,stop:3,shake:2.2}},
@@ -766,8 +766,9 @@ function updP(){if(P.dashCd>0)P.dashCd--;if(P.inv>0)P.inv--;if(P.comboWin>0&&P.s
    if(pressed('jump')&&P.ground&&P.st!=='sp'){P.vy=-8.6;P.ground=false;P.st='jump';P.t=0;P.sq=-.22;P.sqv=0;sfx('jump')}}
   if(!K.jump&&P.vy<-3&&P.st==='jump')P.vy+=.45;
   switch(P.st){
-   case'atk':{const a=ATK[P.step],dur=seqDur(a.d),strike=seqStart(a.d,a.hitF);P.vx*=.75;if(P.t===strike-1)P.vx=P.face*a.lunge;if(P.t===strike)swing(P.step);
-     const jd=STAT.jeda(SV()),can=strike+Math.round((P.step===3?6:5)*jd),end=strike+Math.round((dur-strike)*jd);if(!axeOut()&&(P.t>=end||(P.buffer&&P.t>=can))){P.st='idle';P.comboWin=18;if(P.buffer)startAttack()}break}
+   case'atk':{const a=ATK[P.step],dur=seqDur(a.d),strike=seqStart(a.d,a.hitF);P.af+=STAT.cepat(SV())-1;if(P.af>=1){P.af-=1;P.t++}// DEX: sesekali lompat 1 frame
+     P.vx*=.75;if(P.t>=strike-1&&!P.lg){P.lg=1;P.vx=P.face*a.lunge}if(P.t>=strike&&!P.sw){P.sw=1;swing(P.step)}
+     const can=P.step===3?strike+6:strike+5;if(!axeOut()&&(P.t>=dur||(P.buffer&&P.t>=can))){P.st='idle';P.comboWin=18;if(P.buffer)startAttack()}break}
    case'air':P.vx+=(move*P.spd*.79-P.vx)*.15;P.vy=Math.min(P.vy,.7);if(P.t>=18){P.st='jump';if(P.buffer)startAttack()}break;
    case'landj':P.vx*=.6;if(P.t>=6)P.st='idle';break;
    case'dash':{dashStep();const dp=dashPose();if(P.t%2===0)trail.push({anim:dp[0],i:dp[1],x:P.x,y:P.y,face:P.face,life:heroI===5?16:12});if(P.t>=P.dashN)P.st=P.ground?'idle':'jump';break}
@@ -1321,7 +1322,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 72';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 73';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
