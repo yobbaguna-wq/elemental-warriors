@@ -34,7 +34,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - Stat pendekar (v71): objek `STAT` di atas `damage()`. Stat TETAP (tanpa naik level), skala 1-10, total 36,
   urutan STR/INT/AGI/VIT/DEX/LUK: Naga 7/10/5/5/5/4, Beruang 7/5/3/10/5/6, Singa 10/4/3/9/6/4, Pegasus 4/6/7/4/10/5,
   Kera 5/5/7/6/3/10, Cheetah 8/4/10/3/6/5. Rumus: pukulan=8+STR×2, jurus=10+INT×3 (dikali `o.dmg` serangan),
-  HP=60+VIT×12 (`P.mx`), kritikal=LUK×4% (v73, LUK = stat kritikal), menghindar=LUK×1,5% (`hurtP`, teks HINDAR), lari=2+AGI×0,2 (`P.spd`).
+  HP=60+VIT×12 (`P.mx`), kritikal=LUK×4% (v73, LUK = stat kritikal), menghindar=AGI×1,5% (v74, `hurtP`, teks MISS), lari=2+AGI×0,2 (`P.spd`).
   v72: bar pamungkas terisi ×(1+INT×5%) (`STAT.energi`), damage diterima ×(1−VIT×2%) (`STAT.tahan`, setelah cek hindar),
   DEX: panah (`arrow()`) & kapak lempar Cheetah (`updShots`) ×(1+DEX×3%) lebih cepat dengan jangkauan panah tetap,
   v73: DEX = kecepatan serangan darat: seluruh gerak pukulan ×(1+DEX×3%) (`STAT.cepat`, `P.af` melompati 1 frame
@@ -77,6 +77,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   dari ZIP "Latar_Warna_Natural_Semua" (sumber mentah di sumber/arena-NAMA/, berkas ar_*.webp di a/img). Tinggi hasil: sky/fg 360,
   far 300, near 280, land 250, mid 220, props 200 (baris kosong atas dipotong, rata bawah); lantai diskalakan supaya tebal ±56 px;
   dahan skala 0,25, digambar acak `drawBranch()`. Tanah tanpa dahan, undead tanpa lantai (pakai 'ground' lama). v69: langit & gunung jauh undead diganti versi bulan merah (pilihan pengguna).
-- v70 prolog 15 gambar lukisan + kamera sinematik · v71 stat tetap 6 pendekar (`STAT`) + animasi kalah musuh baru (pecah kepingan) · v72 efek tambahan INT/VIT/DEX · v73 LUK kritikal ×4%, DEX kecepatan serangan penuh.
+- v70 prolog 15 gambar lukisan + kamera sinematik · v71 stat tetap 6 pendekar (`STAT`) + animasi kalah musuh baru (pecah kepingan) · v72 efek tambahan INT/VIT/DEX · v73 LUK kritikal ×4%, DEX kecepatan serangan penuh · v74 menghindar pindah ke AGI, teks MISS.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).

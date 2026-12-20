@@ -306,7 +306,7 @@ const STAT={
   jurus:v=>10+v.INT*3,   // jurus pamungkas per 1 satuan pukulan
   hp:v=>60+v.VIT*12,     // darah maksimal
   krit:v=>v.LUK*.04,     // peluang kritikal (LUK = stat kritikal)
-  hindar:v=>v.LUK*.015,  // peluang menghindar pukulan musuh
+  hindar:v=>v.AGI*.015,  // peluang menghindar pukulan musuh (AGI)
   gerak:v=>2+v.AGI*.2,   // kecepatan lari
   energi:v=>1+v.INT*.05, // bar pamungkas terisi lebih cepat
   tahan:v=>1-v.VIT*.02,  // pengali damage yang diterima
@@ -735,7 +735,7 @@ function spawn(type){const side=R()<(mode==='surv'?.5:.72)?1:-1,x=camX+(side>0?V
   hp=Math.round(hp*STAT.hpMusuh);const e={type,x,y:GY,vy:0,face:-side,w:t.w,h:t.h,hp,max:hp,st:'walk',t:0,cd:40+R()*40,flash:0,kvx:0,hitBy:{},air:false,atk:'atk',anim:0,spM,dmgM,cdM,elite};enemies.push(e);return e}
 function spawnBoss(){boss=spawn(mode==='adv'?CHAP[chap].b:'boss');if(mode==='adv')setTimeout(()=>{if(state==='play')story('b'+chap)},900);$('boss').firstChild.nodeValue=BN[boss.type];bossLv++;orbT=110;boss.x=camX+VW+90;boss.face=-1;$('boss').style.display='block';banner(BN[boss.type]+' DATANG','#ffcf7a');sfx('bossroar');shake(5,30)}
 function addHP(n){const toHp=Math.min(n,P.mx-P.hp);P.hp+=toHp;const rest=n-toHp,toSh=Math.min(rest,100-P.sh);P.sh+=toSh;return[toHp,toSh]}
-function hurtP(dmg,from){if(P.inv>0||P.st==='sp')return;if(R()<STAT.hindar(SV())){P.inv=24;dmgText(P.x,P.y-110,'HINDAR','#9fe0ff');sfx('dash');return}dmg=Math.max(1,Math.round(dmg*STAT.tahan(SV())));wvHit=true;if(P.sh>0){const a=Math.min(P.sh,dmg);P.sh-=a;dmg-=a;fx('shatter',P.x,P.y-50,1,2);sfx('shield')}P.hp-=dmg;P.inv=60;P.st='hurt';P.t=0;P.kd=META.hero.down&&dmg>=14?1:0;P.sq=.2;P.sqv=0;P.vx=-Math.sign(from-P.x||1)*3.4;P.vy=-3.5;P.ground=false;combo=0;comboT=0;shake(5,12);flash=6;flashC='#ff2020';sfx('hurt');
+function hurtP(dmg,from){if(P.inv>0||P.st==='sp')return;if(R()<STAT.hindar(SV())){P.inv=24;dmgText(P.x,P.y-110,'MISS','#9fe0ff');sfx('dash');return}dmg=Math.max(1,Math.round(dmg*STAT.tahan(SV())));wvHit=true;if(P.sh>0){const a=Math.min(P.sh,dmg);P.sh-=a;dmg-=a;fx('shatter',P.x,P.y-50,1,2);sfx('shield')}P.hp-=dmg;P.inv=60;P.st='hurt';P.t=0;P.kd=META.hero.down&&dmg>=14?1:0;P.sq=.2;P.sqv=0;P.vx=-Math.sign(from-P.x||1)*3.4;P.vy=-3.5;P.ground=false;combo=0;comboT=0;shake(5,12);flash=6;flashC='#ff2020';sfx('hurt');
   if(P.hp<=0){P.hp=0;gameOver()}}
 function updEnemies(){for(const e of enemies){const T=ET[e.type],dx=P.x-e.x,ad=Math.abs(dx);if(e.flash>0)e.flash--;sqSpring(e,e.air?-Math.min(.14,Math.abs(e.vy||0)*.02):0,IB(e)?.2:.28,.6);if(e.frz>0&&!e.air&&e.st!=='death'){e.frz--;continue}e.t++;
   if(e.st!=='death'&&e.st!=='hurt'&&e.st!=='atk')e.face=dx>0?1:-1;
@@ -1322,7 +1322,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 73';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 74';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
