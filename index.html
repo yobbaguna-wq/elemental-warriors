@@ -448,7 +448,9 @@ function ult(){wSwing(3);const f=P.face,id='ul'+(++uid);shake(8,22);ultFx();
   if(heroI===0||heroI===1)sfx('wave')}
 function updUlt(){for(const u of ults){u.t++;if(u.t<=0)continue;u.life--;const f=u.f;
     if(u.k==='gl'){if(u.t===3)sfx('special');if(u.t>8&&u.t<40&&u.t%7===0)shake(2,4)}
-    else if(u.k==='gclaw'){if(u.t===1){sfx('boom');sfx('bossslam');shake(14,30);flash=7;flashC='#d0f4ff';efx('fx_a','claw',u.x-f*40,GY+2,f,5,1.25);uArea(f>0?u.x-120:u.x-360,f>0?u.x+360:u.x+120,GY-170,{dmg:7,kb:6,launch:6,stop:8,frz:120,dir:f},u.id)}
+    else if(u.k==='gclaw'){if(u.t===1){sfx('boom');sfx('bossslam');shake(14,30);flash=7;flashC='#d0f4ff';efx('fx_a','claw',u.x-f*40,GY+2,f,5,1.25)}
+      // golok jatuh menebas 5 kali (tiap 3 frame), tiap kena dihitung: 5×2 satuan
+      if(u.t<=13&&(u.t-1)%3===0){const k=(u.t-1)/3;uArea(f>0?u.x-120:u.x-360,f>0?u.x+360:u.x+120,GY-170,k?{dmg:2,kb:1.2,stop:2,shake:2.5,frz:120,dir:f}:{dmg:2,kb:6,launch:6,stop:8,frz:120,dir:f},u.id+'h'+k);if(k)sfx('swish2')}
       if(u.t===8||u.t===16){const X=u.x+f*(u.t*12);uArea(X-70,X+70,GY-120,{dmg:2,kb:3,frz:120,dir:f},u.id+'p'+u.t);shake(4,6)}}
     else if(u.k==='coil'){if(u.t===1)sfx('special');if(u.t%6===0)shake(2,4)}
     else if(u.k==='ndrag'){if(u.t===1){sfx('dash');sfx('boom');shake(7,16);flash=5;flashC='#ffb060'}u.x+=f*11;uArea(u.x-f*170,u.x+f*24,GY-120,{dmg:5,kb:7,launch:4,dir:f},u.id);if(u.t%5===0&&u.t<70){const X=u.x-f*60,k=u.id+'p'+u.t;efx('fx_n','geyser',X,GY+2,f,4,1.5);later(4,()=>uArea(X-36,X+36,GY-150,{dmg:2,kb:2,launch:6,dir:f},k))}}
@@ -1322,7 +1324,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 74';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 75';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
