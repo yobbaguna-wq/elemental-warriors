@@ -31,6 +31,17 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   `UFX` (efek tanah jurus pamungkas per pendekar, dipicu `ultFx()` dari `ult()`). Diperbarui 30 fps,
   maksimal 3 sekaligus. Ledakan besar ±9 ms/langkah, jadi jangan tambah efek berat tanpa mengukur.
 - Jurus pamungkas asli (sprite) ada di `ult()` / `updUlt()`; efek pixelfx hanya tambahan visual.
+- Stat pendekar (v71): objek `STAT` di atas `damage()`. Stat TETAP (tanpa naik level), skala 1-10, total 36,
+  urutan STR/INT/AGI/VIT/DEX/LUK: Naga 7/10/5/5/5/4, Beruang 7/5/3/10/5/6, Singa 10/4/3/9/6/4, Pegasus 4/6/7/4/10/5,
+  Kera 5/5/7/6/3/10, Cheetah 8/4/10/3/6/5. Rumus: pukulan=8+STR×2, jurus=10+INT×3 (dikali `o.dmg` serangan),
+  HP=60+VIT×12 (`P.mx`), kritikal=LUK×2,5%, menghindar=LUK×1,5% (`hurtP`, teks HINDAR), lari=2+AGI×0,2 (`P.spd`).
+  DEX belum dipakai rumus. Jurus = `o.j` (dipasang di `UO`), `P.st==='sp'`, atau ada `ults`. Darah musuh di `ET`
+  tetap satuan lama, dikali `STAT.hpMusuh` (22) saat `spawn`. KESULITAN DIATUR DARI SISI MUSUH, bukan stat pendekar.
+  Syarat: Cheetah (HP 96) tahan 5 pukulan bos terberat (18) di Petualangan.
+- Kalah musuh biasa (v71): `killE` → `dieN(e)`: pose `hurt` selama `DIE.tahan` (9 frame ≈0,15 dtk), kilat putih
+  `DIE.putih` frame layar, hit-stop `DIE.stop` (3 ≈50 ms), lalu `bones(e)` (kepingan zirah/tulang dari `enemyPieces`, v58)
+  + `fx('shatter')` + suara `crack` (sintesis) & `bone`. Tanpa ambruk, tanpa terpental gepeng berputar, tanpa ledakan.
+  Ledakan pixelfx (`boom`) hanya untuk bos.
 
 ## Menguji di browser (wajib setelah mengubah gameplay atau tampilan)
 1. Server: `cd` ke repo, lalu `setsid nohup python3 -m http.server 8765 >/tmp/srv.log 2>&1 < /dev/null &`
@@ -62,5 +73,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   dari ZIP "Latar_Warna_Natural_Semua" (sumber mentah di sumber/arena-NAMA/, berkas ar_*.webp di a/img). Tinggi hasil: sky/fg 360,
   far 300, near 280, land 250, mid 220, props 200 (baris kosong atas dipotong, rata bawah); lantai diskalakan supaya tebal ±56 px;
   dahan skala 0,25, digambar acak `drawBranch()`. Tanah tanpa dahan, undead tanpa lantai (pakai 'ground' lama). v69: langit & gunung jauh undead diganti versi bulan merah (pilihan pengguna).
+- v70 prolog 15 gambar lukisan + kamera sinematik · v71 stat tetap 6 pendekar (`STAT`) + animasi kalah musuh baru (pecah kepingan).
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
