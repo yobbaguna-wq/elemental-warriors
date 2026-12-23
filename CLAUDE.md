@@ -86,6 +86,8 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   dimulai saat `P.t===14`), Beruang `tsu` (Tsunami Beruang Kutub, `jr_a`, dimulai saat `P.t===6`), Cheetah `cht` (Kilat Cheetah Petir, `jr_c`). Damage diatur di `D_N`, `D_B`, `D_C`.
   `UFX` kini kosong, nama jurus di `UN` disamakan dengan jurusnya. Prinsip gambar jurus: tubuh hewan = elemennya, tanpa senjata raksasa.
   Damage v78 (v77) ke 1 bos: Naga 482 (475), Beruang 338 (298), Cheetah 508 (±500). Kerumunan 5 jarak: Naga 2159 (1913), Beruang 1725 (1525), Cheetah 1366 (1125).
+- v79 layar pilih pendekar "Panggung Elemen" (`drawSel`, `selArena`, `selRoh`, `selPose`): pendekar besar di arenanya (`SARN`), hewan elemen dari atlas `jr_*` di belakang,
+  panel stat dari `STAT.s`, deret wajah dari sprite. Terkunci = siluet + bab yang harus ditamatkan. Atlas `sel` dan bingkai kartu lama dihapus.
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
