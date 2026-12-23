@@ -20,7 +20,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 
 ## Hal penting di kode
 - Pendekar `heroI`: 0 Naga Api (tombak), 1 Beruang Es (golok), 2 Singa Bumi (palu), 3 Pegasus Angin (panah),
-  4 Kera Rimba (tongkat), 5 Cheetah Petir (kapak, masih terkunci `CH[5].open=0`).
+  4 Kera Rimba (tongkat), 5 Cheetah Petir (kapak). Hanya Beruang terbuka dari awal, lainnya terbuka setelah babnya tamat (`applyOpen`, `PROG.u`; `#buka` membuka semua).
 - Garis tanah: `GL=312` untuk lapisan latar (gerbang, kuil), `GY=GL+GD` (GD=12) untuk kaki semua
   karakter dan efek. Ubah `GD` untuk menaikkan atau menurunkan tempat berdiri.
 - Bos: `BOSSES`/`BN` (pjapi, pjtanah, pjangin, pjkayu, pjpetir = penjara elemen; raja = Raja Undead;
@@ -82,6 +82,10 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   dengan `hd`), diam 16 frame (`idleF`), lari 18 frame. Jurus baru dengan atlas `jr_s`/`jr_p`/`jr_k`: Singa `lion` (Auman Singa Bumi), Pegasus `peg`
   (Hujan Bulu Pegasus, dimulai saat `P.t===6`, panah turun setelah `ult()`), Kera `kera` (Seribu Kera Rimba). `hammer`, `storm`, `staff` tidak dipakai lagi.
   `UFX` 2-4 dihapus karena sudah diganti efek jurus baru. Skrip perakit sprite ada di ZIP handoff milik pengguna (HANDOFF.md), bukan di repo ini.
+- v78 sprite HD Cheetah (`noaxe` = tebasan terjulur tanpa kapak) + jurus baru, semua hewannya terbuat dari elemen: Naga `naga` (Murka Naga Lahar, atlas `jr_n`,
+  dimulai saat `P.t===14`), Beruang `tsu` (Tsunami Beruang Kutub, `jr_a`, dimulai saat `P.t===6`), Cheetah `cht` (Kilat Cheetah Petir, `jr_c`). Damage diatur di `D_N`, `D_B`, `D_C`.
+  `UFX` kini kosong, nama jurus di `UN` disamakan dengan jurusnya. Prinsip gambar jurus: tubuh hewan = elemennya, tanpa senjata raksasa.
+  Damage v78 (v77) ke 1 bos: Naga 482 (475), Beruang 338 (298), Cheetah 508 (±500). Kerumunan 5 jarak: Naga 2159 (1913), Beruang 1725 (1525), Cheetah 1366 (1125).
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
