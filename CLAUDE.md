@@ -93,6 +93,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v81 lari Pegasus condong sedang (masukan anak pengguna; 56° terlalu membungkuk, dipilih tengahnya, 37° di rangka). Prolog menyatu di awal Bab 1: selalu diputar saat Bab 1 dimulai
   dari menu (`startGame()`), tidak diulang saat MAIN LAGI (`startGame(1)`); tombol PROLOG di pilih bab dihapus. Cerita maju sendiri (`stJalan`, `stOto`, tombol `#stAuto` PUTAR/JEDA):
   halaman bersuara menunggu narator selesai, yang tanpa suara menunggu waktu baca (70 + 1,9 × jumlah huruf, dalam frame).
+- v82 cahaya 2D (blok "v82: cahaya 2D" di atas `render()`), setelan per arena di `CHA` [pantulan, kabut, warna bayangan, (cadangan), warna tepi, kuat pendaran]:
+  `chKabut`, `chHero` (cahaya tepi), `chPantul`, `chAkhir` (pendaran + tepi gelap). Tanpa `ctx.filter` (Safari). Arena terang (es, tanah, angin, kayu) sengaja dibuat lemah supaya tidak silau.
+  Tombol `chBtn`/`chBtn2` (menu, jeda), `localStorage.ew_cahaya`: 1 nyala, 2 nyala paksa, 0 mati, -1 dimatikan pengaman `chJaga` (rata-rata >28 ms/gambar selama 3 detik). Biaya ±1,7 -> ±8 ms/gambar di komputer uji.
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),

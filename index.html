@@ -116,7 +116,7 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
   <canvas id="logo" width="421" height="305"></canvas>
   <h2>PETUALANGAN · BERTAHAN</h2>
   <p class="desc">Mode Petualangan: bebaskan Kuil Senja, kalahkan 20 musuh lalu Jenderal Tengkorak. Mode Bertahan: gelombang musuh tanpa akhir, bos tiap 5 gelombang, kejar skor tertinggi. Ambil orb emas untuk aura air: serangan 2x lipat selama 15 detik. Orb merah dari musuh memulihkan 20 nyawa; kalau nyawa penuh, kelebihannya jadi Pelindung Es (bar oranye, maks +100).</p>
-  <div><button class="btn" id="startBtn">MULAI</button><button class="btn alt" id="muteBtn">Suara: NYALA</button><button class="btn alt" id="crtBtn">Layar TV: MATI</button><button class="btn alt" id="installBtn" style="display:none;border-color:#ffcf7a;color:#ffcf7a">⬇ PASANG APLIKASI</button></div>
+  <div><button class="btn" id="startBtn">MULAI</button><button class="btn alt" id="muteBtn">Suara: NYALA</button><button class="btn alt" id="crtBtn">Layar TV: MATI</button><button class="btn alt" id="chBtn">Cahaya: NYALA</button><button class="btn alt" id="installBtn" style="display:none;border-color:#ffcf7a;color:#ffcf7a">⬇ PASANG APLIKASI</button></div>
   <div><button class="btn alt" id="updBtn">⟳ PERBARUI</button><button class="btn alt" id="quitBtn" style="border-color:#ff7a6a;color:#ffb0a8">✕ KELUAR</button></div>
   <p style="margin-top:10px">⚔ beruntun = kombo 3 sabetan · ⚔ di udara = tebasan putar · ▼+⚔ di udara = hantaman · ★ saat penuh = Jurus elemen<br>Efek suara: elevenlabs.io · Keyboard: A/D jalan · W lompat · J serang · K dash · L jurus · S bawah</p>
 </div>
@@ -125,7 +125,7 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
  <button class="btn" id="stAuto" aria-label="Putar atau jeda cerita" style="position:absolute;top:8px;right:104px;padding:4px 10px;font-size:11px;min-width:86px"></button>
  <button class="btn" id="stSkip" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px">LEWATI ⏭</button>
 </div>
-<div class="ov" id="pause" style="display:none"><div class="pnl"><h2 style="margin:0 0 6px">JEDA</h2><div><button class="btn" id="resBtn">LANJUT</button><button class="btn alt" id="crtBtn2">Layar TV: MATI</button><button class="btn" id="exitBtn" style="border-color:#ff7a6a">KELUAR</button></div><div style="font-size:11px;color:#5a2a10;margin-top:6px">Keluar = permainan ini tidak disimpan</div></div></div>
+<div class="ov" id="pause" style="display:none"><div class="pnl"><h2 style="margin:0 0 6px">JEDA</h2><div><button class="btn" id="resBtn">LANJUT</button><button class="btn alt" id="crtBtn2">Layar TV: MATI</button><button class="btn alt" id="chBtn2">Cahaya: NYALA</button><button class="btn" id="exitBtn" style="border-color:#ff7a6a">KELUAR</button></div><div style="font-size:11px;color:#5a2a10;margin-top:6px">Keluar = permainan ini tidak disimpan</div></div></div>
 <div class="ov" id="over" style="display:none"><div class="pnl">
   <h1 id="overT">KALAH</h1>
   <p id="overS"></p>
@@ -972,19 +972,42 @@ function drawHero(){ctx.fillStyle='rgba(10,0,30,.4)';const sw=Math.max(8,22-(GY-
   ctx.globalCompositeOperation='lighter';for(const t of trail)drawF(WH.heroTint,'hero',t.anim,t.i,t.x-camX,t.y,t.face,1,t.life/12*.45,t.anim==='run'?RSC[selI]:1);ctx.globalCompositeOperation='source-over';
   if(P.inv>0&&P.st!=='hurt'&&P.st!=='dash'&&P.st!=='sp'&&Math.floor(P.inv/3)%2)return;
   const[a,i]=heroFrame();if(a==='idle'&&!META.hero.hd){drawBreath(P.x-camX,P.y);return}drawF(P.st==='hurt'&&P.t<6&&!P.dieAt?WH.hero:IM.hero,'hero',a,i,P.x-camX,P.y-(a==='run'&&nFrames('hero','run')===8?Math.abs(Math.sin(P.animT*Math.PI/16))*2:0),P.face,1,undefined,mulSc(a==='run'?RSC[selI]:1,P.sq))}
+function chHero(){const k='tp'+SCN.k+heroI,t=WH[k]||(WH[k]=tinted(IM.hero,CHA[SCN.k][4])),[a,i]=heroFrame();chTepi(()=>{for(const[x,y]of[[-1.4,-1.2],[1.2,-1.4]])drawF(t,'hero',a,i,P.x-camX+x,P.y+y,P.face,1,.5,mulSc(1,P.sq))})}
 const RSC=[[1,1],[1,1],[1,1],[1,1],[1,1],[1,1]];
 function drawBreath(x,y){const[fx,fy,w,h,ax,ay]=frame('hero','idle',0),k=(1-Math.cos(P.animT*Math.PI/48))/2,u=Math.round(k*3)/2,c1=Math.round(h*.3),c2=Math.round(h*.52),d=[[0,c1,u],[c1,c2-c1,u>.5?u-.5:u],[c2,h-c2,0]];const ss=sqS(P.sq||0);ctx.save();ctx.translate(snap(x),snap(y));ctx.scale(P.face*ss[0],ss[1]);for(let q=2;q>=0;q--){const[s,n,o]=d[q],e=q<2?2:0;ctx.drawImage(IM.hero,fx,fy+s,w,n+e,-ax,s-ay-o,w,n+e)}ctx.restore()}
 function drawFx(){ctx.globalCompositeOperation='lighter';for(const f of fxs){const x=f.follow?P.x+(f.name==='heal'?0:P.face*f.ox):f.x,y=f.follow?P.y+f.oy:f.y,face=f.follow?P.face:f.face;if(f.at==='fx_s'||f.at==='fx_k'||f.at==='fx_a'||f.at&&f.at[0]==='j')ctx.globalCompositeOperation='source-over';drawF(IM[f.at||'fx'],f.at||'fx',f.name,Math.floor(f.t/f.fd),x-camX,y,face,1,undefined,f.sc);ctx.globalCompositeOperation='lighter'}
   drawWaves();ctx.globalCompositeOperation='source-over';drawBossFx();drawShots();drawUlt()}
 function drawMotes(){if(SCN){drawWeather();return}for(const m of motes){const a=.5+Math.sin(m.ph)*.4;ctx.globalAlpha=a;ctx.fillStyle=m.s>1?'#ffcf7a':'#ffb060';ctx.fillRect(Math.round(m.x),Math.round(m.y),m.s,m.s)}ctx.globalAlpha=1}
+/* v82: cahaya 2D. Semua di kanvas biasa tanpa ctx.filter (Safari tidak mendukung): blur = kecilkan lalu besarkan. */
+let CHY=1,chN=false;const CHA={   // pantulan lantai, kabut, warna bayangan, warna terang, warna cahaya tepi
+ api:[.2,'255,120,50','#2a0a18','#ff9a4a','#ff8a3a'],es:[.2,'110,170,230','#06184a','#8fb8d8','#9fe4ff',.55],tanah:[.08,'200,130,70','#3a1408','#ffd890','#ffd070',.5],angin:[.05,'120,170,230','#123a86','#fff4d8','#ffffff',.16],
+ kayu:[.16,'190,240,150','#06281c','#f0ffb0','#d0ff8a',.6],petir:[.4,'150,120,255','#0c0634','#c8a0ff','#c08aff'],undead:[.24,'120,230,160','#04161a','#b0ffc0','#8affb0']};
+const chC={};function chK(n,w,h){const c=chC[n]||(chC[n]=document.createElement('canvas'));if(c.width!==w||c.height!==h){c.width=w;c.height=h;c.g=c.getContext('2d');c.baru=1}return c}
+const chOn=()=>CHY&&SCN&&CHA[SCN.k]&&(state==='play'||state==='over'||state==='pause');
+// kabut tipis yang hanyut di belakang tokoh
+function chKabut(){const A=CHA[SCN.k],c=chK('kabut'+SCN.k,512,96);if(c.baru){c.baru=0;const g=c.g;for(let i=0;i<34;i++){const x=hs(i)*512,y=52+hs(i+40)*30,r=34+hs(i+80)*50;for(const o of[-512,0,512]){const q=g.createRadialGradient(x+o,y,0,x+o,y,r);q.addColorStop(0,'rgba('+A[1]+',.10)');q.addColorStop(1,'rgba('+A[1]+',0)');g.save();g.translate(0,y*.55);g.scale(1,.45);g.fillStyle=q;g.fillRect(x+o-r,y-r,r*2,r*2);g.restore()}}}
+  for(const[f,v,y,al]of[[.5,.12,GY-92,.8],[.9,-.2,GY-66,1]]){const o=wr(camX*f+time*v,512);ctx.globalAlpha=al;for(let x=-o;x<VW;x+=512)ctx.drawImage(c,x,y)}ctx.globalAlpha=1}
+// pantulan di lantai: potongan layar di atas garis tanah, dibalik dan dipipihkan
+function chPantul(){const A=CHA[SCN.k],H=VH-GY,w=VW>>1,h=60,c=chK('pantul',w,h),k=cv.height/VH;c.g.globalCompositeOperation='copy';c.g.drawImage(cv,0,(GY-120)*k,cv.width,120*k,0,0,w,h);
+  c.g.globalCompositeOperation='destination-in';const q=c.g.createLinearGradient(0,0,0,h);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'#000');c.g.fillStyle=q;c.g.fillRect(0,0,w,h);
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.globalCompositeOperation='screen';const n=9,sh=H/n;for(let i=0;i<n;i++){const a=i/n,dx=Math.sin(time*.06+i*1.1)*(.6+i*.35);ctx.globalAlpha=A[0]*1.7;ctx.drawImage(c,0,h*(1-a-1/n),w,h/n,dx,GY+2+i*sh,VW,sh+.6)}ctx.restore()}
+// pendaran: bagian terang diambil, diburamkan, ditambahkan lagi; lalu gradasi warna arena + tepi gelap
+function chAkhir(){const A=CHA[SCN.k],w=VW>>2,h=VH>>2,a=chK('t1',w,h),b=chK('t2',w>>1,h>>1),d=chK('t3',w>>2,h>>2);if((chN=!chN)||d.baru){d.baru=0;a.g.globalCompositeOperation='copy';a.g.imageSmoothingEnabled=true;a.g.drawImage(cv,0,0,w,h);a.g.globalCompositeOperation='multiply';a.g.drawImage(a,0,0);a.g.drawImage(a,0,0);
+  b.g.globalCompositeOperation='copy';b.g.drawImage(a,0,0,w>>1,h>>1);d.g.globalCompositeOperation='copy';d.g.drawImage(b,0,0,w>>2,h>>2)}
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.globalCompositeOperation='lighter';const kb=A[5]||1;ctx.globalAlpha=.34*kb;ctx.drawImage(b,0,0,VW,VH);ctx.globalAlpha=.42*kb;ctx.drawImage(d,0,0,VW,VH);
+  const v=chK('v'+SCN.k,VW>>1,VH>>1);if(v.baru){v.baru=0;const g=v.g,W=v.width,H=v.height,c=A[2];let q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,c+'8c');q.addColorStop(.4,c+'00');q.addColorStop(.86,c+'00');q.addColorStop(1,c+'80');g.fillStyle=q;g.fillRect(0,0,W,H);q=g.createRadialGradient(W/2,H*.6,H*.5,W/2,H*.6,W*.6);q.addColorStop(0,c+'00');q.addColorStop(1,c+'a0');g.fillStyle=q;g.fillRect(0,0,W,H)}
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(v,0,0,VW,VH);ctx.restore()}
+// cahaya tepi: siluet berwarna digeser ke arah cahaya, digambar di belakang tokoh
+function chTepi(fn){ctx.save();ctx.globalCompositeOperation='lighter';fn();ctx.restore()}
 function render(){if(!loaded)return;ctx.save();if(shakeT>0)ctx.translate(Math.round((R()-.5)*shakeM*2),Math.round((R()-.5)*shakeM*2));
   if(zoomK>1.002&&(state==='play'||state==='over'||state==='pause')){const fx_=clamp(zoomX-camX,VW*.2,VW*.8),fy_=clamp(zoomY,VH*.3,GY);ctx.translate(fx_,fy_);ctx.scale(zoomK,zoomK);ctx.translate(-fx_,-fy_)}
   for(const[k,f,yb,top]of SCN?SCN.L:LAY){if(k==='gate')drawBack2();if(SCN&&k==='ground'){const g=ctx.createLinearGradient(0,GY-150,0,GY);g.addColorStop(0,'rgba('+SCN.lz+',0)');g.addColorStop(1,'rgba('+SCN.lz+',.3)');ctx.fillStyle=g;ctx.fillRect(0,GY-150,VW,152)}drawLayer(k,f,yb,top)}
-  drawMotes();
-  if(state==='play'||state==='over'){const ds=enemies.filter(e=>e.st==='death'),al=enemies.filter(e=>e.st!=='death');for(const e of ds)drawEnemy(e);for(const e of al)if(IB(e))drawEnemy(e);for(const e of al)if(!IB(e))drawEnemy(e);drawDebris();drawDust();drawBoom();ctx.globalCompositeOperation='lighter';drawBears();ctx.globalCompositeOperation='source-over';drawOrb();drawHeals();drawAura();drawUltBack();drawHero();drawAuraFront();drawFx();drawCharge()}
+  if(chOn())chKabut();drawMotes();
+  if(state==='play'||state==='over'){const ds=enemies.filter(e=>e.st==='death'),al=enemies.filter(e=>e.st!=='death');for(const e of ds)drawEnemy(e);for(const e of al)if(IB(e))drawEnemy(e);for(const e of al)if(!IB(e))drawEnemy(e);drawDebris();drawDust();drawBoom();ctx.globalCompositeOperation='lighter';drawBears();ctx.globalCompositeOperation='source-over';drawOrb();drawHeals();drawAura();drawUltBack();if(chOn())chHero();drawHero();drawAuraFront();drawFx();drawCharge()}
+  if(chOn())chPantul();
   drawLayer('fg',1.25,0,true);drawBranch();
   ctx.font='bold 10px Cinzel,monospace';ctx.textAlign='center';for(const t of texts){ctx.globalAlpha=Math.min(1,t.life/10);if(IM.dnum&&typeof t.n==='number'){drawNum(t);continue}ctx.fillStyle='#000';ctx.fillText(t.n,Math.round(t.x-camX)+1,Math.round(t.y)+1);ctx.fillStyle=t.col;ctx.fillText(t.n,Math.round(t.x-camX),Math.round(t.y))}ctx.globalAlpha=1;
-  ctx.restore();
+  ctx.restore();if(chOn())chAkhir();
   if(flash>0){ctx.globalAlpha=flash/16;ctx.fillStyle=flashC;ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1}
   if(state==='select')drawSel();else if(state==='mode')drawMode();else if(state==='chap')drawChap();else if(state==='story')drawStory();
   if(state==='play'||state==='pause'){hud();fbTick();if(goPh||goF>0)drawGo()}}
@@ -1284,8 +1307,14 @@ function crtSet(m){crtM=m;crtE.className=m?'r'+m:'';crtG.style.display=m===2?'bl
 // cahaya lembut: kanvas diperkecil (otomatis kabur), dikalikan dengan dirinya agar hanya bagian terang yang bersinar, lalu dibesarkan halus
 let crtN=0;function crtGlow(){if(crtM!==2||(++crtN&1))return;crtTX.globalCompositeOperation='copy';crtTX.drawImage(cv,0,0,80,45);crtTX.globalCompositeOperation='multiply';crtTX.drawImage(crtT,0,0);crtTX.drawImage(crtT,0,0);crtX.imageSmoothingEnabled=true;crtX.globalCompositeOperation='copy';crtX.drawImage(crtT,0,0,160,90)}
 for(const b of['crtBtn','crtBtn2'])$(b).onclick=()=>{crtSet((crtM+1)%3);sfx('swish')};
+// cahaya (v82): 1 nyala dengan pengaman, 2 nyala paksa (dinyalakan lagi setelah dimatikan pengaman), 0 mati, -1 dimatikan pengaman karena HP tersendat
+let chM=1,chA=16,chL=0,chW=0;try{const v=localStorage.getItem('ew_cahaya');if(v!==null)chM=+v}catch(e){}
+function chSet(m){chM=m;CHY=m>0?1:0;chA=16;chL=chW=0;const t='Cahaya: '+(m>0?'NYALA':m<0?'MATI (OTOMATIS)':'MATI');$('chBtn').textContent=t;$('chBtn2').textContent=t;try{localStorage.setItem('ew_cahaya',m)}catch(e){}}
+for(const b of['chBtn','chBtn2'])$(b).onclick=()=>{chSet(chM>0?0:chM<0?2:1);sfx('swish')};
+// pengaman: rata-rata di bawah ±36 gambar/detik selama 3 detik bermain (2 detik pertama tidak dihitung) = cahaya dimatikan
+function chJaga(dt){if(chM!==1||state!=='play'){chW=chL=0;chA=16;return}if(dt>400)return;chW+=dt;if(chW<2000)return;chA+=(dt-chA)*.05;if(chA>28){chL+=dt;if(chL>3000)chSet(-1)}else chL=0}
 addEventListener('resize',()=>setTimeout(crtLayout,120));
-addEventListener('resize',layout);layout();crtSet(crtM);
+addEventListener('resize',layout);layout();crtSet(crtM);chSet(chM);
 
 /* ---------- loop ---------- */
 let last=performance.now(),acc=0,slow=0,camP=0;const TICK=1000/60;
@@ -1295,7 +1324,7 @@ function renderAt(k){const L=movers(),c=camX;
   for(const o of L){o.rx=o.x;o.ry=o.y;if(o.px!==undefined&&Math.abs(o.x-o.px)<40){o.x=o.px+(o.x-o.px)*k;if(o.y!==undefined)o.y=o.py+(o.y-o.py)*k}}
   if(Math.abs(camX-camP)<40)camX=camP+(camX-camP)*k;
   try{render()}finally{for(const o of L){o.x=o.rx;o.y=o.ry}camX=c}}
-function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=Math.min(100,dt);
+function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;chJaga(dt);acc+=Math.min(100,dt);
   if(SS>1&&state==='play'&&dt<200){slow=clamp(slow+(dt>24?1:-.5),0,90);if(slow>=90){SS=1;layout()}}
   while(acc>=TICK){acc-=TICK;keepPrev();
     if(state==='story')stTick();
@@ -1306,7 +1335,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;acc+=M
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 81';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 82';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}
