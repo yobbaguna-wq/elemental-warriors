@@ -78,6 +78,12 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   far 300, near 280, land 250, mid 220, props 200 (baris kosong atas dipotong, rata bawah); lantai diskalakan supaya tebal ±56 px;
   dahan skala 0,25, digambar acak `drawBranch()`. Tanah tanpa dahan, undead tanpa lantai (pakai 'ground' lama). v69: langit & gunung jauh undead diganti versi bulan merah (pilihan pengguna).
 - v70 prolog 15 gambar lukisan + kamera sinematik · v71 stat tetap 6 pendekar (`STAT`) + animasi kalah musuh baru (pecah kepingan) · v72 efek tambahan INT/VIT/DEX · v73 LUK kritikal ×4%, DEX kecepatan serangan penuh · v74 menghindar pindah ke AGI, teks MISS. · v75 pamungkas Beruang (`gclaw`): golok jatuh 5 tebasan × 2 satuan (dulu 1 × 7). · v76 pamungkas Singa (`hammer`): tetap 1 hantaman, damage 8→16, duri samping 3→4.
+- v77 sprite baru HD untuk Naga, Beruang, Singa, Pegasus, Kera (Cheetah masih lama): atlas `hero_*` 2x dengan `META[atlas].hd=2` (`drawF` membagi ukuran
+  dengan `hd`), diam 16 frame (`idleF`), lari 18 frame. Jurus baru dengan atlas `jr_s`/`jr_p`/`jr_k`: Singa `lion` (Auman Singa Bumi), Pegasus `peg`
+  (Hujan Bulu Pegasus, dimulai saat `P.t===6`, panah turun setelah `ult()`), Kera `kera` (Seribu Kera Rimba). `hammer`, `storm`, `staff` tidak dipakai lagi.
+  `UFX` 2-4 dihapus karena sudah diganti efek jurus baru. Skrip perakit sprite ada di ZIP handoff milik pengguna (HANDOFF.md), bukan di repo ini.
+- Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
+  Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
   Pegasus 370/1342, Kera 288/1390, Cheetah 484/825. Skrip uji: spawn target hp 1e7 lalu `__g.ult()`.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
