@@ -90,6 +90,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   panel stat dari `STAT.s`, deret wajah dari sprite. Terkunci = siluet + bab yang harus ditamatkan. Atlas `sel` dan bingkai kartu lama dihapus.
 - v80 layar cerita digambar penuh di kanvas (`drawStory`): `stScroll` = gulungan kertas (`gulBox`, gambar `gul`) untuk semua tulisan, `stJudul` = judul bab,
   `stTokoh`/`drawTalk` = tokoh sprite besar kiri/kanan (`ST.sd`), `rantai` = pendekar yang masih dipenjara di cerita `bN`, `drawComic` = prolog/ending. Kotak HTML `stB`/`stT` dan balon komik dihapus.
+- v81 lari Pegasus condong sedang (masukan anak pengguna; 56° terlalu membungkuk, dipilih tengahnya, 37° di rangka). Prolog menyatu di awal Bab 1: selalu diputar saat Bab 1 dimulai
+  dari menu (`startGame()`), tidak diulang saat MAIN LAGI (`startGame(1)`); tombol PROLOG di pilih bab dihapus. Cerita maju sendiri (`stJalan`, `stOto`, tombol `#stAuto` PUTAR/JEDA):
+  halaman bersuara menunggu narator selesai, yang tanpa suara menunggu waktu baca (70 + 1,9 × jumlah huruf, dalam frame).
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
