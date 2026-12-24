@@ -99,6 +99,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v83 latar hidup + sambungan mulus. Lapisan arena yang tidak menyambung (35 berkas) ditumpuk ujungnya dan dipotong di jalur paling mirip, jadi lebarnya lebih pendek dari gambar sumber.
   Gerak latar: peta `w_fg`/`w_props`/`w_land` per arena di `ARN` (R goyang mendatar px*32, G fase, B aliran ke bawah px*8, 255 = api), baris awal di `ARN[k].wY`. `hidupSiap`/`hidupKerja` menghitung
   `HN`=16 bingkai sekali saat arena dibuka (±2 detik, `HB_` baris per gambar), lalu `drawLayer` tinggal menempel; biaya main tidak bertambah, memori ±20 MB. Kalau gambar fg/props/land diganti, petanya harus dibuat ulang (ukuran harus sama).
+- v84 padang rumput (latar awal Bertahan & menu: `SCN` kosong, lapisan `LAY` dari `IM`) ikut latar hidup dan cahaya lewat `scK()`='padang' (`ARN.padang` hanya berisi peta, `drawPadang`). Lapisannya cermin
+  kiri-kanan, jadi bingkai geraknya cukup separuh. Setiap fitur arena baru WAJIB dicek juga di padang. `CHA[6]` = kuat tepi gelap. Skrip uji: masuk Bertahan lewat tombol kanan di layar mode
+  (`modeGo` memakai `modeI`, jadi `__g.setMode('surv')` saja TIDAK masuk Bertahan); pastikan `#kills` bertuliskan GELOMBANG.
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
