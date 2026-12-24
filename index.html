@@ -448,10 +448,11 @@ function updUlt(){for(const u of ults){u.t++;if(u.t<=0)continue;u.life--;const f
       if(t===100)for(let i=0;i<5;i++)later(1+i*5,()=>{const Q=X(130+i*78);efx('jr_n','tiang',Q,GY+3,f,3,1);sfx('boom');shake(6,8);later(5,()=>uArea(Q-42,Q+42,GY-180,{dmg:D_N[1],kb:3,launch:7,stop:3,dir:f},u.id+'p'+i))})}
     else if(u.k==='tsu'){const t=u.t,q=tsuX(u),A=(a,b,o,k)=>uArea(Math.min(u.x0+f*a,u.x0+f*b),Math.max(u.x0+f*a,u.x0+f*b),GY-190,Object.assign({dir:f},o),u.id+k);   // Tsunami Beruang Kutub: bangkit, menyapu, menghantam, membeku, pecah
       if(t===1){sfx('wave');sfx('special')}if(t<26&&t%6===0)shake(3,5);if(t===28){sfx('bear');shake(6,16)}if(t===44){sfx('wave');sfx('dash');shake(6,26)}
-      if(t>=46&&t<72){A(q-60,q+150,{dmg:D_B[0],kb:4,launch:2,stop:2},'o');for(const e of enemies)if(!IB(e)&&e.st!=='death'){const d=(e.x-u.x0)*f;if(d>q-40&&d<q+130)e.x+=f*5}}
+      if(t>=46&&t<72){A(q-60,q+150,{dmg:D_B[0],kb:4,launch:2,stop:2},'o');}
+      if(t>=46&&t<82)tsuSeret(u,q,f);
       if(t===82){sfx('boom');sfx('bossslam');shake(14,30);flash=5;flashC='#d0f4ff';A(20,420,{dmg:D_B[1],kb:.4,stop:8,frz:150},'h')}
       if(t===90){sfx('crack');flash=4;flashC='#ffffff'}if(t===96)sfx('crack');
-      if(t===110){sfx('boom');sfx('crack');shake(15,34);flash=6;flashC='#e8faff';A(-10,430,{dmg:D_B[2],kb:7,launch:8,stop:9},'p');for(let i=0;i<3;i++)later(3+i*5,()=>sfx('crack'))}}
+      if(t===110){sfx('boom');sfx('crack');shake(15,34);flash=6;flashC='#e8faff';A(-10,430,{dmg:D_B[2],kb:14,launch:8,stop:9},'p');for(const e of enemies)if(IB(e)&&e.st!=='death'&&(e.x-u.x0)*f>-10&&(e.x-u.x0)*f<430)e.kvx=f*5;for(let i=0;i<3;i++)later(3+i*5,()=>sfx('crack'))}}
     else if(u.k==='spear'){if(u.t===1)sfx('dash');u.x+=f*17;uArea(u.x-90,u.x+90,u.y-34,{dmg:4,kb:6,launch:3,dir:f},u.id);if(u.n===0&&u.t%5===0)efx('fx_n','geyser',u.x-f*40,GY+2,f,3,1)}
     else if(u.k==='vortex'){const t=u.t,r=vR(u);P.x=u.x;P.vx=0;P.vy=0;
       if(t<=70){P.y=t<16?GY-130*(1-(1-t/16)**2):t<44?GY-130+Math.sin(t*.2)*4:t<63?GY-130+Math.min(1,(t-44)/12)*58:GY-72*(1-((t-63)/7)**2);P.ground=P.y>=GY;if(t===63)sfx('swish2')}
@@ -488,6 +489,10 @@ function updUlt(){for(const u of ults){u.t++;if(u.t<=0)continue;u.life--;const f
       if(u.t%9===4){const e=enemies.filter(e=>e.st!=='death'&&Math.abs(e.x-P.x)<330),q=e[R()*e.length|0],X=q?q.x:P.x+(R()-.5)*360;bolt(X+(R()-.5)*70,GY-330,X,GY);bolt(X+14,GY-330,X,GY);efx('fx_c','spikes',X,GY+2,1,3,.7);flash=2;flashC='#e0c0ff';noise(.2,5000,500,.25,'highpass');uArea(X-28,X+28,GY-200,{dmg:2,kb:2,launch:4,dir:0},u.id+'z'+u.t)}}}
   ults=ults.filter(u=>u.life>0)}
 const D_N=[1.8,2],D_B=[3,3,6],KX=i=>70+i*66;   // Naga: tiap denyut semburan, tiap tiang; Beruang: sapuan, hantaman, pecah; jarak kristal
+// ombak menyeret musuh di depannya: musuh biasa terbawa sampai puncak ombak (posisi akhir disebar 320-390 px, masih kena hantaman & pecahan), bos hanya tergeser pelan
+function tsuSeret(u,q,f){enemies.forEach((e,i)=>{if(e.st==='death')return;const d=(e.x-u.x0)*f;if(d<-24||d>q+190)return;
+  if(IB(e)){if(d<350)e.x+=f*(e.st==='walk'?2.4:1.7);return}
+  const tuju=q+130+(i*29)%70;if(d<tuju){e.x+=f*Math.min(9,(tuju-d)*.3);e.kvx=0;if(!e.air){e.st='hurt';e.t=Math.min(e.t,6)}if((u.t+i*3)%7===0)fx('puff',e.x-f*14,GY+1,f,3)}})}
 const tsuX=u=>{const q=clamp((u.t-44)/30,0,1);return-46+q*(2-q)*236}   // jarak beruang air dari pendekar
 const D_C=[2,3],CHT=[1,22,43];               // Cheetah: damage tiap larian, tiap petir; frame mulai tiga larian
 function chtX(u,n,t){const q=(t-CHT[n])/22;return q<0||q>1?null:u.x0+u.f*(n===1?470-q*500:10+q*470)}
@@ -1355,7 +1360,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;chJaga
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 84';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 85';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset').map(k=>caches.delete(k)))}

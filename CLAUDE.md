@@ -102,6 +102,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v84 padang rumput (latar awal Bertahan & menu: `SCN` kosong, lapisan `LAY` dari `IM`) ikut latar hidup dan cahaya lewat `scK()`='padang' (`ARN.padang` hanya berisi peta, `drawPadang`). Lapisannya cermin
   kiri-kanan, jadi bingkai geraknya cukup separuh. Setiap fitur arena baru WAJIB dicek juga di padang. `CHA[6]` = kuat tepi gelap. Skrip uji: masuk Bertahan lewat tombol kanan di layar mode
   (`modeGo` memakai `modeI`, jadi `__g.setMode('surv')` saja TIDAK masuk Bertahan); pastikan `#kills` bertuliskan GELOMBANG.
+- v85 Tsunami Beruang menyeret musuh (`tsuSeret`, t 46-82): musuh biasa terbawa ke 320-390 px (harus < 420 supaya kena hantaman & pecahan), lalu terlempar ±80 px saat es pecah (kb 14); bos tergeser 30-60 px. Damage tetap.
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
