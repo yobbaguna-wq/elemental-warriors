@@ -107,6 +107,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v87 prolog animasi: video `prolog/prolog-<sidik>.mp4` (960x540, 132 dtk, ±19 MB, suara dan musik sudah menyatu) diputar di `<video id="stVid">` di dalam `#story` (`PRO_VID`, `vidMulai`, `vidTutup`).
   Gagal dimuat atau >12 detik belum jalan -> `vidGagal` memutar komik `STORY.pro` seperti sebelumnya. Selama `ST.vid`, kanvas tidak digambar dan `chJaga` dilewati. Setelah ditonton sampai habis,
   sw.js menyimpannya di cache `ew-video` (tidak terhapus saat rilis). Permintaan Range dilayani dari cache. Ganti video = ganti nama berkas + `PRO_VID`. Permintaan pengguna: WAJAH TOKOH TIDAK BOLEH DIGERAKKAN.
+- v88 suara pilihan pengguna: berkas `a/snd/x_*.mp3` (racikan dari paket CC0 `game-sound-effects` di npm), diputar `xs(nama,volume,laju)` lewat kompresor `XM`; volume di `XV`, batas tumpuk di `XB`.
+  Kombo: `NAMA_ayun1..3` dan `NAMA_kena1..3` mengikuti `wLangkah()`, nomor 3 = penutup = pilihan pengguna. Tulang: `retak` saat kalah, lalu `pecahSnd(e)` saat pecah (tulang/zombi/zirah). `auman()` = hewan per pendekar.
+  Kalau berkas belum termuat, suara lama (ElevenLabs/kode) otomatis dipakai. Belum dipilih pengguna, jadi masih lama: auman Naga, elemen, dash, perisai, pulih, auman/hantaman bos, serangan musuh.
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
