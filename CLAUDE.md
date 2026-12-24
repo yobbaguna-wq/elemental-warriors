@@ -109,6 +109,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   sw.js menyimpannya di cache `ew-video` (tidak terhapus saat rilis). Permintaan Range dilayani dari cache. Ganti video = ganti nama berkas + `PRO_VID`. Permintaan pengguna: WAJAH TOKOH TIDAK BOLEH DIGERAKKAN.
 - v88 suara pilihan pengguna: berkas `a/snd/x_*.mp3` (racikan dari paket CC0 `game-sound-effects` di npm), diputar `xs(nama,volume,laju)` lewat kompresor `XM`; volume di `XV`, batas tumpuk di `XB`.
   Kombo: `NAMA_ayun1..3` dan `NAMA_kena1..3` mengikuti `wLangkah()`, nomor 3 = penutup = pilihan pengguna. Tulang: `retak` saat kalah, lalu `pecahSnd(e)` saat pecah (tulang/zombi/zirah). `auman()` = hewan per pendekar.
+  v89: volume tulang dinaikkan ±8 dB atas permintaan pengguna ("memuaskan"), sengaja sedikit di atas pukulan penutup; ada pembatas setelah `XM`.
   Kalau berkas belum termuat, suara lama (ElevenLabs/kode) otomatis dipakai. Belum dipilih pengguna, jadi masih lama: auman Naga, elemen, dash, perisai, pulih, auman/hantaman bos, serangan musuh.
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
