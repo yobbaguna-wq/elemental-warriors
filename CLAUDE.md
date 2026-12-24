@@ -104,6 +104,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   (`modeGo` memakai `modeI`, jadi `__g.setMode('surv')` saja TIDAK masuk Bertahan); pastikan `#kills` bertuliskan GELOMBANG.
 - v85 Tsunami Beruang menyeret musuh (`tsuSeret`, t 46-82): musuh biasa terbawa ke 320-390 px (harus < 420 supaya kena hantaman & pecahan), lalu terlempar ±80 px saat es pecah (kb 14); bos tergeser 30-60 px. Damage tetap.
 - v86 ikon aplikasi: `ikon-putih-512.png` (maskable, latar putih, logo selebar 408/512; di HP pengguna terlihat ±440 px tengahnya), `ikon-192/512.png` transparan, `ikon-apple-180.png` putih. Ikon lama `icon-*.png` dibiarkan untuk pemasangan lama.
+- v87 prolog animasi: video `prolog/prolog-<sidik>.mp4` (960x540, 132 dtk, ±19 MB, suara dan musik sudah menyatu) diputar di `<video id="stVid">` di dalam `#story` (`PRO_VID`, `vidMulai`, `vidTutup`).
+  Gagal dimuat atau >12 detik belum jalan -> `vidGagal` memutar komik `STORY.pro` seperti sebelumnya. Selama `ST.vid`, kanvas tidak digambar dan `chJaga` dilewati. Setelah ditonton sampai habis,
+  sw.js menyimpannya di cache `ew-video` (tidak terhapus saat rilis). Permintaan Range dilayani dari cache. Ganti video = ganti nama berkas + `PRO_VID`. Permintaan pengguna: WAJAH TOKOH TIDAK BOLEH DIGERAKKAN.
 - Damage jurus v77 (v76) ke 1 bos, rata-rata jarak 90/150/210: Singa 486 (517), Pegasus 665 (517), Kera 353 (385).
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
