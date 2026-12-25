@@ -134,6 +134,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v97 akhir Raja Undead (`RJ`, waktu `RJT`, tempat berdiri `RJP`): `killE` -> `rjMulai` -> gelap -> meledak & tumbang -> hening -> tertawa, darah terisi lagi, bangkit -> cerita `r7` -> lima pendekar mendarat -> berlutut -> cerita `w7`
   dengan lukisan `KPG` (kamera ke wajah pembicara, `KPX`) -> `['S','']` = TAHAN SERANG (`segelTick`, tidak bisa gagal) -> video segel. `r7`/`w7` berupa FUNGSI karena pembicaranya mengikuti pendekar yang dimainkan. `BABN` tersimpan (`chapWin`) sejak darah habis.
   Raja digambar `drawRj`, tidak ada di `enemies`. Lukisan dirapikan dari hasil ChatGPT (busur Pegasus diperbaiki dengan OpenCV).
-- v98 tawa Raja Undead `x_tawa_raja` (diputar saat `RJT.tawa`, 2,5 dtk): dari "Evil Laugh" karya AntumDeluge (CC0, opengameart.org/node/81237), diturunkan 5 semitone + gema. Tanpa berkas ini, tawa buatan kode dipakai.
+- v98 tawa Raja Undead `x_tawa_raja` (diputar saat `RJT.tawa`, 2,5 dtk): dari "Evil Laugh" karya AntumDeluge (CC0, opengameart.org/node/81237), diturunkan 5 semitone + gema. v99: tiga lapis pilihan pengguna (A -5 semitone + B -2 semitone + "Evil Laugh 2" node/129475 pelan). Tanpa berkas ini, tawa buatan kode dipakai.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
