@@ -125,5 +125,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   hanya tampil kalau video gagal. Ending 43,8 dtk, lagu `m_win` & narator Didik (satu kalimat) sudah menyatu di video; setelah ending layar selesai memakai musik `mmenu`. sw.js menyimpan kedua video (`simpan`).
   Cerita `w7`: Raja Undead tidak jadi debu, tulangnya menyatu lagi lalu disegel ulang.
   Adegan bebas (`bbFok`, `bbKunci`, `drawFok`, setelan `BBF`): sejak penjara meledak sampai percakapan dimulai, kontrol dikunci, HUD/tombol disembunyikan, kamera mendekat ke pendekar yang bebas, tanaman depan memudar. Jangan isi `P.inv` di sini (pendekar jadi putih).
+- v93 pendekar yang bebas menghilang begitu percakapan selesai (`startGo` mengosongkan `BBS`), permintaan pengguna.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).

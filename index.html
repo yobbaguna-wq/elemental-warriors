@@ -1234,7 +1234,7 @@ function drawBB(){const b=BBS;if(!b||b.t<BBT.lempar)return;const k=cmSprite(b.i)
   if(t>=BBT.berdiri){const q=Math.min(1,(t-BBT.berdiri)/40);glow(X,GY-52,60+q*70,c,.75*(1-q)+.12)}
   drawF(IM[k],k,an,i,X+dx,b.y,b.f,1);if(al>0){const w=stTawan[k]||(stTawan[k]=tinted(IM[k],'#0a0a18'));drawF(w,k,an,i,X+dx,b.y,b.f,1,al)}}
 let goPh=0,goT=0,goX=0,goF=0;const GO_JARAK=380;
-function startGo(){if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}advDone=false;winT=0;goPh=1;goT=0;goX=P.x;goF=0;enemies=enemies.filter(e=>e.st==='death');banner('MAJU KE KANAN ➜','#ffcf7a');sfx('power')}
+function startGo(){BBS=null;if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}advDone=false;winT=0;goPh=1;goT=0;goX=P.x;goF=0;enemies=enemies.filter(e=>e.st==='death');banner('MAJU KE KANAN ➜','#ffcf7a');sfx('power')}
 function goUpd(){goT++;
   if(goPh===1){if(P.x-goX>=GO_JARAK){goPh=2;goF=0;sfx('swish2')}}
   else if(goPh===2){goF=Math.min(1,goF+1/26);if(goF>=1){if(petaSiap())petaMulai();else nextChap()}}
@@ -1499,7 +1499,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;const 
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 92';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 93';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset'&&k!=='ew-video').map(k=>caches.delete(k)))}
