@@ -121,5 +121,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   JANGAN menyambung suara baru langsung ke `a.destination`. 70 = kekuatan asli musik & efek. Bisu tersimpan di `ew_bisu`.
 - v91 peta antar bab (`state='peta'`, `petaMulai/petaTick/drawPeta`, jalur `PTJ`, nama `PTA`, gambar `a/img/peta-*.webp` + `peta_pohon` yang menutupi pendekar di Hutan Rimba), dan pendekar bebas (`BBS`, `bbMulai/bbUpd/drawBB`,
   waktu di `BBT`, memakai gerakan `down`). Dilewati kalau pendekar yang dibebaskan sedang dimainkan. Menambah/menggeser bab = sesuaikan juga `PTJ` dan `PTA`.
+- v92 prolog & ending video dari Google Flow (Veo 3.1 Lite, gambar awal = lukisan prolog). `VIDS={pro,end}`, `vidMulai(k)`, `ST.vid` berisi 'pro'/'end'. Di `STORY` ditulis `['V','end']`; halaman sesudahnya (panel `end1`, TAMAT)
+  hanya tampil kalau video gagal. Ending 43,8 dtk, lagu `m_win` & narator Didik (satu kalimat) sudah menyatu di video; setelah ending layar selesai memakai musik `mmenu`. sw.js menyimpan kedua video (`simpan`).
+  Cerita `w7`: Raja Undead tidak jadi debu, tulangnya menyatu lagi lalu disegel ulang.
+  Adegan bebas (`bbFok`, `bbKunci`, `drawFok`, setelan `BBF`): sejak penjara meledak sampai percakapan dimulai, kontrol dikunci, HUD/tombol disembunyikan, kamera mendekat ke pendekar yang bebas, tanaman depan memudar. Jangan isi `P.inv` di sini (pendekar jadi putih).
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).

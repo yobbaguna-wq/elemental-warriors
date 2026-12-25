@@ -586,7 +586,7 @@ const STORY={
  i7:[['T','BAB 7','ISTANA RAJA UNDEAD'],['N','Istana itu dibangun dari tulang dan batu nisan. Kabut hijau merayap di lantainya.'],[2,'Apa pun yang terjadi di dalam, kita masuk bersama dan keluar bersama.'],[0,'Dan kita keluar sebagai pemenang!']],
  b7:[['raja','Enam anak kecil yang mewarisi senjata leluhurnya. Kalian bahkan tidak tahu siapa aku.'],[1,'Kami tahu cukup. Kau yang mengurung saudara-saudara kami.'],['raja','Seratus tahun aku tidur di bawah kaki kalian. Malam ini, kegelapan kembali menjadi elemen ketujuh!']],
  m7:[['raja','Hah... Kekuatan kalian mengingatkanku pada mereka. Pada saudara-saudaraku dulu.'],[1,'Saudara...?'],['raja','Dulu ada TUJUH pendekar. Aku yang ketujuh, Pendekar Bayangan. Mereka menyegelku karena takut pada kekuatanku!'],[5,'Bohong atau tidak, kau tetap harus jatuh!']],
- w7:[['raja','Tidak mungkin... enam elemen... bersatu lagi...'],['N','Raja Undead runtuh menjadi debu. Mahkotanya berguling dan retak di lantai istana.'],['N','Seluruh pasukan undead berhenti bergerak, lalu hancur bersama tuannya. Kabut hijau lenyap.'],[1,'Dia bilang dulu ada tujuh pendekar...'],[2,'Leluhur kita tidak pernah menceritakannya.'],[3,'Mungkin ada alasan mereka merahasiakannya.'],['K',{nw:1,img:'end1',r:[0,0,1,1],fy:.45,sky:'#3a1a4a',bg:'temple',ln:'glow',a:[[3,'idle',.16,.97,.6,1],[2,'idle',.3,.97,.6,1],[0,'idle',.44,.97,.6,1],[1,'idle',.58,.97,.6,1],[4,'idle',.72,.97,.6,1],[5,'idle',.86,.97,.6,1]]},'Keenam pendekar memulihkan Segel Langit. Fajar pertama setelah malam Bulan Ungu menyinari Tanah Enam Penjuru.'],['N','Tetapi di tengah segel itu ada ruang ketujuh yang kosong. Dan dari mahkota yang retak, sebuah bayangan tipis merayap pergi...'],['T','TAMAT','...untuk sekarang']]};
+ w7:[['raja','Tidak mungkin... enam elemen... bersatu lagi...'],['N','Raja Undead jatuh berlutut. Tubuhnya hancur berantakan di lantai istana.'],[1,'Dia bilang dulu ada tujuh pendekar...'],[2,'Leluhur kita tidak pernah menceritakannya.'],[3,'Mungkin ada alasan mereka merahasiakannya.'],['N','Tulang-tulang itu bergetar. Perlahan, tubuh Raja Undead mulai menyatu kembali.'],[1,'Selama Segel Langit terbuka, dia akan terus bangkit.'],[0,'Kalau begitu kita kunci lagi. Bersama-sama!'],['V','end'],['K',{nw:1,img:'end1',r:[0,0,1,1],fy:.45,sky:'#3a1a4a',bg:'temple',ln:'glow',a:[[3,'idle',.16,.97,.6,1],[2,'idle',.3,.97,.6,1],[0,'idle',.44,.97,.6,1],[1,'idle',.58,.97,.6,1],[4,'idle',.72,.97,.6,1],[5,'idle',.86,.97,.6,1]]},'Keenam pendekar memulihkan Segel Langit. Fajar pertama setelah malam Bulan Ungu menyinari Tanah Enam Penjuru.'],['N','Tetapi di tengah segel itu ada ruang ketujuh yang kosong. Dan dari mahkota yang retak, sebuah bayangan tipis merayap pergi...'],['T','TAMAT','...untuk sekarang']]};
 let ST=null;
 const stTx=q=>q[0]==='K'?(q[2]||(q[1].say?q[1].say[1]:q[1].cap)||''):q[1];
 function cmSprite(k){if(typeof k==='number'){if(k===1){if(META.hero_a.hd)return['hero_a',1];if(HB.m){META.hero_b=HB.m;IM.hero_b=HB.img;return['hero_b',1]}return[heroI===1?'hero':'hero',1]}return['hero_'+HX[k].k,1]}return[k,-1]}
@@ -664,22 +664,24 @@ function stJalan(q){const k=q[0]==='K',T=q[0]==='T',tx=T?'':stTx(q),im=k&&q[1].i
   if(voSrc&&AC&&AC.state==='running'&&ST.tu<1500){ST.sv=1;ST.w=0;return}
   if(++ST.w>=(ST.sv?36:T?130:70+tx.length*1.9))stNext()}
 // v87: prolog animasi (video). Tanpa sinyal / gagal dimuat -> kembali ke komik STORY.pro
-const PRO_VID='prolog/prolog-b79dec46.mp4';let vidB=0,vidT=0;
+// v92: ending juga video; di STORY ditulis ['V','end'], dan halaman sesudahnya hanya dipakai kalau video gagal
+const PRO_VID='prolog/prolog-cef16393.mp4',END_VID='prolog/ending-17c80027.mp4',VIDS={pro:PRO_VID,end:END_VID};let vidB=0,vidT=0,vidK='',endVid=0;
+function vidSiap(k){const v=$('stVid');if(vidK===k)return;vidK=k;v.preload='auto';v.src=VIDS[k]}
 function vidTx(t){const e=$('stVt');e.textContent=t;e.style.display=t?'block':'none'}
 function vidMain(){const v=$('stVid'),s=ST;const p=v.play();if(p)p.catch(e=>{if(ST!==s||!s.vid)return;
   if(e.name==='NotAllowedError'){clearTimeout(vidT);s.tap=1;vidTx('▶ KETUK UNTUK MEMUTAR')}else if(e.name!=='AbortError')vidGagal()})}
-function vidMulai(){const v=$('stVid');if(!vidB){vidB=1;
+function vidMulai(k){const v=$('stVid');if(!vidB){vidB=1;
     v.addEventListener('playing',()=>{clearTimeout(vidT);if(ST&&ST.vid){ST.tap=0;vidTx('')}});
     v.addEventListener('waiting',()=>{if(ST&&ST.vid&&!ST.tap)vidTx('Memuat…')});
-    v.addEventListener('ended',()=>{if(ST&&ST.vid){const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage({video:PRO_VID});stEnd()}});v.addEventListener('error',vidGagal);
+    v.addEventListener('ended',()=>{if(ST&&ST.vid){const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage({video:VIDS[ST.vid],simpan:Object.values(VIDS)});if(ST.vid==='end')endVid=1;stEnd()}});v.addEventListener('error',vidGagal);
     document.addEventListener('visibilitychange',()=>{if(!ST||!ST.vid)return;if(document.hidden)v.pause();else if(stOto&&!ST.tap)vidMain()})}
-  ST.vid=1;stOto=true;stAutoTx();music(null);v.muted=muted;v.volume=Math.min(1,volN('cerita'));v.style.display='block';vidTx('Memuat prolog…');v.src=PRO_VID;
+  ST.vid=k;ST.n=999;ST.cm=null;stOto=true;stAutoTx();music(null);v.muted=muted;v.volume=Math.min(1,volN('cerita'));v.style.display='block';vidTx('Memuat…');vidSiap(k);
   clearTimeout(vidT);vidT=setTimeout(vidGagal,12000);vidMain()}
-function vidTutup(){clearTimeout(vidT);const v=$('stVid');ST&&(ST.vid=0);v.pause();v.style.display='none';vidTx('');v.removeAttribute('src');v.load()}
-function vidGagal(){if(!ST||!ST.vid)return;vidTutup();if(BUF.m_pro)music('m_pro');else musWant='m_pro';stNext()}
-let stB=0;function story(key,cb){if(!stB){stB=1;$('stAuto').addEventListener('click',e=>{e.stopPropagation();stOto=!stOto;if(ST){ST.w=0;if(ST.vid){if(stOto)vidMain();else $('stVid').pause()}}stAutoTx();sfx('swish')});$('story').addEventListener('click',()=>{if(ST&&ST.vid){if(ST.tap)vidMain();return}stNext()});$('stSkip').addEventListener('click',e=>{e.stopPropagation();if(ST){if(ST.vid){stEnd();return}ST.i=ST.L.length;stNext()}})}const L=STORY[key];if(!L||mode!=='adv'){cb&&cb();return}ST={L,key,i:-1,cb,prev:state,n:0,f:0,sd:{},mus:musWant};stGul=0;$('hud').style.visibility='hidden';if(key==='pro')loadPro();if(key==='w7'){loadPro();if(BUF.m_win)music('m_win')}state='story';for(const q in Q)Q[q]=false;for(const k in K)K[k]=false;$('pad').style.display='none';$('pauseBtn').style.display='none';$('story').style.display='block';stAutoTx();$('toast').style.display='none';if(key==='pro')vidMulai();else stNext()}
+function vidTutup(){clearTimeout(vidT);const v=$('stVid');ST&&(ST.vid=0);v.pause();v.style.display='none';vidTx('');vidK='';v.removeAttribute('src');v.load()}
+function vidGagal(){if(!ST||!ST.vid)return;const m=ST.vid==='end'?'m_win':'m_pro';vidTutup();if(BUF[m])music(m);else musWant=m;stNext()}
+let stB=0;function story(key,cb){if(!stB){stB=1;$('stAuto').addEventListener('click',e=>{e.stopPropagation();stOto=!stOto;if(ST){ST.w=0;if(ST.vid){if(stOto)vidMain();else $('stVid').pause()}}stAutoTx();sfx('swish')});$('story').addEventListener('click',()=>{if(ST&&ST.vid){if(ST.tap)vidMain();return}stNext()});$('stSkip').addEventListener('click',e=>{e.stopPropagation();if(ST){if(ST.vid){stEnd();return}ST.i=ST.L.length;stNext()}})}const L=STORY[key];if(!L||mode!=='adv'){cb&&cb();return}ST={L,key,i:-1,cb,prev:state,n:0,f:0,sd:{},mus:musWant};stGul=0;$('hud').style.visibility='hidden';if(key==='pro')loadPro();if(key==='w7'){loadPro();vidSiap('end')}state='story';for(const q in Q)Q[q]=false;for(const k in K)K[k]=false;$('pad').style.display='none';$('pauseBtn').style.display='none';$('story').style.display='block';stAutoTx();$('toast').style.display='none';if(key==='pro')vidMulai('pro');else stNext()}
 function stNext(){if(!ST||ST.vid)return;const p=ST.L[ST.i];if(p&&p[0]!=='T'&&ST.n<stTx(p).length){ST.n=999;return}
-  if(++ST.i>=ST.L.length){stEnd();return}const q=ST.L[ST.i];ST.n=0;ST.w=ST.tu=ST.sv=0;ST.vk=0;const vk=q[0]==='K'?q[1].vo:q[0]==='T'?q[3]:0;if(vk&&!BUF[vk])ST.vk=vk;if(q[0]==='K'){vo(q[1].vo);if(q[1].nw||!ST.cm)ST.cm=[];ST.cm.push({s:q[1],t:0,tx:stTx(q),rot:(R()-.5)*.12});sfx(q[1].shout?'hit':'swish');if(q[1].shout)shake(3,8);return}const T=q[0]==='T';if(ST.cm||T||ST.t0)stGul=0;ST.cm=null;ST.t0=T;
+  if(++ST.i>=ST.L.length){stEnd();return}const q=ST.L[ST.i];if(q[0]==='V'){voStop();vidMulai(q[1]);return}ST.n=0;ST.w=ST.tu=ST.sv=0;ST.vk=0;const vk=q[0]==='K'?q[1].vo:q[0]==='T'?q[3]:0;if(vk&&!BUF[vk])ST.vk=vk;if(q[0]==='K'){vo(q[1].vo);if(q[1].nw||!ST.cm)ST.cm=[];ST.cm.push({s:q[1],t:0,tx:stTx(q),rot:(R()-.5)*.12});sfx(q[1].shout?'hit':'swish');if(q[1].shout)shake(3,8);return}const T=q[0]==='T';if(ST.cm||T||ST.t0)stGul=0;ST.cm=null;ST.t0=T;
   if(T){ST.n=999;ST.f=0;if(q[3])vo(q[3]);else sfx('special')}else{voStop();sfx('swish');const s=q[0];
     if(s==='N'){if(ST.key==='w7')ST.sd={}}else{const D=ST.sd,A=[-1,1].find(d=>D[d]&&D[d].sp===s);if(A===undefined){const d=typeof s==='string'?1:ST.ld===-1?1:-1;D[d]={sp:s,t:ST.f};ST.ld=d}else ST.ld=A}}}
 function stEnd(){const s=ST,vd=s&&s.vid;if(vd)vidTutup();ST=null;voStop();if(vd||musWant==='m_pro')music(s.mus||sceneMusic());$('hud').style.visibility='';$('story').style.display='none';state=s.prev;if(state==='play'){$('pad').style.display='flex';$('pauseBtn').style.display='block'}for(const q in Q)Q[q]=false;s.cb&&s.cb()}
@@ -928,12 +930,12 @@ function updHeals(){for(const h of heals){h.t++;h.life--;
  heals=heals.filter(h=>h.life>0)}
 function drawHeals(){ctx.globalCompositeOperation='lighter';for(const h of heals){if(h.life<120&&Math.floor(h.life/5)%2)continue;const X=h.x-camX;
   if(h.t<24)drawF(IM.fx,'fx','hp_drop',Math.floor(h.t/4),X,GY+2,1,1);else drawF(IM.fx,'fx','hp',Math.floor(h.t/5)%8,X,GY-20+Math.sin(h.t*.07)*3,1,1)}ctx.globalCompositeOperation='source-over'}
-function update(){time++;bbUpd();updBoom();updP();stepCheck();updHeals();updWaves();updShots();updUlt();updBoss();updBears();updOrb();updEnemies();if(quake>0){quake--;shake(quake>60?3.2:2.2,2)}
+function update(){time++;bbUpd();updBoom();updP();stepCheck();if(!bbFok())updHeals();updWaves();updShots();updUlt();updBoss();updBears();updOrb();updEnemies();if(quake>0){quake--;shake(quake>60?3.2:2.2,2)}
   if(mode==='surv')survUpd();else if(goPh)goUpd();else if(advDone){if(--winT===0)winGame()}else{if(chap===BABN&&boss&&!boss.p2&&boss.hp<boss.max*.5){boss.p2=1;story('m7')}if(!boss&&kills>=nextBoss)spawnBoss();
   const alive=enemies.filter(e=>e.st!=='death'&&!IB(e)).length,maxE=boss?2:Math.min(7,3+Math.floor(kills/8));
   spawnT--;if(spawnT<=0&&alive<maxE){spawn(pickE(Math.max(chap-2,Math.floor(kills/5))));spawnT=Math.max(40,120-kills*2)|0}}
   if(comboT>0){comboT--;if(comboT===0)combo=0}
-  camX+=clamp(P.x-(P.ox===undefined?P.x:P.ox),-6,6);P.ox=P.x;{const d=P.x-VW/2+P.face*45-camX;camX+=Math.abs(d)<.5?d:d*.06}
+  camX+=clamp(P.x-(P.ox===undefined?P.x:P.ox),-6,6);P.ox=P.x;{const d=(bbFok()?BBS.x-VW/2:P.x-VW/2+P.face*45)-camX;camX+=Math.abs(d)<.5?d:d*.06}
   stepFx()}
 function stepFx(){zoomK+=((zoomT>0?zoomTo:1)-zoomK)*(zoomT>0?.16:.08);if(zoomT>0)zoomT--;if(Math.abs(zoomK-1)<.001)zoomK=1;
   for(const d of dust){d.life--;d.x+=d.vx;d.y+=d.vy;d.vx*=.92;d.vy*=.94;d.r+=.12}dust=dust.filter(d=>d.life>0);
@@ -1093,9 +1095,9 @@ function render(){if(!loaded)return;if(state==='peta'){drawPeta();return}hidupKe
   if(chOn())chKabut();drawMotes();
   if(state==='play'||state==='over'){const ds=enemies.filter(e=>e.st==='death'),al=enemies.filter(e=>e.st!=='death');for(const e of ds)drawEnemy(e);for(const e of al)if(IB(e))drawEnemy(e);for(const e of al)if(!IB(e))drawEnemy(e);drawBB();drawDebris();drawDust();drawBoom();ctx.globalCompositeOperation='lighter';drawBears();ctx.globalCompositeOperation='source-over';drawOrb();drawHeals();drawAura();drawUltBack();if(chOn())chHero();drawHero();drawAuraFront();drawFx();drawCharge()}
   if(chOn())chPantul();
-  drawLayer('fg',1.25,0,true);drawBranch();
+  if(BBF.f<.97){ctx.globalAlpha=1-BBF.f;drawLayer('fg',1.25,0,true);drawBranch();ctx.globalAlpha=1} // v92: tanaman depan memudar selama adegan bebas
   ctx.font='bold 10px Cinzel,monospace';ctx.textAlign='center';for(const t of texts){ctx.globalAlpha=Math.min(1,t.life/10);if(IM.dnum&&typeof t.n==='number'){drawNum(t);continue}ctx.fillStyle='#000';ctx.fillText(t.n,Math.round(t.x-camX)+1,Math.round(t.y)+1);ctx.fillStyle=t.col;ctx.fillText(t.n,Math.round(t.x-camX),Math.round(t.y))}ctx.globalAlpha=1;
-  ctx.restore();if(chOn())chAkhir();
+  ctx.restore();if(chOn())chAkhir();drawFok();
   if(flash>0){ctx.globalAlpha=flash/16;ctx.fillStyle=flashC;ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1}
   if(state==='select')drawSel();else if(state==='mode')drawMode();else if(state==='chap')drawChap();else if(state==='story')drawStory();
   if(state==='play'||state==='pause'){hud();fbTick();if(goPh||goF>0)drawGo()}}
@@ -1210,7 +1212,17 @@ cv.addEventListener('pointerdown',()=>{if(state==='peta'&&PT&&PT.t>12&&!PT.out)P
 // v91: pendekar yang dipenjara terlempar dari ledakan, jatuh, tergeletak lemah, berlutut, lalu berdiri (gerakan 'down' miliknya sendiri)
 let BBS=null;const BBT={lempar:26,jatuh:54,lutut:122,berdiri:198,akhir:222};
 function bbMulai(e){const u=CHAP[chap].u;if(u<0||u===heroI)return false;const f=P.x>e.x?1:-1,x1=P.x-f*125;BBS={i:u,t:0,x0:e.x,x1,x:e.x,y:GY,f};return true}
-function bbUpd(){const b=BBS;if(!b)return;b.t++;const t=b.t;
+// v92: selama adegan bebas, permainan berhenti: kontrol dikunci, tombol & bar disembunyikan, kamera mendekat ke pendekar yang bebas.
+// Berakhir saat percakapan (story 'wN') dimulai; story/stEnd yang mengembalikan tombol dan bar.
+const BBF={mulai:10,zoom:1.38,f:0};
+const bbFok=()=>!!BBS&&advDone&&BBS.t>=BBF.mulai;
+function bbKunci(){for(const q in Q)Q[q]=false;for(const k in K)K[k]=false;P.inv=0;if(P.st==='idle')P.face=BBS.x>P.x?1:-1;
+  $('hud').style.visibility='hidden';$('pad').style.display='none';$('pauseBtn').style.display='none';
+  zoomTo=BBF.zoom;zoomT=2;zoomX+=(BBS.x-zoomX)*.1;zoomY+=(GY-zoomY)*.1}
+function drawFok(){const on=bbFok()&&state==='play';BBF.f+=((on?1:0)-BBF.f)*.09;if(!on&&state!=='play')BBF.f=0;const f=BBF.f;if(f<.01)return;
+  if(BBS){const x=VW/2+(BBS.x-camX-VW/2)*zoomK,y=GY-62,g=ctx.createRadialGradient(x,y,70,x,y,330);g.addColorStop(0,'rgba(4,4,14,0)');g.addColorStop(1,'rgba(4,4,14,'+.72*f+')');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
+  const h=Math.round(26*f);ctx.fillStyle='#000';ctx.fillRect(0,0,VW,h);ctx.fillRect(0,VH-h,VW,h)}
+function bbUpd(){const b=BBS;if(!b)return;b.t++;const t=b.t;if(bbFok())bbKunci();
   if(t>=BBT.lempar&&t<=BBT.jatuh){const u=(t-BBT.lempar)/(BBT.jatuh-BBT.lempar);b.x=b.x0+(b.x1-b.x0)*u;b.y=GY-90*(1-u)-62*4*u*(1-u)}
   if(t===BBT.jatuh){b.y=GY;dustAt(b.x,14,0,1.6);shake(5,14);sfx('land');sfx('hurt')}
   if(t>BBT.jatuh&&t<BBT.jatuh+12)b.y=GY-Math.sin((t-BBT.jatuh)/12*Math.PI)*7;else if(t>=BBT.jatuh+12)b.y=GY;
@@ -1240,7 +1252,7 @@ function gameOver(){state='over';P.dieAt=performance.now();auraSnd(false);bgm(fa
     setTimeout(()=>showOver('GUGUR',`Bertahan sampai <b>gelombang ${wv}</b> · skor <b>${score}</b> · ${kills} musuh${rec?'<br><span style="color:#b8460a;font-weight:bold">★ REKOR BARU ★</span>':''}`,ent),800)}
   else{if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
     setTimeout(()=>showOver('KALAH',`Skor <b>${score}</b> · musuh dikalahkan ${kills} · terbaik ${best}`),800)}}
-let wonS=0;function winGame(){if(mode==='adv'&&!wonS){wonS=1;if(!xs('menang'))sfx('power');story('w'+chap,()=>{state='play';if(chap<BABN){wonS=0;startGo()}else winGame()});return}wonS=0;if(chapPick)chapPick=Math.min(BABN,chap+1);state='over';auraSnd(false);if(chap===BABN&&BUF.m_win)music('m_win');else bgm(false);if(!xs('menang'))sfx('power');if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
+let wonS=0;function winGame(){if(mode==='adv'&&!wonS){wonS=1;if(!xs('menang'))sfx('power');story('w'+chap,()=>{state='play';if(chap<BABN){wonS=0;startGo()}else winGame()});return}wonS=0;if(chapPick)chapPick=Math.min(BABN,chap+1);state='over';auraSnd(false);if(chap===BABN&&endVid)music('mmenu');else if(chap===BABN&&BUF.m_win)music('m_win');else bgm(false);endVid=0;if(!xs('menang'))sfx('power');if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
   showOver('BAB '+chap+' SELESAI',`${CHAP[chap].t} terbebas!${CHAP[chap].u>=0?' '+CH[CHAP[chap].u].n+' kini bisa dimainkan.':''}<br>Skor <b>${score}</b> · ${kills} musuh · terbaik ${best}<br><span style="color:#6a4020">${chap<BABN?'Berikutnya: Bab '+(chap+1)+' · '+CHAP[chap+1].t:'TAMAT! Tanah Enam Penjuru kembali damai... untuk sekarang.'}</span>`)}
 function boardHTML(ent){if(!survBest.length)return'';let h='<p style="margin:4px 0 3px;color:#8a1406;font-weight:bold">PAPAN SKOR BERTAHAN</p><table><tr><th>#</th><th>SKOR</th><th>GEL.</th><th>MUSUH</th><th>TGL</th></tr>';
   survBest.forEach((r,i)=>{const d=new Date(r.t);h+=`<tr${r===ent?' class="me"':''}><td>${i+1}</td><td>${r.s}</td><td>${r.w}</td><td>${r.k}</td><td>${d.getDate()}/${d.getMonth()+1}</td></tr>`});return h+'</table>'}
@@ -1487,7 +1499,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;const 
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 91';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 92';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset'&&k!=='ew-video').map(k=>caches.delete(k)))}
@@ -1496,7 +1508,7 @@ $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...'
 // tombol keluar: tutup aplikasi bila diizinkan; kalau tidak, beri petunjuk
 $('quitBtn').onclick=()=>{try{auraSnd(false);bgm(false)}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   try{window.close()}catch(e){}setTimeout(()=>{const b=$('quitBtn');b.textContent='TEKAN KEMBALI / BERANDA HP';setTimeout(()=>b.textContent='KELUAR',3500)},300)};
-if(/uji/.test(location.hash))window.__g={get PT(){return PT},get BB(){return BBS},petaSiap,petaMulai,VOL,VG,chapWin,nextChap,openChap,xs,XA,XT,killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},get goPh(){return goPh},get chap(){return chap},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get HID(){return HID},get loaded(){return loaded},STAT,get hitstop(){return hitstop},get Pc(){return P},META,IM};
+if(/uji/.test(location.hash))window.__g={get PT(){return PT},get BB(){return BBS},get fok(){return bbFok()},get ST(){return ST},winGame,petaSiap,petaMulai,VOL,VG,chapWin,nextChap,openChap,xs,XA,XT,killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},get goPh(){return goPh},get chap(){return chap},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get HID(){return HID},get loaded(){return loaded},STAT,get hitstop(){return hitstop},get Pc(){return P},META,IM};
 }
 </script>
 <script type="module" src="a/pixelfx/pfx.js"></script>
