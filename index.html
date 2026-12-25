@@ -620,7 +620,7 @@ function stTokoh(sp,sd,on,t){const hero=typeof sp==='number',[k,nat]=cmSprite(sp
   if(tw)rantai(cx,fy);ctx.restore()}
 // v95: gambar pendekar di balik jeruji (satu layar penuh) saat ia berbicara di cerita 'bN'. Yang belum punya gambar memakai sprite + rantai.
 // TWN[pendekar] = [berkas, titik tegak potongan 0 atas..1 bawah, warna bara]
-const TWN={0:['a/img/tawan_0-1bd3a6ca.webp',.04,'#ffb04a']},TWI={};
+const TWN={0:['a/img/tawan_0-1bd3a6ca.webp',.04,'#ffb04a'],2:['a/img/tawan_2-e4cbcc6d.webp',.34,'#ffd27a'],3:['a/img/tawan_3-14be73eb.webp',0.05,'#ffffff'],4:['a/img/tawan_4-4e2d41ab.webp',0,'#d8ff8a'],5:['a/img/tawan_5-160352ed.webp',0.02,'#d9a0ff']},TWI={};
 function tawanMuat(n){const u=CHAP[n]&&CHAP[n].u;if(!TWN[u]||TWI[u])return;const im=TWI[u]=new Image();im.src=TWN[u][0]}
 function drawTawan(q){const u=q[0],im=TWI[u];if(typeof u!=='number'||ST.key[0]!=='b'||CHAP[+ST.key[1]].u!==u||!im||!im.complete||!im.naturalWidth)return false;
   if(ST.tw0===undefined)ST.tw0=ST.f;const t=ST.f-ST.tw0,e=Math.min(1,t/16),c=TWN[u][2],qe=1-Math.pow(1-Math.min(1,t/420),2),z=Math.max(VW/im.naturalWidth,VH/im.naturalHeight)*(1.02+.07*qe+.1*Math.pow(1-e,3)),
@@ -1526,7 +1526,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;const 
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 95';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 96';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset'&&k!=='ew-video').map(k=>caches.delete(k)))}

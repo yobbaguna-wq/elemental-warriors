@@ -129,7 +129,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v94 penjara (`pj*`, Petualangan) tidak langsung meledak saat darahnya habis, supaya jurus tidak menutupi adegan: `killE` -> `skrMulai` (`SKR`, waktu di `SKT`): layar menggelap, `skrPotong` membersihkan jurus/efek/musuh dan
   menempatkan pendekar 230 px dari penjara, penjara bergetar & retak (`drawSkr`), lalu `killE` sungguhan -> `boom` -> `BBS`. Fokus kamera & kunci kontrol kini memakai `FK` (hidup sampai `startGo`). Orb dan kotak nyawa tidak digambar selama `FK`.
   Uji jurus lewat tombol (`__g.setKey('sp',true)`), bukan `__g.ult()`.
-- v95 gambar pendekar di balik jeruji satu layar penuh saat ia berbicara di cerita `bN` (`TWN`, `tawanMuat`, `drawTawan`), dari gambar 16:9 buatan pengguna, WebP lebar 1440. Pendekar tanpa gambar di `TWN` tetap memakai sprite + `rantai`.
+- v95-96 gambar kelima pendekar di balik jeruji satu layar penuh saat ia berbicara di cerita `bN` (`TWN`, `tawanMuat`, `drawTawan`), dari gambar 16:9 buatan pengguna, WebP lebar 1440. Pendekar tanpa gambar di `TWN` tetap memakai sprite + `rantai`.
   Tulisan menutupi ±40% bawah layar HP, jadi wajah harus di separuh atas gambar; cahaya tambahan jangan kena wajah.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
