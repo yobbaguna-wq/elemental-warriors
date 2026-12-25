@@ -126,5 +126,8 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Cerita `w7`: Raja Undead tidak jadi debu, tulangnya menyatu lagi lalu disegel ulang.
   Adegan bebas (`bbFok`, `bbKunci`, `drawFok`, setelan `BBF`): sejak penjara meledak sampai percakapan dimulai, kontrol dikunci, HUD/tombol disembunyikan, kamera mendekat ke pendekar yang bebas, tanaman depan memudar. Jangan isi `P.inv` di sini (pendekar jadi putih).
 - v93 pendekar yang bebas menghilang begitu percakapan selesai (`startGo` mengosongkan `BBS`), permintaan pengguna.
+- v94 penjara (`pj*`, Petualangan) tidak langsung meledak saat darahnya habis, supaya jurus tidak menutupi adegan: `killE` -> `skrMulai` (`SKR`, waktu di `SKT`): layar menggelap, `skrPotong` membersihkan jurus/efek/musuh dan
+  menempatkan pendekar 230 px dari penjara, penjara bergetar & retak (`drawSkr`), lalu `killE` sungguhan -> `boom` -> `BBS`. Fokus kamera & kunci kontrol kini memakai `FK` (hidup sampai `startGo`). Orb dan kotak nyawa tidak digambar selama `FK`.
+  Uji jurus lewat tombol (`__g.setKey('sp',true)`), bukan `__g.ult()`.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
