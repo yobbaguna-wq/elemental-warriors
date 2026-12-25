@@ -119,5 +119,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Simpanan lama dipindah sekali lewat `PROG.v`. Kesulitan bab lama dijaga: `pickE(chap-2)`, darah bos memakai `bossLv-1`; bos Bab 1 darahnya x0,7. Cerita mengikuti prolog: Beruang bersembunyi tiga hari di dasar danau.
   Layar depan hanya MAIN, SETTING, UPDATE, KELUAR. Semua setelan di `#setel` (`setTampil`), dibuka juga dari JEDA. Volume `VOL` (musik, efek, cerita; `localStorage.ew_vol`), semua suara lewat `volJalur(k)`:
   JANGAN menyambung suara baru langsung ke `a.destination`. 70 = kekuatan asli musik & efek. Bisu tersimpan di `ew_bisu`.
+- v91 peta antar bab (`state='peta'`, `petaMulai/petaTick/drawPeta`, jalur `PTJ`, nama `PTA`, gambar `a/img/peta-*.webp` + `peta_pohon` yang menutupi pendekar di Hutan Rimba), dan pendekar bebas (`BBS`, `bbMulai/bbUpd/drawBB`,
+  waktu di `BBT`, memakai gerakan `down`). Dilewati kalau pendekar yang dibebaskan sedang dimainkan. Menambah/menggeser bab = sesuaikan juga `PTJ` dan `PTA`.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
