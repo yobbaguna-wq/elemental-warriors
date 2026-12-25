@@ -131,5 +131,8 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Uji jurus lewat tombol (`__g.setKey('sp',true)`), bukan `__g.ult()`.
 - v95-96 gambar kelima pendekar di balik jeruji satu layar penuh saat ia berbicara di cerita `bN` (`TWN`, `tawanMuat`, `drawTawan`), dari gambar 16:9 buatan pengguna, WebP lebar 1440. Pendekar tanpa gambar di `TWN` tetap memakai sprite + `rantai`.
   Tulisan menutupi ±40% bawah layar HP, jadi wajah harus di separuh atas gambar; cahaya tambahan jangan kena wajah.
+- v97 akhir Raja Undead (`RJ`, waktu `RJT`, tempat berdiri `RJP`): `killE` -> `rjMulai` -> gelap -> meledak & tumbang -> hening -> tertawa, darah terisi lagi, bangkit -> cerita `r7` -> lima pendekar mendarat -> berlutut -> cerita `w7`
+  dengan lukisan `KPG` (kamera ke wajah pembicara, `KPX`) -> `['S','']` = TAHAN SERANG (`segelTick`, tidak bisa gagal) -> video segel. `r7`/`w7` berupa FUNGSI karena pembicaranya mengikuti pendekar yang dimainkan. `BABN` tersimpan (`chapWin`) sejak darah habis.
+  Raja digambar `drawRj`, tidak ada di `enemies`. Lukisan dirapikan dari hasil ChatGPT (busur Pegasus diperbaiki dengan OpenCV).
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
