@@ -147,5 +147,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   `RTK`/`hancur` = lantai retak + bongkahan dari gambar lantai arena. `rimE` = garis tepi musuh per arena (`RIM`). `semakSalin/semakTempel` = semak depan memudar di depan petarung. Jarak antar musuh .35 -> .62.
   Biaya di komputer uji +20-30% saat bertarung; kalau HP tersendat, ringankan `rimE` dan `semakSalin` dulu.
   Rencana berikutnya (belum dikerjakan): cara main (hindar sempurna, bos 3 fase, misi beda tiap bab, pilih kekuatan di Bertahan).
+- v103 pukulan penutup bos sesuai senjata (`FN2` = [waktu robek, lama, pose siluet, sisi akhir pendekar], `FNS` = suara per tick, `finPotret`, `finLuka`, `drawFin`), menggantikan `FNT` 46 tick di v102. Lama 128-146 tick.
+  Naga tusukan lurus + api di belakang, Beruang tebasan silang X (dua kali lewat), Singa lompat-hantam + badan retak berkeping, Pegasus satu panah pecah lima, Kera tiga pukulan bayangan + sulur tumbuh, Cheetah belah dari atas ke bawah.
+  `finLuka` membuat garis luka `l` (`lkGaris`/`lkBulat`, digambar `lkIsi`) dan potongan badan `pc`. Luka yang sama digambar lagi oleh `drawRobek` di penjara yang bergetar (`e.robek`). Setelah adegan `P.x` dipindah ke sisi `FN2[h][3]`.
+  Digambar seolah pendekar datang dari kiri, lalu dicermin (`f.d`). Siluet dipotret sekali ke kanvas kecil di gambar pertama, jadi murah.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
