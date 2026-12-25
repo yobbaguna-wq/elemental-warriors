@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;background:#000;color:#eee;font-family:Cinzel,mon
 #combo small{display:block;font-size:11px;color:#ddd}
 #banner{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:20px;font-weight:bold;letter-spacing:2px;opacity:0;transition:opacity .2s;pointer-events:none;color:#d8f2ff;text-shadow:2px 2px 0 #000,0 0 10px #2a9aff}
 #pauseBtn{position:absolute;left:50%;transform:translateX(-50%);top:4px;width:30px;height:22px;border:1px solid #888;background:rgba(0,0,0,.5);color:#fff;font:bold 12px Cinzel,monospace;display:none;padding:0}
-#fsBtn{position:absolute;left:calc(50% + 22px);top:4px;width:30px;height:22px;border:1px solid #888;background:rgba(0,0,0,.5);color:#fff;font:bold 13px Cinzel,monospace;padding:0;z-index:6}
+#fsBtn{position:absolute;left:calc(50% + 22px);top:4px;width:30px;height:22px;border:1px solid #888;background:rgba(0,0,0,.5);color:#fff;font:bold 13px Cinzel,monospace;padding:0;z-index:6;display:none}
 #toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:rgba(0,0,10,.72);border:1px solid #6a6a90;padding:5px 9px;font-size:10px;line-height:1.45;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;width:90%}
 .ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;background:rgba(8,6,24,.45);z-index:5;padding:14px;overflow:auto;text-align:center}
 .ov h1{margin:0;font-size:30px;letter-spacing:4px;color:#d8f2ff;text-shadow:3px 3px 0 #06285a,0 0 14px #2a9aff}
@@ -88,6 +88,21 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
 #overL td,#overL th{border-bottom-color:#b8905a}#overL th{color:#6a3a18}#overL tr.me td{color:#9a1808}
 .btn{background:linear-gradient(#a8200e,#5a0a04);border:2px solid #e8b850;color:#ffeec0;text-shadow:1px 1px 0 #3a0802;box-shadow:inset 0 0 0 1px #ffd88055}
 .btn.alt{background:linear-gradient(#4a1a0a,#2a0c04);border-color:#c89a48}
+#depan{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+#depan .btn{margin:0;min-width:132px;min-height:48px;font-size:15px}
+body:not(.land) #depan{flex-direction:column;width:min(260px,80vw)}
+#setel{z-index:7;background:rgba(8,6,24,.72)}
+#setel .pnl{border:solid transparent;border-width:40px 50px;border-image:url(a/img/gul-2b53b8db.webp) 150 170 150 170 fill / 40px 50px stretch;width:min(760px,100%);color:#3a1406;text-align:left}
+#setel .kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+#setel h2{margin:0;font-size:26px;color:#8a1006;text-shadow:0 1px 0 #f6dca0}
+#setel .btn{margin:0;min-height:44px}
+#setel .kolom{display:grid;grid-template-columns:1.15fr 1fr;gap:6px 26px;align-items:start}
+body:not(.land) #setel .kolom{grid-template-columns:1fr}
+.vol{display:grid;grid-template-columns:1fr auto;font:bold 14px Cinzel,serif}
+.vol input{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:#a8200e;touch-action:none;cursor:pointer}
+#setel .pilih{display:grid;gap:7px}
+#setel .bantu{margin:8px 0 0;max-width:none;font:600 12px/1.5 system-ui,sans-serif;color:#3a1406;text-shadow:none}
+#setel .btn:focus-visible,#depan .btn:focus-visible,.vol input:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -114,11 +129,7 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
 
 <div class="ov" id="menu">
   <canvas id="logo" width="421" height="305"></canvas>
-  <h2>PETUALANGAN · BERTAHAN</h2>
-  <p class="desc">Mode Petualangan: bebaskan Kuil Senja, kalahkan 20 musuh lalu Jenderal Tengkorak. Mode Bertahan: gelombang musuh tanpa akhir, bos tiap 5 gelombang, kejar skor tertinggi. Ambil orb emas untuk aura air: serangan 2x lipat selama 15 detik. Orb merah dari musuh memulihkan 20 nyawa; kalau nyawa penuh, kelebihannya jadi Pelindung Es (bar oranye, maks +100).</p>
-  <div><button class="btn" id="startBtn">MULAI</button><button class="btn alt" id="muteBtn">Suara: NYALA</button><button class="btn alt" id="crtBtn">Layar TV: MATI</button><button class="btn alt" id="chBtn">Cahaya: NYALA</button><button class="btn alt" id="installBtn" style="display:none;border-color:#ffcf7a;color:#ffcf7a">⬇ PASANG APLIKASI</button></div>
-  <div><button class="btn alt" id="updBtn">⟳ PERBARUI</button><button class="btn alt" id="quitBtn" style="border-color:#ff7a6a;color:#ffb0a8">✕ KELUAR</button></div>
-  <p style="margin-top:10px">⚔ beruntun = kombo 3 sabetan · ⚔ di udara = tebasan putar · ▼+⚔ di udara = hantaman · ★ saat penuh = Jurus elemen<br>Efek suara: elevenlabs.io · Keyboard: A/D jalan · W lompat · J serang · K dash · L jurus · S bawah</p>
+  <div id="depan"><button class="btn" id="startBtn">MAIN</button><button class="btn alt" id="setBtn">SETTING</button><button class="btn alt" id="updBtn">UPDATE</button><button class="btn alt" id="quitBtn">KELUAR</button></div>
 </div>
 
 <div id="story" style="display:none;position:fixed;inset:0;z-index:6">
@@ -127,7 +138,19 @@ body.land #pad{padding-left:calc(14px + env(safe-area-inset-left));padding-right
  <button class="btn" id="stAuto" aria-label="Putar atau jeda cerita" style="position:absolute;top:8px;right:104px;padding:4px 10px;font-size:11px;min-width:86px"></button>
  <button class="btn" id="stSkip" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px">LEWATI ⏭</button>
 </div>
-<div class="ov" id="pause" style="display:none"><div class="pnl"><h2 style="margin:0 0 6px">JEDA</h2><div><button class="btn" id="resBtn">LANJUT</button><button class="btn alt" id="crtBtn2">Layar TV: MATI</button><button class="btn alt" id="chBtn2">Cahaya: NYALA</button><button class="btn" id="exitBtn" style="border-color:#ff7a6a">KELUAR</button></div><div style="font-size:11px;color:#5a2a10;margin-top:6px">Keluar = permainan ini tidak disimpan</div></div></div>
+<div class="ov" id="pause" style="display:none"><div class="pnl"><h2 style="margin:0 0 6px">JEDA</h2><div><button class="btn" id="resBtn">LANJUT</button><button class="btn alt" id="setBtn2">SETTING</button><button class="btn" id="exitBtn" style="border-color:#ff7a6a">KELUAR</button></div><div style="font-size:11px;color:#5a2a10;margin-top:6px">Keluar = permainan ini tidak disimpan</div></div></div>
+<div class="ov" id="setel" style="display:none"><div class="pnl" role="dialog" aria-label="Setting">
+  <div class="kepala"><h2>SETTING</h2><button class="btn" id="setTutup">SELESAI</button></div>
+  <div class="kolom"><div>
+    <label class="vol"><span>Musik</span><output id="vo_musik"></output><input type="range" id="v_musik" min="0" max="100" step="5"></label>
+    <label class="vol"><span>Efek suara</span><output id="vo_efek"></output><input type="range" id="v_efek" min="0" max="100" step="5"></label>
+    <label class="vol"><span>Suara cerita</span><output id="vo_cerita"></output><input type="range" id="v_cerita" min="0" max="100" step="5"></label>
+  </div><div class="pilih">
+    <button class="btn alt" id="muteBtn"></button><button class="btn alt" id="chBtn"></button><button class="btn alt" id="crtBtn"></button><button class="btn alt" id="layarBtn">Layar penuh</button><button class="btn alt" id="installBtn" style="display:none">Pasang aplikasi</button>
+  </div></div>
+  <p class="bantu"><b>Cara main:</b> ⚔ beruntun = kombo 3 sabetan · ⚔ di udara = tebasan putar · ▼+⚔ di udara = hantaman · ★ saat penuh = jurus elemen. Orb emas = serangan 2x selama 15 detik. Orb merah = nyawa +20.</p>
+  <p class="bantu"><b>Keyboard:</b> A/D jalan · W lompat · S bawah · J serang · K dash · L jurus<br>Efek suara: elevenlabs.io</p>
+</div></div>
 <div class="ov" id="over" style="display:none"><div class="pnl">
   <h1 id="overT">KALAH</h1>
   <p id="overS"></p>
@@ -167,7 +190,7 @@ function loadImg(k,src,n=0){if(!n){toLoad++;imgTot++}const i=new Image();
   i.src=src}
 function loadInfo(){const b=document.getElementById('startBtn');if(!b)return;
   if(imgGagal&&toLoad){b.textContent='GAGAL MEMUAT - SENTUH UNTUK ULANG';b.disabled=false;b.onclick=()=>location.reload();return}
-  const busy=toLoad>0;b.disabled=busy;b.textContent=busy?'MEMUAT '+(imgTot-toLoad)+'/'+imgTot:'MULAI'}
+  const busy=toLoad>0;b.disabled=busy;b.textContent=busy?'MEMUAT '+(imgTot-toLoad)+'/'+imgTot:'MAIN'}
 for(const k in AS.img)loadImg(k,AS.img[k]);loadInfo();try{document.fonts.load('700 12px Cinzel');document.fonts.load('12px Kuas');document.fonts.load('12px Cinzel')}catch(e){}
 const META=AS.meta;META.fx_0=Object.assign({},META.fx);for(const[h,a,i,fix]of[]){const F=META[h][a][i];META[h].idle=[F,F,F,F,F,F];for(const k in fix)for(const j of fix[k])META[h][k][j]=F}
 // lari 4 pendekar: gambar lama ditegakkan (badan lebih tegak, kaki lebih panjang)
@@ -200,7 +223,11 @@ function drawF(src,atlas,anim,i,x,y,face,natural,alpha,sc){const[fx,fy,w,h,ax,ay
 function idleF(){return Math.floor(P.animT/4.2)%16}
 
 /* ---------- suara efek (tanpa musik) ---------- */
-let AC=null,muted=false,NB=null;const SND={"s01": "a/snd/s01-1eadcd5e.mp3", "s02": "a/snd/s02-6a10d22e.mp3", "s03": "a/snd/s03-d95b602a.mp3", "s04": "a/snd/s04-bfce4a8c.mp3", "s05": "a/snd/s05-cd6230fc.mp3", "s06": "a/snd/s06-25d4ba8c.mp3", "s07": "a/snd/s07-0875fc2f.mp3", "s08": "a/snd/s08-d5c9469f.mp3", "s09": "a/snd/s09-f13df486.mp3", "s10": "a/snd/s10-080c3923.mp3", "s11": "a/snd/s11-c661330d.mp3", "s12": "a/snd/s12-b0fafc84.mp3", "s13": "a/snd/s13-920aba64.mp3", "s14": "a/snd/s14-c270d152.mp3", "s15": "a/snd/s15-97e7b37c.mp3", "s16": "a/snd/s16-70043d94.mp3", "s17": "a/snd/s17-eccc9019.mp3", "s18": "a/snd/s18-b15e57ca.mp3", "s19": "a/snd/s19-a79e1b7c.mp3", "s20": "a/snd/s20-1121312a.mp3", "mmenu": "a/snd/mmenu-bf800a6c.mp3", "msel": "a/snd/msel-cb491d19.mp3", "bgm": "a/snd/bgm-c5a595c5.mp3", "x_naga_ayun1": "a/snd/x_naga_ayun1-7a908cfd.mp3", "x_naga_ayun2": "a/snd/x_naga_ayun2-24a287ac.mp3", "x_naga_ayun3": "a/snd/x_naga_ayun3-fe235d3d.mp3", "x_naga_kena1": "a/snd/x_naga_kena1-86e30ef3.mp3", "x_naga_kena2": "a/snd/x_naga_kena2-23059e0c.mp3", "x_naga_kena3": "a/snd/x_naga_kena3-afa9c65a.mp3", "x_beruang_ayun1": "a/snd/x_beruang_ayun1-28402790.mp3", "x_beruang_ayun2": "a/snd/x_beruang_ayun2-003f272f.mp3", "x_beruang_ayun3": "a/snd/x_beruang_ayun3-e7a258bd.mp3", "x_beruang_kena1": "a/snd/x_beruang_kena1-3cefc651.mp3", "x_beruang_kena2": "a/snd/x_beruang_kena2-fe515e00.mp3", "x_beruang_kena3": "a/snd/x_beruang_kena3-7ca62f80.mp3", "x_singa_ayun1": "a/snd/x_singa_ayun1-452ae5c8.mp3", "x_singa_ayun2": "a/snd/x_singa_ayun2-7593ee05.mp3", "x_singa_ayun3": "a/snd/x_singa_ayun3-5bd071d7.mp3", "x_singa_kena1": "a/snd/x_singa_kena1-9695dc01.mp3", "x_singa_kena2": "a/snd/x_singa_kena2-f40971f7.mp3", "x_singa_kena3": "a/snd/x_singa_kena3-8b7d9d50.mp3", "x_pegasus_ayun1": "a/snd/x_pegasus_ayun1-e8b15396.mp3", "x_pegasus_ayun2": "a/snd/x_pegasus_ayun2-c88542b6.mp3", "x_pegasus_ayun3": "a/snd/x_pegasus_ayun3-3a23fe08.mp3", "x_pegasus_kena1": "a/snd/x_pegasus_kena1-eabfc183.mp3", "x_pegasus_kena2": "a/snd/x_pegasus_kena2-0742f3d4.mp3", "x_pegasus_kena3": "a/snd/x_pegasus_kena3-987bc9a3.mp3", "x_kera_ayun1": "a/snd/x_kera_ayun1-6f3225b3.mp3", "x_kera_ayun2": "a/snd/x_kera_ayun2-816d765c.mp3", "x_kera_ayun3": "a/snd/x_kera_ayun3-2528fc36.mp3", "x_kera_kena1": "a/snd/x_kera_kena1-a53849ee.mp3", "x_kera_kena2": "a/snd/x_kera_kena2-1b8d79bf.mp3", "x_kera_kena3": "a/snd/x_kera_kena3-6cba43df.mp3", "x_cheetah_ayun1": "a/snd/x_cheetah_ayun1-56505330.mp3", "x_cheetah_ayun2": "a/snd/x_cheetah_ayun2-d7c29192.mp3", "x_cheetah_ayun3": "a/snd/x_cheetah_ayun3-c1187fe7.mp3", "x_cheetah_kena1": "a/snd/x_cheetah_kena1-9b0b0111.mp3", "x_cheetah_kena2": "a/snd/x_cheetah_kena2-a6d9e8b3.mp3", "x_cheetah_kena3": "a/snd/x_cheetah_kena3-20313779.mp3", "x_tulang": "a/snd/x_tulang-87384c4c.mp3", "x_retak": "a/snd/x_retak-d088d97b.mp3", "x_zirah": "a/snd/x_zirah-e3f46312.mp3", "x_zombi": "a/snd/x_zombi-c5f8e6da.mp3", "x_auman_beruang": "a/snd/x_auman_beruang-0a871c8f.mp3", "x_auman_singa": "a/snd/x_auman_singa-1e1e4a62.mp3", "x_suara_pegasus": "a/snd/x_suara_pegasus-e8d10dca.mp3", "x_suara_kera": "a/snd/x_suara_kera-5116ebf1.mp3", "x_auman_cheetah": "a/snd/x_auman_cheetah-8f1713a8.mp3", "x_jurus_mulai": "a/snd/x_jurus_mulai-692a1220.mp3", "x_ledakan": "a/snd/x_ledakan-92de7940.mp3", "x_langkah": "a/snd/x_langkah-9ed94f20.mp3", "x_lompat": "a/snd/x_lompat-c8a2d935.mp3", "x_mendarat": "a/snd/x_mendarat-a5ab1c6d.mp3", "x_terluka": "a/snd/x_terluka-8787089e.mp3", "x_kritikal": "a/snd/x_kritikal-1753586e.mp3", "x_aura": "a/snd/x_aura-13b99bf0.mp3", "x_tombol": "a/snd/x_tombol-36bfca91.mp3", "x_menang": "a/snd/x_menang-083310f0.mp3"},BUF={},SMAP={swish:['s01',.55],swish2:['s02',.7],dash:['s03',.6],boom:['s04',.75],hit:['s05',.6],bone:['s06',.6],zhit:['s07',.7],jump:['s08',.45],land:['s09',.4],hurt:['s10',.7],shield:['s11',.6],heal:['s12',.6],power:['s13',.7],special:['s15',.7],bear:['s16',.85],wave:['s17',.75],enemy:['s18',.45],bossroar:['s19',.85],bossslam:['s20',.85]};let sndLoaded=false;
+// v90: volume bisa diatur di SETTING. musik & efek 70 = kekuatan asli (100 = 1,7x), cerita 100 = kekuatan asli
+const VOL={musik:70,efek:70,cerita:100},VG={};let setBuka=false;try{Object.assign(VOL,JSON.parse(localStorage.getItem('ew_vol')||'{}'))}catch(e){}
+const volN=k=>Math.pow(VOL[k]/(k==='cerita'?100:70),1.5);
+function volJalur(k){const a=AC;if(!VG[k]){const g=VG[k]=a.createGain();g.gain.value=volN(k);if(k==='efek'){const l=a.createDynamicsCompressor();l.threshold.value=-2;l.knee.value=0;l.ratio.value=20;l.attack.value=.001;l.release.value=.08;g.connect(l);l.connect(a.destination)}else g.connect(a.destination)}return VG[k]}
+let AC=null,muted=false,NB=null;try{muted=localStorage.getItem('ew_bisu')==='1'}catch(e){}const SND={"s01": "a/snd/s01-1eadcd5e.mp3", "s02": "a/snd/s02-6a10d22e.mp3", "s03": "a/snd/s03-d95b602a.mp3", "s04": "a/snd/s04-bfce4a8c.mp3", "s05": "a/snd/s05-cd6230fc.mp3", "s06": "a/snd/s06-25d4ba8c.mp3", "s07": "a/snd/s07-0875fc2f.mp3", "s08": "a/snd/s08-d5c9469f.mp3", "s09": "a/snd/s09-f13df486.mp3", "s10": "a/snd/s10-080c3923.mp3", "s11": "a/snd/s11-c661330d.mp3", "s12": "a/snd/s12-b0fafc84.mp3", "s13": "a/snd/s13-920aba64.mp3", "s14": "a/snd/s14-c270d152.mp3", "s15": "a/snd/s15-97e7b37c.mp3", "s16": "a/snd/s16-70043d94.mp3", "s17": "a/snd/s17-eccc9019.mp3", "s18": "a/snd/s18-b15e57ca.mp3", "s19": "a/snd/s19-a79e1b7c.mp3", "s20": "a/snd/s20-1121312a.mp3", "mmenu": "a/snd/mmenu-bf800a6c.mp3", "msel": "a/snd/msel-cb491d19.mp3", "bgm": "a/snd/bgm-c5a595c5.mp3", "x_naga_ayun1": "a/snd/x_naga_ayun1-7a908cfd.mp3", "x_naga_ayun2": "a/snd/x_naga_ayun2-24a287ac.mp3", "x_naga_ayun3": "a/snd/x_naga_ayun3-fe235d3d.mp3", "x_naga_kena1": "a/snd/x_naga_kena1-86e30ef3.mp3", "x_naga_kena2": "a/snd/x_naga_kena2-23059e0c.mp3", "x_naga_kena3": "a/snd/x_naga_kena3-afa9c65a.mp3", "x_beruang_ayun1": "a/snd/x_beruang_ayun1-28402790.mp3", "x_beruang_ayun2": "a/snd/x_beruang_ayun2-003f272f.mp3", "x_beruang_ayun3": "a/snd/x_beruang_ayun3-e7a258bd.mp3", "x_beruang_kena1": "a/snd/x_beruang_kena1-3cefc651.mp3", "x_beruang_kena2": "a/snd/x_beruang_kena2-fe515e00.mp3", "x_beruang_kena3": "a/snd/x_beruang_kena3-7ca62f80.mp3", "x_singa_ayun1": "a/snd/x_singa_ayun1-452ae5c8.mp3", "x_singa_ayun2": "a/snd/x_singa_ayun2-7593ee05.mp3", "x_singa_ayun3": "a/snd/x_singa_ayun3-5bd071d7.mp3", "x_singa_kena1": "a/snd/x_singa_kena1-9695dc01.mp3", "x_singa_kena2": "a/snd/x_singa_kena2-f40971f7.mp3", "x_singa_kena3": "a/snd/x_singa_kena3-8b7d9d50.mp3", "x_pegasus_ayun1": "a/snd/x_pegasus_ayun1-e8b15396.mp3", "x_pegasus_ayun2": "a/snd/x_pegasus_ayun2-c88542b6.mp3", "x_pegasus_ayun3": "a/snd/x_pegasus_ayun3-3a23fe08.mp3", "x_pegasus_kena1": "a/snd/x_pegasus_kena1-eabfc183.mp3", "x_pegasus_kena2": "a/snd/x_pegasus_kena2-0742f3d4.mp3", "x_pegasus_kena3": "a/snd/x_pegasus_kena3-987bc9a3.mp3", "x_kera_ayun1": "a/snd/x_kera_ayun1-6f3225b3.mp3", "x_kera_ayun2": "a/snd/x_kera_ayun2-816d765c.mp3", "x_kera_ayun3": "a/snd/x_kera_ayun3-2528fc36.mp3", "x_kera_kena1": "a/snd/x_kera_kena1-a53849ee.mp3", "x_kera_kena2": "a/snd/x_kera_kena2-1b8d79bf.mp3", "x_kera_kena3": "a/snd/x_kera_kena3-6cba43df.mp3", "x_cheetah_ayun1": "a/snd/x_cheetah_ayun1-56505330.mp3", "x_cheetah_ayun2": "a/snd/x_cheetah_ayun2-d7c29192.mp3", "x_cheetah_ayun3": "a/snd/x_cheetah_ayun3-c1187fe7.mp3", "x_cheetah_kena1": "a/snd/x_cheetah_kena1-9b0b0111.mp3", "x_cheetah_kena2": "a/snd/x_cheetah_kena2-a6d9e8b3.mp3", "x_cheetah_kena3": "a/snd/x_cheetah_kena3-20313779.mp3", "x_tulang": "a/snd/x_tulang-87384c4c.mp3", "x_retak": "a/snd/x_retak-d088d97b.mp3", "x_zirah": "a/snd/x_zirah-e3f46312.mp3", "x_zombi": "a/snd/x_zombi-c5f8e6da.mp3", "x_auman_beruang": "a/snd/x_auman_beruang-0a871c8f.mp3", "x_auman_singa": "a/snd/x_auman_singa-1e1e4a62.mp3", "x_suara_pegasus": "a/snd/x_suara_pegasus-e8d10dca.mp3", "x_suara_kera": "a/snd/x_suara_kera-5116ebf1.mp3", "x_auman_cheetah": "a/snd/x_auman_cheetah-8f1713a8.mp3", "x_jurus_mulai": "a/snd/x_jurus_mulai-692a1220.mp3", "x_ledakan": "a/snd/x_ledakan-92de7940.mp3", "x_langkah": "a/snd/x_langkah-9ed94f20.mp3", "x_lompat": "a/snd/x_lompat-c8a2d935.mp3", "x_mendarat": "a/snd/x_mendarat-a5ab1c6d.mp3", "x_terluka": "a/snd/x_terluka-8787089e.mp3", "x_kritikal": "a/snd/x_kritikal-1753586e.mp3", "x_aura": "a/snd/x_aura-13b99bf0.mp3", "x_tombol": "a/snd/x_tombol-36bfca91.mp3", "x_menang": "a/snd/x_menang-083310f0.mp3"},BUF={},SMAP={swish:['s01',.55],swish2:['s02',.7],dash:['s03',.6],boom:['s04',.75],hit:['s05',.6],bone:['s06',.6],zhit:['s07',.7],jump:['s08',.45],land:['s09',.4],hurt:['s10',.7],shield:['s11',.6],heal:['s12',.6],power:['s13',.7],special:['s15',.7],bear:['s16',.85],wave:['s17',.75],enemy:['s18',.45],bossroar:['s19',.85],bossslam:['s20',.85]};let sndLoaded=false;
 function loadSnd(a){if(sndLoaded)return;sndLoaded=true;for(const k in SND)fetch(SND[k]).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)a.decodeAudioData(b,buf=>{BUF[k]=buf;if(k===musWant)music(k)},()=>{})}).catch(()=>{})}
 let musSrc=null,musWant=null;const MV={bgm:.32,mmenu:.42,msel:.36,m_pro:.3,m_win:.4};
 // suara narator & tokoh di cerita (dipotong per panel); musik diredam saat ada suara
@@ -209,11 +236,11 @@ const PRO_V=['v_n0','v_n1','v_n2','v_n3','v_n4','v_n5','v_n6','v_n7','v_n8','v_n
 function loadPro(){if(!proReq){proReq=1;for(let i=1;i<=15;i++){const im=new Image();im.onload=()=>{IM['pr'+i]=im};im.src='prolog/pr'+i+'.webp'}{const im=new Image();im.onload=()=>{IM.end1=im};im.src='prolog/end1.webp'}}
   const a=AC;if(proReq===2||!a)return;proReq=2;for(const k of PRO_V)fetch('prolog/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)a.decodeAudioData(b,buf=>{BUF[k]=buf;if(k===musWant)music(k)},()=>{})}).catch(()=>{})}
 let voSrc=null;function voStop(){if(voSrc){try{voSrc.stop()}catch(e){}voSrc=null}if(musSrc&&AC)musSrc.g.gain.setTargetAtTime(MV[musSrc.k]||.3,AC.currentTime,.4)}
-function vo(k){voStop();const a=AC;if(!k||!a||!BUF[k]||muted)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[k];g.gain.value=1.15;s.connect(g);g.connect(a.destination);s.start();voSrc=s;
+function vo(k){voStop();const a=AC;if(!k||!a||!BUF[k]||muted)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[k];g.gain.value=1.15;s.connect(g);g.connect(volJalur('cerita'));s.start();voSrc=s;
   if(musSrc)musSrc.g.gain.setTargetAtTime((MV[musSrc.k]||.3)*.45,a.currentTime,.15);s.onended=()=>{if(voSrc===s){voSrc=null;if(musSrc&&AC)musSrc.g.gain.setTargetAtTime(MV[musSrc.k]||.3,AC.currentTime,.6)}}}
 function sceneMusic(){return state==='play'?'bgm':state==='menu'?'mmenu':(state==='select'||state==='mode'||state==='chap')?'msel':null}
 function music(k){musWant=k;const a=AC;if(musSrc&&musSrc.k===k)return;if(musSrc){try{musSrc.g.gain.setTargetAtTime(0,a.currentTime,.25);musSrc.s.stop(a.currentTime+1.2)}catch(e){}musSrc=null}
-  if(!k||!a||!BUF[k]||muted)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[k];s.loop=true;g.gain.value=0;g.gain.setTargetAtTime(MV[k]||.3,a.currentTime,.6);s.connect(g);g.connect(a.destination);s.start();musSrc={s,g,k}}
+  if(!k||!a||!BUF[k]||muted)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[k];s.loop=true;g.gain.value=0;g.gain.setTargetAtTime(MV[k]||.3,a.currentTime,.6);s.connect(g);g.connect(volJalur('musik'));s.start();musSrc={s,g,k}}
 /* ---------- suara khas tiap senjata ---------- */
 function critSnd(){if(xs('kritikal'))return;metal(1900,.35,.05);tone(520,1600,.12,.07,'sawtooth');noise(.18,5200,900,.16)}
 function metal(f,d,v,dt){for(const[m,q]of[[1,1],[1.48,.7],[2.11,.55],[2.74,.35],[3.63,.22]])tone(f*m,f*m*(dt||.985),d*(1.1-m*.12),v*q,'sine')}
@@ -236,14 +263,14 @@ function wHit(){if(Math.abs(time-whT)<4)return;   // abs: time kembali 0 saat ma
   case 4:tone(740*j,430,.07,.16,'triangle');tone(1180*j,700,.045,.07,'triangle');noise(.035,1800,800,.2);break;
   case 5:noise(.09,2600,300,.3);metal(540*j,.24,.045);noise(.14,7000,2500,.14,'highpass');tone(75,58,.1,.07,'square');break}}
 function bgm(on){music(on?'bgm':null)}
-let auraSrc=null;function auraSnd(on){const a=AC;if(on){if(auraSrc||!a||!BUF.s14||muted)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF.s14;s.loop=true;g.gain.value=.22;s.connect(g);g.connect(a.destination);s.start();auraSrc={s,g}}else if(auraSrc){try{auraSrc.g.gain.setTargetAtTime(0,a.currentTime,.15);auraSrc.s.stop(a.currentTime+.6)}catch(e){}auraSrc=null}}
+let auraSrc=null;function auraSnd(on){const a=AC;if(on){if(auraSrc||!a||!BUF.s14||muted)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF.s14;s.loop=true;g.gain.value=.22;s.connect(g);g.connect(volJalur('efek'));s.start();auraSrc={s,g}}else if(auraSrc){try{auraSrc.g.gain.setTargetAtTime(0,a.currentTime,.15);auraSrc.s.stop(a.currentTime+.6)}catch(e){}auraSrc=null}}
 /* ---------- v88: suara pilihan pengguna (paket CC0 game-sound-effects, diracik) ---------- */
 // XV = volume tiap suara; XB = batas suara sama yang boleh menumpuk (bawaan 3)
 const XV={x_naga_ayun1:0.41,x_naga_ayun2:0.46,x_naga_ayun3:0.55,x_naga_kena1:0.78,x_naga_kena2:1,x_naga_kena3:1,x_beruang_ayun1:0.4,x_beruang_ayun2:0.45,x_beruang_ayun3:0.52,x_beruang_kena1:0.74,x_beruang_kena2:0.8,x_beruang_kena3:0.96,x_singa_ayun1:0.43,x_singa_ayun2:0.5,x_singa_ayun3:0.67,x_singa_kena1:0.81,x_singa_kena2:1,x_singa_kena3:1,x_pegasus_ayun1:0.47,x_pegasus_ayun2:0.98,x_pegasus_ayun3:0.54,x_pegasus_kena1:0.83,x_pegasus_kena2:0.81,x_pegasus_kena3:0.92,x_kera_ayun1:0.43,x_kera_ayun2:0.47,x_kera_ayun3:0.58,x_kera_kena1:0.83,x_kera_kena2:1.0,x_kera_kena3:1,x_cheetah_ayun1:0.43,x_cheetah_ayun2:0.46,x_cheetah_ayun3:0.55,x_cheetah_kena1:0.81,x_cheetah_kena2:0.95,x_cheetah_kena3:1,x_tulang:1.6,x_retak:0.6,x_zirah:0.45,x_zombi:0.59,x_auman_beruang:1,x_auman_singa:1,x_suara_pegasus:0.84,x_suara_kera:0.79,x_auman_cheetah:1,x_jurus_mulai:0.79,x_ledakan:1,x_langkah:0.25,x_lompat:0.38,x_mendarat:0.34,x_terluka:0.99,x_kritikal:1,x_aura:0.66,x_tombol:0.32,x_menang:1.0},XB={x_tulang:2,x_ledakan:2,x_auman_beruang:1,x_auman_singa:1,x_auman_cheetah:1,x_suara_kera:1,x_suara_pegasus:1,x_jurus_mulai:1,x_menang:1,x_aura:1,x_langkah:2},XA={},XT={};let XM=null;
 const WK=['naga','beruang','singa','pegasus','kera','cheetah'];
 // true = sudah ditangani (diputar, dibisukan, atau sengaja dilewati karena menumpuk); false = berkas belum siap, pakai suara lama
 function xs(n,v,rt){const k='x_'+n,a=ac();if(muted)return true;if(!a||!BUF[k])return false;const t=a.currentTime;if((XA[k]||0)>=(XB[k]||3)||t-(XT[k]||-9)<.045)return true;
-  if(!XM){XM=a.createDynamicsCompressor();XM.threshold.value=-14;XM.ratio.value=5;XM.attack.value=.003;XM.release.value=.16;const l=a.createDynamicsCompressor();l.threshold.value=-5;l.knee.value=0;l.ratio.value=20;l.attack.value=.001;l.release.value=.08;XM.connect(l);l.connect(a.destination)}   // l = pembatas supaya tidak pecah
+  if(!XM){XM=a.createDynamicsCompressor();XM.threshold.value=-14;XM.ratio.value=5;XM.attack.value=.003;XM.release.value=.16;const l=a.createDynamicsCompressor();l.threshold.value=-5;l.knee.value=0;l.ratio.value=20;l.attack.value=.001;l.release.value=.08;XM.connect(l);l.connect(volJalur('efek'))}   // l = pembatas supaya tidak pecah
   const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[k];s.playbackRate.value=(rt||1)*(.96+Math.random()*.08);g.gain.value=(XV[k]||.6)*(v||1);s.connect(g);g.connect(XM);
   XA[k]=(XA[k]||0)+1;XT[k]=t;s.onended=()=>{XA[k]--};s.start();return true}
 // langkah kombo yang sedang berjalan: 1, 2, 3 (3 = penutup); di udara bergantian
@@ -251,11 +278,11 @@ function wLangkah(){return P.ground?P.lastStep||1:(Math.max(1,P.airHits||1)-1)%3
 // musuh pecah: zombi mengerang, bos & jenderal menjatuhkan zirah, sisanya tulang berhamburan
 function pecahSnd(e){if(e.type==='zomb')return xs('zombi')||sfx('bone');if(IB(e)||e.type==='gen')xs('zirah');return xs('tulang')||(sfx('crack'),sfx('bone'))}
 function auman(){const n=['','auman_beruang','auman_singa','suara_pegasus','suara_kera','auman_cheetah'][heroI];if(!n||!xs(n))sfx('bear')}
-function playBuf(k,v){const a=AC;if(!a||!BUF[k])return false;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[k];s.playbackRate.value=.94+Math.random()*.12;g.gain.value=v;s.connect(g);g.connect(a.destination);s.start();return true}
-function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended'&&state!=='pause')AC.resume();if(AC){loadSnd(AC);if(!musSrc&&musWant===null&&!muted){const m=sceneMusic();if(m)music(m)}}return AC}
-function tone(f0,f1,d,v,type){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d)}
+function playBuf(k,v){const a=AC;if(!a||!BUF[k])return false;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[k];s.playbackRate.value=.94+Math.random()*.12;g.gain.value=v;s.connect(g);g.connect(volJalur('efek'));s.start();return true}
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended'&&(state!=='pause'||setBuka))AC.resume();if(AC){loadSnd(AC);if(!musSrc&&musWant===null&&!muted){const m=sceneMusic();if(m)music(m)}}return AC}
+function tone(f0,f1,d,v,type){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(volJalur('efek'));o.start(t);o.stop(t+d)}
 function noise(d,f0,f1,v,type){const a=ac();if(!a||muted)return;if(!NB){NB=a.createBuffer(1,a.sampleRate,a.sampleRate);const ch=NB.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}
-  const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=NB;fl.type=type||'bandpass';fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl);fl.connect(g);g.connect(a.destination);s.start(t);s.stop(t+d)}
+  const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=NB;fl.type=type||'bandpass';fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl);fl.connect(g);g.connect(volJalur('efek'));s.start(t);s.stop(t+d)}
 const SX={boom:'ledakan',step:'langkah',jump:'lompat',land:'mendarat',hurt:'terluka'};
 function sfx(n){if(muted)return;if(SX[n]&&xs(SX[n]))return;if(n==='swish'&&(state==='menu'||state==='select'||state==='mode'||state==='chap'||state==='pause')&&xs('tombol'))return;const m=SMAP[n];if(m&&ac()&&playBuf(m[0],m[1]))return;switch(n){case'swish':noise(.13,2600,700,.22);break;case'swish2':noise(.22,3200,450,.3);break;case'hit':tone(190,55,.11,.12);noise(.07,1500,400,.25);break;case'bone':noise(.25,4200,900,.25,'highpass');tone(520,120,.12,.05,'triangle');break;case'crack':noise(.05,7000,2600,.34,'highpass');tone(1500,260,.045,.09,'square');noise(.16,3600,800,.16,'highpass');break;
  case'jump':tone(260,520,.09,.05,'triangle');break;case'hurt':tone(240,80,.25,.12,'sawtooth');break;case'boom':noise(.45,700,60,.5,'lowpass');tone(110,35,.35,.2);break;case'special':tone(180,980,.35,.08,'sawtooth');noise(.5,400,3000,.2);break;case'wave':noise(.9,300,1800,.3,'lowpass');break;case'dash':noise(.15,800,3000,.18);break;case'enemy':noise(.12,900,300,.15);break;case'step':noise(.07,900+Math.random()*300,180,.16,'lowpass');tone(110+Math.random()*20,55,.06,.05,'triangle');break;case'heal':tone(520,1040,.18,.06,'triangle');tone(780,1560,.22,.04,'sine');break;case'roar':tone(90,50,.6,.18,'sawtooth');noise(.6,300,120,.3,'lowpass');break}}
@@ -537,25 +564,29 @@ const STORY={
   ['K',{vo:'v_ber1',nw:1,img:'pr15',r:[0,0,1,1],pan:[.5,.7,.5,.2],zm:[1.02,1.1],bx:.76,tip:[.44,.3],sky:'#0a1e3a',bg:'f_es',ln:'glow',a:[[1,'idle',.5,1.0,.62,1]],say:[1,'Mereka mengira aku akan lari.']}],
   ['K',{vo:'v_ber2',nw:1,img:'pr15',r:[0,0,1,1],hit:1,z:1.4,fx_:.45,fy:.2,bx:.76,tip:[.4,.38],sky:'#0a2a5a',bg:'f_es',ln:'speed',shout:1,a:[[1,'special',.42,.98,.62,1,7]],fx:[['fx','aura',.42,.98,.9]],say:[1,'Mereka salah. Akan kubebaskan saudara-saudaraku, SATU PER SATU!']}],
   ['T','ELEMENTAL WARRIORS','Kisah Enam Penjuru','v_n9']],
- i1:[['T','BAB 1','KAWAH API'],[1,'Panas ini... Naga Api ada di dasar kawah. Penjaranya menyerap amarahnya, lalu menyemburkannya kembali.'],[1,'Bertahanlah, saudaraku. Aku datang.']],
- b1:[['N','Lahar meluap. Dari dalam kobaran terdengar raungan yang sangat dikenal.'],[0,'Pergi! Aku tidak bisa menahan api ini... ia akan membakarmu juga!']],
- w1:[[0,'Akhirnya, udara segar! Hah, lama juga kau datang, Beruang.'],[1,'Kau masih saja banyak bicara.'],[0,'Tombakku sudah lapar. Ke mana kita berikutnya?'],['N','Dari bibir kawah, tanah di barat terlihat berguncang. Lembah Batu memanggil.']],
- i2:[['T','BAB 2','LEMBAH BATU'],[0,'Tanah ini gemetar seperti jantung yang ketakutan.'],[1,'Singa Bumi. Malam itu dialah yang paling lama menahan pasukan undead, supaya kami sempat melawan.']],
- b2:[['N','Tebing-tebing runtuh. Penjara Tanah bangkit dari perut lembah.'],[2,'Jangan mendekat... Penjara ini memakai kekuatanku untuk mengubur kalian!']],
- w2:[[2,'Kalian datang untukku... Aku berutang nyawa.'],[1,'Tidak ada utang di antara saudara.'],[2,'Dengar. Jenderal Tengkorak bukan pemimpin mereka. Dia hanya membuka jalan. Ada yang memerintahnya dari dalam segel.'],['N','Angin dingin turun dari langit. Di atas awan, Puncak Angin tertutup badai.']],
- i3:[['T','BAB 3','PUNCAK ANGIN'],[2,'Pulau-pulau ini melayang karena kekuatan Pegasus. Kalau penjaranya jatuh, semuanya ikut jatuh.'],[0,'Kalau begitu jangan sampai jatuh!']],
- b3:[['N','Badai berputar menjadi pusaran raksasa.'],[3,'Aku melihat kalian dari jauh sejak tadi. Tapi angin ini tidak mau mendengarku lagi...']],
- w3:[[3,'Terima kasih. Dari atas sini aku bisa melihat seluruh negeri.'],[3,'Dan aku melihat sesuatu yang buruk. Hutan Rimba menghitam. Akar-akarnya bergerak sendiri.'],['N','Pegasus mengarahkan busurnya ke timur, ke hutan yang mulai layu.']],
- i4:[['T','BAB 4','HUTAN RIMBA'],[3,'Hati-hati. Di hutan ini, pohon pun bisa jadi musuh.'],[0,'Kera Rimba pasti senang di sini. Dia selalu bersembunyi di dahan.']],
- b4:[['N','Akar raksasa merobek tanah. Penjara Kayu terbuka seperti mulut.'],[4,'Hehe... biasanya aku yang mengerjai orang. Kali ini aku yang terjebak. Cepat bebaskan aku!']],
- w4:[[4,'Bebas! Tongkatku rindu kepala tengkorak!'],[2,'Tinggal satu lagi. Cheetah Petir.'],[4,'Dia dikurung paling dekat dengan istana. Raja Undead takut padanya.'],['N','Langit di utara berubah ungu. Petir menyambar tanpa henti di Lembah Petir.']],
- i5:[['T','BAB 5','LEMBAH PETIR'],[4,'Kristal-kristal ini menyimpan petir. Jangan disentuh!'],[1,'Cheetah tidak suka menunggu. Kita harus cepat.']],
- b5:[['N','Langit pecah. Penjara Petir menyala menyilaukan.'],[5,'Kalian lambat.'],[5,'...Tapi kalian datang.']],
- w5:[[5,'Enam pendekar, utuh kembali.'],[1,'Belum selesai. Segel Langit masih retak, dan Raja Undead masih di istananya.'],[5,'Kalau begitu, kita akhiri malam ini.'],['N','Untuk pertama kalinya dalam seratus tahun, keenam pendekar berdiri bersama. Di cakrawala, Istana Raja Undead menunggu.']],
- i6:[['T','BAB 6','ISTANA RAJA UNDEAD'],['N','Istana itu dibangun dari tulang dan batu nisan. Kabut hijau merayap di lantainya.'],[2,'Apa pun yang terjadi di dalam, kita masuk bersama dan keluar bersama.'],[0,'Dan kita keluar sebagai pemenang!']],
- b6:[['raja','Enam anak kecil yang mewarisi senjata leluhurnya. Kalian bahkan tidak tahu siapa aku.'],[1,'Kami tahu cukup. Kau yang mengurung saudara-saudara kami.'],['raja','Seratus tahun aku tidur di bawah kaki kalian. Malam ini, kegelapan kembali menjadi elemen ketujuh!']],
- m6:[['raja','Hah... Kekuatan kalian mengingatkanku pada mereka. Pada saudara-saudaraku dulu.'],[1,'Saudara...?'],['raja','Dulu ada TUJUH pendekar. Aku yang ketujuh, Pendekar Bayangan. Mereka menyegelku karena takut pada kekuatanku!'],[5,'Bohong atau tidak, kau tetap harus jatuh!']],
- w6:[['raja','Tidak mungkin... enam elemen... bersatu lagi...'],['N','Raja Undead runtuh menjadi debu. Mahkotanya berguling dan retak di lantai istana.'],['N','Seluruh pasukan undead berhenti bergerak, lalu hancur bersama tuannya. Kabut hijau lenyap.'],[1,'Dia bilang dulu ada tujuh pendekar...'],[2,'Leluhur kita tidak pernah menceritakannya.'],[3,'Mungkin ada alasan mereka merahasiakannya.'],['K',{nw:1,img:'end1',r:[0,0,1,1],fy:.45,sky:'#3a1a4a',bg:'temple',ln:'glow',a:[[3,'idle',.16,.97,.6,1],[2,'idle',.3,.97,.6,1],[0,'idle',.44,.97,.6,1],[1,'idle',.58,.97,.6,1],[4,'idle',.72,.97,.6,1],[5,'idle',.86,.97,.6,1]]},'Keenam pendekar memulihkan Segel Langit. Fajar pertama setelah malam Bulan Ungu menyinari Tanah Enam Penjuru.'],['N','Tetapi di tengah segel itu ada ruang ketujuh yang kosong. Dan dari mahkota yang retak, sebuah bayangan tipis merayap pergi...'],['T','TAMAT','...untuk sekarang']]};
+ // Bab 1: Desa Lampion (arena padang rumput). Menyambung prolog: Beruang keluar dari danau setelah tiga hari
+ i1:[['T','BAB 1','DESA LAMPION'],['N','Malam ketiga. Beruang Es keluar dari danau dan berjalan melintasi padang rumput, menuju desanya.'],[1,'Sunyi... Biasanya tawa anak-anak terdengar sampai ke sini.'],['N','Banyak rumah tinggal arang. Penduduk yang selamat bersembunyi di dalam kuil, dan pasukan tengkorak sudah mengepungnya.'],[1,'Tiga hari aku bersembunyi. Malam ini tidak lagi. Tidak satu pun dari kalian akan masuk ke kuil itu!']],
+ b1:[['N','Tanah bergetar. Pasukan tengkorak menyingkir, memberi jalan bagi panglimanya.'],['boss','Jadi kau yang lolos itu. Kukira kau masih gemetar di dasar danau.'],[1,'Aku memang takut. Tapi aku lebih takut kehilangan mereka.'],['boss','Satu pendekar melawan seluruh pasukanku? Berlututlah, seperti saudara-saudaramu!']],
+ w1:[['boss','Percuma... Saudara-saudaramu... sudah menjadi senjata kami...'],['N','Jenderal Tengkorak runtuh. Pintu kuil terbuka, dan penduduk desa keluar satu per satu.'],['N','Seorang anak menyalakan lampion yang tersisa, lalu menggantungnya di gerbang desa.'],[1,'Biarkan lampion itu tetap menyala. Aku akan pulang bersama mereka berlima.'],['N','Di kejauhan, langit memerah. Dari Kawah Api terdengar raungan seekor naga.']],
+ i2:[['T','BAB 2','KAWAH API'],[1,'Panas ini... Naga Api ada di dasar kawah. Penjaranya menyerap amarahnya, lalu menyemburkannya kembali.'],[1,'Bertahanlah, saudaraku. Aku datang.']],
+ b2:[['N','Lahar meluap. Dari dalam kobaran terdengar raungan yang sangat dikenal.'],[0,'Pergi! Aku tidak bisa menahan api ini... ia akan membakarmu juga!']],
+ w2:[[0,'Akhirnya, udara segar! Hah, lama juga kau datang, Beruang.'],[1,'Kau masih saja banyak bicara.'],[0,'Tombakku sudah lapar. Ke mana kita berikutnya?'],['N','Dari bibir kawah, tanah di barat terlihat berguncang. Lembah Batu memanggil.']],
+ i3:[['T','BAB 3','LEMBAH BATU'],[0,'Tanah ini gemetar seperti jantung yang ketakutan.'],[1,'Singa Bumi. Malam itu dialah yang paling lama menahan pasukan undead, supaya kami sempat melawan.']],
+ b3:[['N','Tebing-tebing runtuh. Penjara Tanah bangkit dari perut lembah.'],[2,'Jangan mendekat... Penjara ini memakai kekuatanku untuk mengubur kalian!']],
+ w3:[[2,'Kalian datang untukku... Aku berutang nyawa.'],[1,'Tidak ada utang di antara saudara.'],[2,'Dengar. Jenderal Tengkorak bukan pemimpin mereka. Dia hanya membuka jalan. Ada yang memerintahnya dari dalam segel.'],['N','Angin dingin turun dari langit. Di atas awan, Puncak Angin tertutup badai.']],
+ i4:[['T','BAB 4','PUNCAK ANGIN'],[2,'Pulau-pulau ini melayang karena kekuatan Pegasus. Kalau penjaranya jatuh, semuanya ikut jatuh.'],[0,'Kalau begitu jangan sampai jatuh!']],
+ b4:[['N','Badai berputar menjadi pusaran raksasa.'],[3,'Aku melihat kalian dari jauh sejak tadi. Tapi angin ini tidak mau mendengarku lagi...']],
+ w4:[[3,'Terima kasih. Dari atas sini aku bisa melihat seluruh negeri.'],[3,'Dan aku melihat sesuatu yang buruk. Hutan Rimba menghitam. Akar-akarnya bergerak sendiri.'],['N','Pegasus mengarahkan busurnya ke timur, ke hutan yang mulai layu.']],
+ i5:[['T','BAB 5','HUTAN RIMBA'],[3,'Hati-hati. Di hutan ini, pohon pun bisa jadi musuh.'],[0,'Kera Rimba pasti senang di sini. Dia selalu bersembunyi di dahan.']],
+ b5:[['N','Akar raksasa merobek tanah. Penjara Kayu terbuka seperti mulut.'],[4,'Hehe... biasanya aku yang mengerjai orang. Kali ini aku yang terjebak. Cepat bebaskan aku!']],
+ w5:[[4,'Bebas! Tongkatku rindu kepala tengkorak!'],[2,'Tinggal satu lagi. Cheetah Petir.'],[4,'Dia dikurung paling dekat dengan istana. Raja Undead takut padanya.'],['N','Langit di utara berubah ungu. Petir menyambar tanpa henti di Lembah Petir.']],
+ i6:[['T','BAB 6','LEMBAH PETIR'],[4,'Kristal-kristal ini menyimpan petir. Jangan disentuh!'],[1,'Cheetah tidak suka menunggu. Kita harus cepat.']],
+ b6:[['N','Langit pecah. Penjara Petir menyala menyilaukan.'],[5,'Kalian lambat.'],[5,'...Tapi kalian datang.']],
+ w6:[[5,'Enam pendekar, utuh kembali.'],[1,'Belum selesai. Segel Langit masih retak, dan Raja Undead masih di istananya.'],[5,'Kalau begitu, kita akhiri malam ini.'],['N','Untuk pertama kalinya dalam seratus tahun, keenam pendekar berdiri bersama. Di cakrawala, Istana Raja Undead menunggu.']],
+ i7:[['T','BAB 7','ISTANA RAJA UNDEAD'],['N','Istana itu dibangun dari tulang dan batu nisan. Kabut hijau merayap di lantainya.'],[2,'Apa pun yang terjadi di dalam, kita masuk bersama dan keluar bersama.'],[0,'Dan kita keluar sebagai pemenang!']],
+ b7:[['raja','Enam anak kecil yang mewarisi senjata leluhurnya. Kalian bahkan tidak tahu siapa aku.'],[1,'Kami tahu cukup. Kau yang mengurung saudara-saudara kami.'],['raja','Seratus tahun aku tidur di bawah kaki kalian. Malam ini, kegelapan kembali menjadi elemen ketujuh!']],
+ m7:[['raja','Hah... Kekuatan kalian mengingatkanku pada mereka. Pada saudara-saudaraku dulu.'],[1,'Saudara...?'],['raja','Dulu ada TUJUH pendekar. Aku yang ketujuh, Pendekar Bayangan. Mereka menyegelku karena takut pada kekuatanku!'],[5,'Bohong atau tidak, kau tetap harus jatuh!']],
+ w7:[['raja','Tidak mungkin... enam elemen... bersatu lagi...'],['N','Raja Undead runtuh menjadi debu. Mahkotanya berguling dan retak di lantai istana.'],['N','Seluruh pasukan undead berhenti bergerak, lalu hancur bersama tuannya. Kabut hijau lenyap.'],[1,'Dia bilang dulu ada tujuh pendekar...'],[2,'Leluhur kita tidak pernah menceritakannya.'],[3,'Mungkin ada alasan mereka merahasiakannya.'],['K',{nw:1,img:'end1',r:[0,0,1,1],fy:.45,sky:'#3a1a4a',bg:'temple',ln:'glow',a:[[3,'idle',.16,.97,.6,1],[2,'idle',.3,.97,.6,1],[0,'idle',.44,.97,.6,1],[1,'idle',.58,.97,.6,1],[4,'idle',.72,.97,.6,1],[5,'idle',.86,.97,.6,1]]},'Keenam pendekar memulihkan Segel Langit. Fajar pertama setelah malam Bulan Ungu menyinari Tanah Enam Penjuru.'],['N','Tetapi di tengah segel itu ada ruang ketujuh yang kosong. Dan dari mahkota yang retak, sebuah bayangan tipis merayap pergi...'],['T','TAMAT','...untuk sekarang']]};
 let ST=null;
 const stTx=q=>q[0]==='K'?(q[2]||(q[1].say?q[1].say[1]:q[1].cap)||''):q[1];
 function cmSprite(k){if(typeof k==='number'){if(k===1){if(META.hero_a.hd)return['hero_a',1];if(HB.m){META.hero_b=HB.m;IM.hero_b=HB.img;return['hero_b',1]}return[heroI===1?'hero':'hero',1]}return['hero_'+HX[k].k,1]}return[k,-1]}
@@ -642,15 +673,15 @@ function vidMulai(){const v=$('stVid');if(!vidB){vidB=1;
     v.addEventListener('waiting',()=>{if(ST&&ST.vid&&!ST.tap)vidTx('Memuat…')});
     v.addEventListener('ended',()=>{if(ST&&ST.vid){const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage({video:PRO_VID});stEnd()}});v.addEventListener('error',vidGagal);
     document.addEventListener('visibilitychange',()=>{if(!ST||!ST.vid)return;if(document.hidden)v.pause();else if(stOto&&!ST.tap)vidMain()})}
-  ST.vid=1;stOto=true;stAutoTx();music(null);v.muted=muted;v.style.display='block';vidTx('Memuat prolog…');v.src=PRO_VID;
+  ST.vid=1;stOto=true;stAutoTx();music(null);v.muted=muted;v.volume=Math.min(1,volN('cerita'));v.style.display='block';vidTx('Memuat prolog…');v.src=PRO_VID;
   clearTimeout(vidT);vidT=setTimeout(vidGagal,12000);vidMain()}
 function vidTutup(){clearTimeout(vidT);const v=$('stVid');ST&&(ST.vid=0);v.pause();v.style.display='none';vidTx('');v.removeAttribute('src');v.load()}
 function vidGagal(){if(!ST||!ST.vid)return;vidTutup();if(BUF.m_pro)music('m_pro');else musWant='m_pro';stNext()}
-let stB=0;function story(key,cb){if(!stB){stB=1;$('stAuto').addEventListener('click',e=>{e.stopPropagation();stOto=!stOto;if(ST){ST.w=0;if(ST.vid){if(stOto)vidMain();else $('stVid').pause()}}stAutoTx();sfx('swish')});$('story').addEventListener('click',()=>{if(ST&&ST.vid){if(ST.tap)vidMain();return}stNext()});$('stSkip').addEventListener('click',e=>{e.stopPropagation();if(ST){if(ST.vid){stEnd();return}ST.i=ST.L.length;stNext()}})}const L=STORY[key];if(!L||mode!=='adv'){cb&&cb();return}ST={L,key,i:-1,cb,prev:state,n:0,f:0,sd:{},mus:musWant};stGul=0;$('hud').style.visibility='hidden';if(key==='pro')loadPro();if(key==='w6'){loadPro();if(BUF.m_win)music('m_win')}state='story';for(const q in Q)Q[q]=false;for(const k in K)K[k]=false;$('pad').style.display='none';$('pauseBtn').style.display='none';$('story').style.display='block';stAutoTx();$('toast').style.display='none';if(key==='pro')vidMulai();else stNext()}
+let stB=0;function story(key,cb){if(!stB){stB=1;$('stAuto').addEventListener('click',e=>{e.stopPropagation();stOto=!stOto;if(ST){ST.w=0;if(ST.vid){if(stOto)vidMain();else $('stVid').pause()}}stAutoTx();sfx('swish')});$('story').addEventListener('click',()=>{if(ST&&ST.vid){if(ST.tap)vidMain();return}stNext()});$('stSkip').addEventListener('click',e=>{e.stopPropagation();if(ST){if(ST.vid){stEnd();return}ST.i=ST.L.length;stNext()}})}const L=STORY[key];if(!L||mode!=='adv'){cb&&cb();return}ST={L,key,i:-1,cb,prev:state,n:0,f:0,sd:{},mus:musWant};stGul=0;$('hud').style.visibility='hidden';if(key==='pro')loadPro();if(key==='w7'){loadPro();if(BUF.m_win)music('m_win')}state='story';for(const q in Q)Q[q]=false;for(const k in K)K[k]=false;$('pad').style.display='none';$('pauseBtn').style.display='none';$('story').style.display='block';stAutoTx();$('toast').style.display='none';if(key==='pro')vidMulai();else stNext()}
 function stNext(){if(!ST||ST.vid)return;const p=ST.L[ST.i];if(p&&p[0]!=='T'&&ST.n<stTx(p).length){ST.n=999;return}
   if(++ST.i>=ST.L.length){stEnd();return}const q=ST.L[ST.i];ST.n=0;ST.w=ST.tu=ST.sv=0;ST.vk=0;const vk=q[0]==='K'?q[1].vo:q[0]==='T'?q[3]:0;if(vk&&!BUF[vk])ST.vk=vk;if(q[0]==='K'){vo(q[1].vo);if(q[1].nw||!ST.cm)ST.cm=[];ST.cm.push({s:q[1],t:0,tx:stTx(q),rot:(R()-.5)*.12});sfx(q[1].shout?'hit':'swish');if(q[1].shout)shake(3,8);return}const T=q[0]==='T';if(ST.cm||T||ST.t0)stGul=0;ST.cm=null;ST.t0=T;
   if(T){ST.n=999;ST.f=0;if(q[3])vo(q[3]);else sfx('special')}else{voStop();sfx('swish');const s=q[0];
-    if(s==='N'){if(ST.key==='w6')ST.sd={}}else{const D=ST.sd,A=[-1,1].find(d=>D[d]&&D[d].sp===s);if(A===undefined){const d=typeof s==='string'?1:ST.ld===-1?1:-1;D[d]={sp:s,t:ST.f};ST.ld=d}else ST.ld=A}}}
+    if(s==='N'){if(ST.key==='w7')ST.sd={}}else{const D=ST.sd,A=[-1,1].find(d=>D[d]&&D[d].sp===s);if(A===undefined){const d=typeof s==='string'?1:ST.ld===-1?1:-1;D[d]={sp:s,t:ST.f};ST.ld=d}else ST.ld=A}}}
 function stEnd(){const s=ST,vd=s&&s.vid;if(vd)vidTutup();ST=null;voStop();if(vd||musWant==='m_pro')music(s.mus||sceneMusic());$('hud').style.visibility='';$('story').style.display='none';state=s.prev;if(state==='play'){$('pad').style.display='flex';$('pauseBtn').style.display='block'}for(const q in Q)Q[q]=false;s.cb&&s.cb()}
 function stTick(){if(!ST)return;if(ST.vid){if(pressed('back'))stEnd();return}const q=ST.L[ST.i];if(q&&q[0]!=='T'&&ST.n<stTx(q).length){const tx=stTx(q),sp=q[0]==='K'?(q[1].say?q[1].say[0]:'N'):q[0];ST.n+=1.2;if((ST.n|0)%3===0&&tx[ST.n|0]!==' ')tone(sp==='raja'||sp==='boss'?140:sp==='N'?520:700,0,.02,.012,'square')}
   if(q){stJalan(q);if(!ST)return}
@@ -808,7 +839,7 @@ const ET={skel:{w:34,h:92,hp:4,sp:.85,range:58,fd:6,hitF:2,dmg:8,cd:80},
 const BOSSES={boss:1,raja:1,pjapi:1,pjtanah:1,pjangin:1,pjkayu:1,pjpetir:1};function IB(e){return!!BOSSES[e.type]}
 const BN={boss:'JENDERAL TENGKORAK',pjapi:'PENJARA API',pjtanah:'PENJARA TANAH',pjangin:'PENJARA ANGIN',pjkayu:'PENJARA KAYU',pjpetir:'PENJARA PETIR',raja:'RAJA UNDEAD'};
 function pickE(lv){const p=['skel','skel','zomb'];if(lv>=1)p.push('monk','dog');if(lv>=2)p.push('mage','arch');if(lv>=3)p.push('gen','monk');return p[R()*p.length|0]}
-function spawn(type){const side=R()<(mode==='surv'?.5:.72)?1:-1,x=camX+(side>0?VW+50:-50),t=ET[type];let hp=BOSSES[type]?Math.round(t.hp*(1+bossLv*.35)):t.hp+Math.floor(time/3600),spM=1,dmgM=1,cdM=1,elite=false;
+function spawn(type){const side=R()<(mode==='surv'?.5:.72)?1:-1,x=camX+(side>0?VW+50:-50),t=ET[type];let hp=BOSSES[type]?Math.round(t.hp*(mode==='adv'?(chap===1?.7:1+Math.max(0,bossLv-1)*.35):1+bossLv*.35)):t.hp+Math.floor(time/3600),spM=1,dmgM=1,cdM=1,elite=false;
   if(mode==='surv'){if(BOSSES[type])dmgM=1+bossLv*.1;else{hp=t.hp+Math.floor(wv/3);spM=1+Math.min(.5,wv*.03);dmgM=1+wv*.04;cdM=Math.max(.55,1-wv*.03);if(wv>=4&&R()<Math.min(.35,(wv-3)*.05)){elite=true;hp=Math.round(hp*1.8);dmgM*=1.3;spM*=1.15}}}
   hp=Math.round(hp*STAT.hpMusuh);const e={type,x,y:GY,vy:0,face:-side,w:t.w,h:t.h,hp,max:hp,st:'walk',t:0,cd:40+R()*40,flash:0,kvx:0,hitBy:{},air:false,atk:'atk',anim:0,spM,dmgM,cdM,elite};enemies.push(e);return e}
 function spawnBoss(){boss=spawn(mode==='adv'?CHAP[chap].b:'boss');if(mode==='adv')setTimeout(()=>{if(state==='play')story('b'+chap)},900);$('boss').firstChild.nodeValue=BN[boss.type];bossLv++;orbT=110;boss.x=camX+VW+90;boss.face=-1;$('boss').style.display='block';banner(BN[boss.type]+' DATANG','#ffcf7a');sfx('bossroar');shake(5,30)}
@@ -898,9 +929,9 @@ function updHeals(){for(const h of heals){h.t++;h.life--;
 function drawHeals(){ctx.globalCompositeOperation='lighter';for(const h of heals){if(h.life<120&&Math.floor(h.life/5)%2)continue;const X=h.x-camX;
   if(h.t<24)drawF(IM.fx,'fx','hp_drop',Math.floor(h.t/4),X,GY+2,1,1);else drawF(IM.fx,'fx','hp',Math.floor(h.t/5)%8,X,GY-20+Math.sin(h.t*.07)*3,1,1)}ctx.globalCompositeOperation='source-over'}
 function update(){time++;updBoom();updP();stepCheck();updHeals();updWaves();updShots();updUlt();updBoss();updBears();updOrb();updEnemies();if(quake>0){quake--;shake(quake>60?3.2:2.2,2)}
-  if(mode==='surv')survUpd();else if(goPh)goUpd();else if(advDone){if(--winT===0)winGame()}else{if(chap===6&&boss&&!boss.p2&&boss.hp<boss.max*.5){boss.p2=1;story('m6')}if(!boss&&kills>=nextBoss)spawnBoss();
+  if(mode==='surv')survUpd();else if(goPh)goUpd();else if(advDone){if(--winT===0)winGame()}else{if(chap===BABN&&boss&&!boss.p2&&boss.hp<boss.max*.5){boss.p2=1;story('m7')}if(!boss&&kills>=nextBoss)spawnBoss();
   const alive=enemies.filter(e=>e.st!=='death'&&!IB(e)).length,maxE=boss?2:Math.min(7,3+Math.floor(kills/8));
-  spawnT--;if(spawnT<=0&&alive<maxE){spawn(pickE(Math.max(chap-1,Math.floor(kills/5))));spawnT=Math.max(40,120-kills*2)|0}}
+  spawnT--;if(spawnT<=0&&alive<maxE){spawn(pickE(Math.max(chap-2,Math.floor(kills/5))));spawnT=Math.max(40,120-kills*2)|0}}
   if(comboT>0){comboT--;if(comboT===0)combo=0}
   camX+=clamp(P.x-(P.ox===undefined?P.x:P.ox),-6,6);P.ox=P.x;{const d=P.x-VW/2+P.face*45-camX;camX+=Math.abs(d)<.5?d:d*.06}
   stepFx()}
@@ -924,7 +955,7 @@ const SCD={
  petir:{f:'f_petir',lz:'170,140,255',ff:.2,w:'rain',hz:'20,14,60,.3',sky:'05051a 181240 382a74 9880dc',m:'100c2a 241c50 44347e 8068b8',g:'080614 261c44 4e3c80 ac94e4',gr:'6a2cd0 1e1638 3e3068 8470b4',fg:'030208 0c0820 161034 241a4c'},
  undead:{f:'f_undead',lz:'130,230,170',ff:.2,w:'ghost',hz:'10,40,34,.22',sky:'03080a 0c2622 28584a b4ec98',m:'08161a 14302e 2a5048 5c8a70',g:'05080a 182426 3a4c4a 8ca48c',gr:'2c8a48 121a1c 2a3838 62786e',fg:'010304 060e0e 0c1a18 142826'},
  es:{f:'f_es',lz:'190,232,255',ff:.2,w:'snow',hz:'60,120,190,.16',sky:'081848 1e4c9c 58a8e4 e8faff',m:'2c5c9c 5088c4 88bce4 dcf2ff',g:'0c1c3c 2c4c80 6490c4 cce8fc',gr:'16305c 3c6498 78a8d4 d0ecfc',fg:'060e24 10264c 1c3c6c 2c5890'}};
-const SCH=[null,'api','tanah','angin','kayu','petir','undead'],SSV=[null,'es','api','tanah','angin','kayu','petir','undead'];
+const BABN=7,SCH=[null,null,'api','tanah','angin','kayu','petir','undead'],SSV=[null,'es','api','tanah','angin','kayu','petir','undead'];
 let SCN=null,scKey='';
 function gradeImg(im,ramp,keep){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const D=g.getImageData(0,0,c.width,c.height),d=new Uint32Array(D.data.buffer),r=ramp.split(' ').map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16))),T=new Uint32Array(256),px=[0,.3,.6,1];
   for(let i=0;i<256;i++){let l=Math.min(1,i/235),k=l<.3?0:l<.6?1:2,q=(l-px[k])/(px[k+1]-px[k]),v=[0,1,2].map(j=>r[k][j]+(r[k+1][j]-r[k][j])*q|0);T[i]=v[0]|v[1]<<8|v[2]<<16}
@@ -1138,7 +1169,7 @@ function hud(){const s=`${P.sh|0}|${P.hp|0}|${P.en|0}|${score}|${combo}|${kills}
   const c=$('combo');if(combo>=2){c.innerHTML=combo+' HIT<small>'+(combo>=30?'LUAR BIASA!':combo>=15?'HEBAT!':combo>=8?'BAGUS!':'KOMBO')+'</small>';c.style.opacity=1}else c.style.opacity=0}
 
 /* ---------- alur ---------- */
-function startGame(ulang){setHero(selI);fbReset();booms=[];chap=mode==='adv'&&chapPick?chapPick:Math.min(6,PROG.c);setScene(mode==='surv'?SSV[0]:SCH[chap]);$('hname').textContent=CH[selI].n;auraSnd(false);setTimeout(()=>bgm(true),50);resetP();chg=null;heals=[];orb=null;orbT=0;bears=[];quake=0;enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];ults=[];clearBoss();texts=[];trail=[];dust=[];debris=[];zoomK=1;zoomT=0;slowT=0;camX=-VW/2;combo=0;comboT=0;score=0;time=0;spawnT=60;kills=0;nextBoss=20;bossLv=0;boss=null;hitstop=0;flash=0;wv=0;wvLeft=0;wvBreak=mode==='surv'?70:0;wvHit=false;advDone=false;winT=0;goPh=0;goF=0;if(mode==='adv')setTimeout(()=>{if(state==='play'){const pro=chap===1&&!ulang;story(pro?'pro':'i'+chap,()=>{if(pro){PROG.pro=1;saveProg();story('i1')}})}},60);
+function startGame(ulang){setHero(selI);fbReset();booms=[];chap=mode==='adv'&&chapPick?chapPick:Math.min(BABN,PROG.c);setScene(mode==='surv'?SSV[0]:SCH[chap]);$('hname').textContent=CH[selI].n;auraSnd(false);setTimeout(()=>bgm(true),50);resetP();chg=null;heals=[];orb=null;orbT=0;bears=[];quake=0;enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];ults=[];clearBoss();texts=[];trail=[];dust=[];debris=[];zoomK=1;zoomT=0;slowT=0;camX=-VW/2;combo=0;comboT=0;score=0;time=0;spawnT=60;kills=0;nextBoss=20;bossLv=0;boss=null;hitstop=0;flash=0;wv=0;wvLeft=0;wvBreak=mode==='surv'?70:0;wvHit=false;advDone=false;winT=0;goPh=0;goF=0;if(mode==='adv')setTimeout(()=>{if(state==='play'){const pro=chap===1&&!ulang;story(pro?'pro':'i'+chap,()=>{if(pro){PROG.pro=1;saveProg();story('i1')}})}},60);
   for(const q in Q)Q[q]=false;state='play';$('menu').style.display='none';$('over').style.display='none';$('hud').style.display='flex';$('pad').style.display='flex';$('pauseBtn').style.display='block';$('boss').style.display='none';
   $('best').textContent='TERBAIK '+(mode==='surv'?(survBest[0]?survBest[0].s:0):best);hudLast='';if(mode==='surv')toast('<b>MODE BERTAHAN</b> · bertahan selama mungkin. Tiap gelombang selesai: bonus skor + nyawa 15. Jenderal datang tiap 5 gelombang.',5000);else toast('<b>'+TIPS[heroI]+'</b><br>⚔ di udara = serangan udara · ▼+⚔ di udara = hantaman · ★ saat penuh = Jurus elemen',5000)}
 // v63: transisi antar bab (Petualangan). Bos penjara tumbang -> cerita -> tulisan GO -> jalan ke kanan -> layar gelap -> bab berikutnya
@@ -1149,30 +1180,42 @@ function goUpd(){goT++;
   if(goPh===1){if(P.x-goX>=GO_JARAK){goPh=2;goF=0;sfx('swish2')}}
   else if(goPh===2){goF=Math.min(1,goF+1/26);if(goF>=1)nextChap()}
   else if(goPh===3){goF=Math.max(0,goF-1/30);if(goF<=0){goPh=0;story('i'+chap)}}}
-function nextChap(){chap=Math.min(6,chap+1);if(chapPick)chapPick=chap;setScene(SCH[chap]);
+function nextChap(){chap=Math.min(BABN,chap+1);if(chapPick)chapPick=chap;setScene(SCH[chap]);
   enemies=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];heals=[];orb=null;orbT=0;bears=[];booms=[];clearBoss();boss=null;$('boss').style.display='none';
   kills=0;nextBoss=20;spawnT=120;combo=0;comboT=0;advDone=false;winT=0;texts=[];dust=[];debris=[];hudLast='';goPh=3;goF=1}
 function drawGo(){if(goPh===1){const t=goT,dx=Math.sin(t*.12)*6,x=VW-96+dx,y=118;{ctx.save();ctx.globalAlpha=.75+.25*Math.sin(t*.2);
     txt('GO',x,y,'#ffcf7a',30,'center');ctx.fillStyle='#000';ctx.beginPath();ctx.moveTo(x+30,y-24);ctx.lineTo(x+56,y-12);ctx.lineTo(x+30,y);ctx.closePath();ctx.fill();
     ctx.fillStyle='#ffcf7a';ctx.beginPath();ctx.moveTo(x+28,y-26);ctx.lineTo(x+54,y-14);ctx.lineTo(x+28,y-2);ctx.closePath();ctx.fill();ctx.restore()}
     const k=clamp((P.x-goX)/GO_JARAK,0,1),bx=VW-130;ctx.fillStyle='#000';ctx.fillRect(bx-1,y+11,94,9);ctx.fillStyle='#ffcf7a';ctx.fillRect(bx,y+12,92,7);ctx.fillStyle='#3a1a08';ctx.fillRect(bx+1,y+13,90,5);ctx.fillStyle='#ffcf7a';ctx.fillRect(bx+1,y+13,90*k,5)}
-  if(goF>0){ctx.fillStyle='rgba(0,0,0,'+goF+')';ctx.fillRect(0,0,VW,VH);if(goPh===2&&goF>.85||goPh===3&&goF>.6){ctx.globalAlpha=goPh===2?(goF-.85)/.15:(goF-.6)/.4;txt('BAB '+(goPh===2?Math.min(6,chap+1):chap),VW/2,VH/2-10,'#ffcf7a',22);txt(CHAP[goPh===2?Math.min(6,chap+1):chap].t,VW/2,VH/2+18,'#ffffff',16);ctx.globalAlpha=1}}}
+  if(goF>0){ctx.fillStyle='rgba(0,0,0,'+goF+')';ctx.fillRect(0,0,VW,VH);if(goPh===2&&goF>.85||goPh===3&&goF>.6){ctx.globalAlpha=goPh===2?(goF-.85)/.15:(goF-.6)/.4;txt('BAB '+(goPh===2?Math.min(BABN,chap+1):chap),VW/2,VH/2-10,'#ffcf7a',22);txt(CHAP[goPh===2?Math.min(BABN,chap+1):chap].t,VW/2,VH/2+18,'#ffffff',16);ctx.globalAlpha=1}}}
 function gameOver(){state='over';P.dieAt=performance.now();auraSnd(false);bgm(false);
   if(mode==='surv'){const ent={s:score,w:wv,k:kills,t:Date.now()};survBest.push(ent);survBest.sort((a,b)=>b.s-a.s);survBest=survBest.slice(0,5);const rec=survBest[0]===ent&&score>0;try{localStorage.setItem('ew_surv',JSON.stringify(survBest))}catch(e){}
     setTimeout(()=>showOver('GUGUR',`Bertahan sampai <b>gelombang ${wv}</b> · skor <b>${score}</b> · ${kills} musuh${rec?'<br><span style="color:#b8460a;font-weight:bold">★ REKOR BARU ★</span>':''}`,ent),800)}
   else{if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
     setTimeout(()=>showOver('KALAH',`Skor <b>${score}</b> · musuh dikalahkan ${kills} · terbaik ${best}`),800)}}
-let wonS=0;function winGame(){if(mode==='adv'&&!wonS){wonS=1;if(!xs('menang'))sfx('power');story('w'+chap,()=>{state='play';if(chap<6){wonS=0;startGo()}else winGame()});return}wonS=0;if(chapPick)chapPick=Math.min(6,chap+1);state='over';auraSnd(false);if(chap===6&&BUF.m_win)music('m_win');else bgm(false);if(!xs('menang'))sfx('power');if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
-  showOver('BAB '+chap+' SELESAI',`${CHAP[chap].t} terbebas!${CHAP[chap].u>=0?' '+CH[CHAP[chap].u].n+' kini bisa dimainkan.':''}<br>Skor <b>${score}</b> · ${kills} musuh · terbaik ${best}<br><span style="color:#6a4020">${chap<6?'Berikutnya: Bab '+(chap+1)+' · '+CHAP[chap+1].t:'TAMAT! Tanah Enam Penjuru kembali damai... untuk sekarang.'}</span>`)}
+let wonS=0;function winGame(){if(mode==='adv'&&!wonS){wonS=1;if(!xs('menang'))sfx('power');story('w'+chap,()=>{state='play';if(chap<BABN){wonS=0;startGo()}else winGame()});return}wonS=0;if(chapPick)chapPick=Math.min(BABN,chap+1);state='over';auraSnd(false);if(chap===BABN&&BUF.m_win)music('m_win');else bgm(false);if(!xs('menang'))sfx('power');if(score>best){best=score;try{localStorage.setItem('be_best',best)}catch(e){}}
+  showOver('BAB '+chap+' SELESAI',`${CHAP[chap].t} terbebas!${CHAP[chap].u>=0?' '+CH[CHAP[chap].u].n+' kini bisa dimainkan.':''}<br>Skor <b>${score}</b> · ${kills} musuh · terbaik ${best}<br><span style="color:#6a4020">${chap<BABN?'Berikutnya: Bab '+(chap+1)+' · '+CHAP[chap+1].t:'TAMAT! Tanah Enam Penjuru kembali damai... untuk sekarang.'}</span>`)}
 function boardHTML(ent){if(!survBest.length)return'';let h='<p style="margin:4px 0 3px;color:#8a1406;font-weight:bold">PAPAN SKOR BERTAHAN</p><table><tr><th>#</th><th>SKOR</th><th>GEL.</th><th>MUSUH</th><th>TGL</th></tr>';
   survBest.forEach((r,i)=>{const d=new Date(r.t);h+=`<tr${r===ent?' class="me"':''}><td>${i+1}</td><td>${r.s}</td><td>${r.w}</td><td>${r.k}</td><td>${d.getDate()}/${d.getMonth()+1}</td></tr>`});return h+'</table>'}
 function showOver(t,s,ent){if(state!=='over')return;$('overT').textContent=t;$('overS').innerHTML=s;$('overL').innerHTML=mode==='surv'?boardHTML(ent):'';$('over').style.display='flex';$('pad').style.display='none'}
 function pauseGame(){if(state!=='play')return;state='pause';for(const k in K)K[k]=false;for(const q in Q)Q[q]=false;$('pause').style.display='flex';$('pad').style.display='none';$('pauseBtn').style.display='none';if(AC)AC.suspend()}
 function resumeGame(){if(state!=='pause')return;for(const k in K)K[k]=false;for(const q in Q)Q[q]=false;$('pause').style.display='none';$('pad').style.display='flex';$('pauseBtn').style.display='block';state='play';ac()}
-function toMenu(){state='menu';setScene(null);lgT=0;auraSnd(false);music('mmenu');$('menu').style.display='flex';$('over').style.display='none';$('hud').style.display='none';$('pad').style.display='none';$('pauseBtn').style.display='none';$('boss').style.display='none';enemies=[];fxs=[];waves=[];bears=[];orb=null}
+function toMenu(){state='menu';$('fsBtn').style.display='none';setScene(null);lgT=0;auraSnd(false);music('mmenu');$('menu').style.display='flex';$('over').style.display='none';$('hud').style.display='none';$('pad').style.display='none';$('pauseBtn').style.display='none';$('boss').style.display='none';enemies=[];fxs=[];waves=[];bears=[];orb=null}
 $('startBtn').onclick=()=>{ac();goFull();openSel()};$('againBtn').onclick=()=>{ac();startGame(1)};$('pauseBtn').onclick=()=>pauseGame();$('resBtn').onclick=()=>resumeGame();$('exitBtn').onclick=()=>{$('pause').style.display='none';toMenu();ac()};document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});$('modeBtn').onclick=()=>{ac();openMode()};$('menuBtn').onclick=()=>{ac();toMenu()};
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.btn'))xs('tombol')},true);
-$('muteBtn').onclick=()=>{muted=!muted;if(muted){auraSnd(false);music(null)}else{ac();music(sceneMusic())};$('muteBtn').textContent='Suara: '+(muted?'MATI':'NYALA')};
+// v90: layar SETTING, dibuka dari layar depan dan dari JEDA
+function bisuSet(m){muted=m;try{localStorage.setItem('ew_bisu',m?'1':'0')}catch(e){}if(m){auraSnd(false);voStop();music(null)}else{ac();music(state==='pause'?'bgm':sceneMusic())}bisuTx()}
+function bisuTx(){$('muteBtn').textContent='Semua suara: '+(muted?'MATI':'NYALA')}bisuTx();
+$('muteBtn').onclick=()=>bisuSet(!muted);
+function volTx(k){$('v_'+k).value=VOL[k];$('vo_'+k).textContent=VOL[k]?VOL[k]+'%':'MATI'}
+for(const k in VOL){volTx(k);const e=$('v_'+k);
+  e.oninput=()=>{VOL[k]=+e.value;volTx(k);if(muted&&VOL[k])bisuSet(false);if(ac())volJalur(k).gain.setTargetAtTime(volN(k),AC.currentTime,.03);try{localStorage.setItem('ew_vol',JSON.stringify(VOL))}catch(_){}};
+  e.onchange=()=>{if(k==='efek')xs('beruang_kena3');if(k==='cerita')vo('v_n9')}}   // contoh suara saat penggeser dilepas
+function setTampil(b){setBuka=b;$('setel').style.display=b?'flex':'none';if(b){ac();loadPro();$('setTutup').focus({preventScroll:true})}else{voStop();if(state==='pause'&&AC)AC.suspend()}}
+$('setBtn').onclick=$('setBtn2').onclick=()=>setTampil(true);$('setTutup').onclick=()=>setTampil(false);
+$('setel').addEventListener('click',e=>{if(e.target===$('setel'))setTampil(false)});
+addEventListener('keydown',e=>{if(!setBuka)return;e.stopImmediatePropagation();if(e.key==='Escape')setTampil(false)},true);
+$('layarBtn').onclick=()=>$('fsBtn').onclick();
 
 
 
@@ -1200,15 +1243,17 @@ function drawLogo(){if(!IM.logo||!IM.logofx)return;lgT++;const t=lgT;lg.clearRec
 /* ---------- pilih pendekar ---------- */
 const CH=[{n:'NAGA API',w:'Tombak',e:'Api',c:'#ff4a3a',open:1},{n:'BERUANG ES',w:'Golok',e:'Air',c:'#4ab4ff',open:1},{n:'SINGA BUMI',w:'Palu',e:'Tanah',c:'#ffc83a',open:1},
   {n:'PEGASUS ANGIN',w:'Panah',e:'Udara',c:'#eef4ff',open:1},{n:'KERA RIMBA',w:'Tongkat',e:'Kayu',c:'#4ade5a',open:1},{n:'CHEETAH PETIR',w:'Kapak',e:'Petir',c:'#c06aff',open:0}];
-const CHAP=[null,{b:'pjapi',t:'KAWAH API',u:0},{b:'pjtanah',t:'LEMBAH BATU',u:2},{b:'pjangin',t:'PUNCAK ANGIN',u:3},{b:'pjkayu',t:'HUTAN RIMBA',u:4},{b:'pjpetir',t:'LEMBAH PETIR',u:5},{b:'raja',t:'ISTANA RAJA UNDEAD',u:-1}];
+const CHAP=[null,{b:'boss',t:'DESA LAMPION',u:-1},{b:'pjapi',t:'KAWAH API',u:0},{b:'pjtanah',t:'LEMBAH BATU',u:2},{b:'pjangin',t:'PUNCAK ANGIN',u:3},{b:'pjkayu',t:'HUTAN RIMBA',u:4},{b:'pjpetir',t:'LEMBAH PETIR',u:5},{b:'raja',t:'ISTANA RAJA UNDEAD',u:-1}];
 let PROG={c:1,u:[]};try{PROG=Object.assign(PROG,JSON.parse(localStorage.getItem('ew_prog')||'{}'))}catch(e){}
+// v90: Bab 1 baru (Desa Lampion) disisipkan, bab lama mundur satu. Simpanan lama dipindah sekali saja (PROG.v)
+if(!PROG.v){if(PROG.c>1)PROG.c=Math.min(7,PROG.c+1);PROG.v=2;try{localStorage.setItem('ew_prog',JSON.stringify(PROG))}catch(e){}}
 const BUKA=/buka/.test(location.hash);let chap=1;
 function applyOpen(){for(let i=0;i<6;i++)CH[i].open=(i===1||PROG.u.includes(i)||BUKA)?1:0}applyOpen();
 function saveProg(){try{localStorage.setItem('ew_prog',JSON.stringify(PROG))}catch(e){}}
-function chapWin(){const C=CHAP[chap];let m=C.t+' terbebas!';if(C.u>=0&&!PROG.u.includes(C.u)){PROG.u.push(C.u);m+=' '+CH[C.u].n+' BEBAS!'}if(PROG.c<=chap)PROG.c=Math.min(6,chap+1);if(chap===6)PROG.done=1;saveProg();applyOpen();return m}
+function chapWin(){const C=CHAP[chap];let m=C.t+' terbebas!';if(C.u>=0&&!PROG.u.includes(C.u)){PROG.u.push(C.u);m+=' '+CH[C.u].n+' BEBAS!'}if(PROG.c<=chap)PROG.c=Math.min(BABN,chap+1);if(chap===BABN)PROG.done=1;saveProg();applyOpen();return m}
 
 let selI=1,selT=0,selBox=[],selBtn={},selSp=[];
-function openSel(){if(!loaded)return;loadPro();state='select';music('msel');selT=0;selSp=[];for(const q in Q)Q[q]=false;$('menu').style.display='none';$('over').style.display='none';$('hud').style.display='none';$('pad').style.display='none';$('pauseBtn').style.display='none'}
+function openSel(){if(!loaded)return;$('fsBtn').style.display='block';loadPro();state='select';music('msel');selT=0;selSp=[];for(const q in Q)Q[q]=false;$('menu').style.display='none';$('over').style.display='none';$('hud').style.display='none';$('pad').style.display='none';$('pauseBtn').style.display='none'}
 function selGo(){if(!CH[selI].open){toast(CH[selI].n+' masih dipenjara. Bebaskan di mode Petualangan.',1900);tone(140,90,.12,.06,'square');return}sfx('swish2');setHero(selI);openMode()}
 function selPick(i){if(i===selI){selGo();return}selI=i;selT=0;sfx('swish')}
 function selInput(){if(pressed('atk')||pressed('jump'))selGo();if(pressed('back'))toMenu();
@@ -1268,7 +1313,7 @@ function drawSel(){selT++;if(selI!==selL){selL=selI;selW=selT}const t=selT-selW,
   btn('back',12,by+12,bb,30,'◀ KEMBALI','#777');btn('go',VW-12-bb,by+12,bb,30,open?'MULAI ▶':'TERKUNCI',open?C.c:'#555',open&&Math.floor(selT/20)%2)}
 cv.addEventListener('pointerdown',e=>{if(state!=='select'&&state!=='mode'&&state!=='chap')return;e.preventDefault();ac();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*VW/r.width,y=(e.clientY-r.top)*VH/r.height;
   const hit=b=>b&&x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3];
-  if(state==='chap'){if(hit(selBtn.cback)){state='mode';modeT=0;return}if(hit(selBtn.cgo)){chapGo();return}for(let n=1;n<=6;n++)if(hit(chapBox[n])){if(n===chapI)chapGo();else{chapI=n;chapT=0;sfx('swish')}return}return}
+  if(state==='chap'){if(hit(selBtn.cback)){state='mode';modeT=0;return}if(hit(selBtn.cgo)){chapGo();return}for(let n=1;n<=BABN;n++)if(hit(chapBox[n])){if(n===chapI)chapGo();else{chapI=n;chapT=0;sfx('swish')}return}return}
   if(state==='mode'){if(hit(selBtn.mback)){openSel();return}if(hit(selBtn.mgo)){modeGo();return}for(let i=0;i<2;i++)if(hit(modeBox[i])){if(i===modeI)modeGo();else{modeI=i;modeT=0;sfx('swish')}return}return}
   if(hit(selBtn.back)){toMenu();return}if(hit(selBtn.go)){selGo();return}
   for(let i=0;i<6;i++)if(hit(selBox[i])){selPick(i);return}});
@@ -1293,24 +1338,24 @@ function openMode(){state='mode';modeT=0;for(const q in Q)Q[q]=false;enemies=[];
 function modeGo(){mode=MODES[modeI].k;if(!xs('tombol'))sfx('power');if(mode==='adv'&&(PROG.done||PROG.pro||PROG.c>1)){openChap();return}chapPick=0;startGame()}
 // pilih bab: bab yang sudah dicapai bisa diulang; setelah tamat semua terbuka. Tombol PROLOG memutar ulang prolog komik
 let chapPick=0,chapI=1,chapT=0,chapBox=[];
-const chapMax=()=>PROG.done?6:Math.min(6,PROG.c);
-function openChap(){if(!loaded)return;loadPro();state='chap';chapT=0;chapI=Math.min(chapMax(),chapPick||Math.min(6,PROG.c));for(const q in Q)Q[q]=false}
+const chapMax=()=>PROG.done?BABN:Math.min(BABN,PROG.c);
+function openChap(){if(!loaded)return;loadPro();state='chap';chapT=0;chapI=Math.min(chapMax(),chapPick||Math.min(BABN,PROG.c));for(const q in Q)Q[q]=false}
 function chapGo(){if(chapI>chapMax()){toast('Bab '+chapI+' belum terbuka. Selesaikan bab sebelumnya dulu.',1800);tone(140,90,.12,.06,'square');return}chapPick=chapI;sfx('power');startGame()}
 function chapInput(){if(pressed('atk')||pressed('jump'))chapGo();if(pressed('back')){state='mode';modeT=0}
-  for(const[d,v]of[['left',-1],['right',1]])if(pressed(d)){chapI=(chapI-1+v+6)%6+1;chapT=0;sfx('swish')}
-  if(pressed('down')){chapI=chapI>3?chapI-3:chapI+3;sfx('swish')}}
-const CHC=[null,'#ff4a3a','#ffc83a','#cfe8ff','#7aee5a','#c06aff','#7affb0'];
+  for(const[d,v]of[['left',-1],['right',1]])if(pressed(d)){chapI=(chapI-1+v+BABN)%BABN+1;chapT=0;sfx('swish')}
+  if(pressed('down')){chapI=chapI>4?chapI-4:Math.min(BABN,chapI+4);sfx('swish')}}
+const CHC=[null,'#ffb347','#ff4a3a','#ffc83a','#cfe8ff','#7aee5a','#c06aff','#7affb0'];
 function drawChap(){chapT++;ctx.fillStyle='rgba(4,4,14,.72)';ctx.fillRect(0,0,VW,VH);
-  const gap=10,cw=Math.min(190,Math.floor((VW-24-gap*2)/3)),chh=128,x0=Math.round((VW-cw*3-gap*2)/2),y0=44;
-  txt('PILIH BAB',x0,25,'#fff',15,'left');txt(PROG.done?'TAMAT · MAINKAN ULANG BAB MANA SAJA':'PROGRES BAB '+chapMax()+'/6',x0+cw*3+gap*2,23,'#ffcf7a',9,'right');chapBox=[];
-  for(let n=1;n<=6;n++){const C=CHAP[n],lk=n>chapMax(),c=lk?'#55556a':CHC[n],on=n===chapI,col=(n-1)%3,row=Math.floor((n-1)/3),x=x0+col*(cw+gap),y=y0+row*(chh+gap)-(on?3:0),cx=x+cw/2;chapBox[n]=[x,y,cw,chh];
+  const gap=10,cw=Math.min(176,Math.floor((VW-24-gap*3)/4)),chh=128,LB=cw*4+gap*3,x0=Math.round((VW-LB)/2),y0=44;
+  txt('PILIH BAB',x0,25,'#fff',15,'left');txt(PROG.done?'TAMAT · MAINKAN ULANG BAB MANA SAJA':'PROGRES BAB '+chapMax()+'/'+BABN,x0+LB,23,'#ffcf7a',9,'right');chapBox=[];
+  for(let n=1;n<=BABN;n++){const C=CHAP[n],lk=n>chapMax(),c=lk?'#55556a':CHC[n],on=n===chapI,col=(n-1)%4,row=Math.floor((n-1)/4),x=x0+col*(cw+gap)+(row?(cw+gap)/2|0:0),y=y0+row*(chh+gap)-(on?3:0),cx=x+cw/2;chapBox[n]=[x,y,cw,chh];
     ctx.save();if(on){ctx.shadowColor=c;ctx.shadowBlur=10+Math.sin(chapT*.08)*5}
     const g=ctx.createLinearGradient(0,y,0,y+chh);g.addColorStop(0,on?'rgba(20,24,44,.96)':'rgba(12,12,20,.92)');g.addColorStop(1,on?c+'55':c+'18');ctx.fillStyle=g;ctx.fillRect(x,y,cw,chh);ctx.restore();
     ctx.strokeStyle=on?c:'#3a3a4c';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,cw-2,chh-2);
     const f=Math.floor(chapT/(on?7:14));ctx.save();ctx.beginPath();ctx.rect(x+2,y+2,cw-4,chh-4);ctx.clip();ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+10,y+88,cw-20,4);
     if(lk){txt('🔒',cx,y+62,'#888',26)}else drawF(IM[C.b],C.b,'idle',f%nFrames(C.b,'idle'),cx,y+90,-1,-1,on?1:.6,C.b==='raja'?.42:.38);ctx.restore();
-    txt('BAB '+n,x+10,y+18,on?c:'#999',11,'left');txt(lk?'TERKUNCI':C.t,cx,y+108,on?'#fff':'#999',10);txt(lk?'Selesaikan bab '+(n-1):BN[C.b],cx,y+122,on?'#ffcf7a':'#777',8)}
-  const by=VH-28;btn('cback',x0,by,84,22,'◀ MODE','#666');btn('cgo',x0+cw*3+gap*2-96,by,96,22,'MULAI ▶',CHC[chapI],Math.floor(chapT/20)%2)}
+    txt('BAB '+n,x+10,y+18,on?c:'#999',11,'left');const t1=lk?'TERKUNCI':C.t,mx=cw-10,uk=(t,z)=>{ctx.font='bold '+z+'px Cinzel,monospace';return Math.min(z,z*mx/ctx.measureText(t).width)},t2=lk?'Selesaikan bab '+(n-1):BN[C.b];txt(t1,cx,y+108,on?'#fff':'#999',uk(t1,10));txt(t2,cx,y+122,on?'#ffcf7a':'#777',uk(t2,8))}
+  const by=VH-28;btn('cback',x0,by,84,22,'◀ MODE','#666');btn('cgo',x0+LB-96,by,96,22,'MULAI ▶',CHC[chapI],Math.floor(chapT/20)%2)}
 function modeInput(){if(pressed('atk')||pressed('jump'))modeGo();if(pressed('back'))openSel();
   for(const d of['left','right'])if(pressed(d)){modeI=1-modeI;modeT=0;sfx('swish')}}
 function txt(s,x,y,col,size,al){ctx.font='bold '+size+'px Cinzel,monospace';ctx.textAlign=al||'center';ctx.fillStyle='#000';ctx.fillText(s,x+1,y+1);ctx.fillStyle=col;ctx.fillText(s,x,y)}
@@ -1331,7 +1376,7 @@ function drawMode(){modeT++;ctx.fillStyle='rgba(4,4,14,.66)';ctx.fillRect(0,0,VW
   const gap=14,cw=Math.min(250,Math.floor((VW-24-gap)/2)),chh=256,x0=Math.round((VW-cw*2-gap)/2),y0=40,C=CH[selI];
   txt('PILIH MODE',x0,25,'#fff',15,'left');txt(C.n+' · '+C.e.toUpperCase(),x0+cw*2+gap,23,C.c,9,'right');
   modeBox=[];const sb=survBest[0];
-  const info=[[PROG.done?'TAMAT · PILIH BAB':PROG.pro||PROG.c>1?'PILIH BAB · BAB '+Math.min(6,PROG.c)+' TERBUKA':'BAB '+Math.min(6,PROG.c)+' · '+CHAP[Math.min(6,PROG.c)].t,PROG.done?'Mainkan ulang bab':'Kalahkan 20 musuh,',PROG.done?'mana saja (1 sampai 6).':'lalu bos '+BN[CHAP[Math.min(6,PROG.c)].b]+'.','BAB '+Math.min(6,PROG.c)+'/6'+(PROG.done?' · TAMAT':''),'TERBAIK '+best],
+  const info=[[PROG.done?'TAMAT · PILIH BAB':PROG.pro||PROG.c>1?'PILIH BAB · BAB '+Math.min(BABN,PROG.c)+' TERBUKA':'BAB '+Math.min(BABN,PROG.c)+' · '+CHAP[Math.min(BABN,PROG.c)].t,PROG.done?'Mainkan ulang bab':'Kalahkan 20 musuh,',PROG.done?'mana saja (1 sampai 7).':'lalu bos '+BN[CHAP[Math.min(BABN,PROG.c)].b]+'.','BAB '+Math.min(BABN,PROG.c)+'/'+BABN+(PROG.done?' · TAMAT':''),'TERBAIK '+best],
               ['GELOMBANG TANPA AKHIR','Bos tiap 5 gelombang,','musuh elite makin banyak.','PAPAN SKOR 5 BESAR',sb?'REKOR '+sb.s+' · GEL. '+sb.w:'REKOR: BELUM ADA']];
   for(let i=0;i<2;i++){const M=MODES[i],on=i===modeI,x=x0+i*(cw+gap),y=y0-(on?4:0),cx=x+cw/2;modeBox.push([x,y0-4,cw,chh+4]);
     ctx.save();if(on){ctx.shadowColor=M.c;ctx.shadowBlur=10+Math.sin(modeT*.08)*5}
@@ -1361,14 +1406,14 @@ document.addEventListener('fullscreenchange',()=>setTimeout(layout,100));
 let crtM=0;try{crtM=+localStorage.getItem('ew_crt')||0}catch(e){}
 const crtE=$('crt'),crtG=$('crtg'),crtX=crtG.getContext('2d'),crtT=document.createElement('canvas');crtT.width=80;crtT.height=45;const crtTX=crtT.getContext('2d');
 function crtLayout(){const d=devicePixelRatio||1,h=$('view').getBoundingClientRect().height||VH,p=Math.max(3,Math.round(h*d/VH));crtE.style.setProperty('--sl',(p/d)+'px');crtE.style.setProperty('--px',(1/d)+'px')}
-function crtSet(m){crtM=m;crtE.className=m?'r'+m:'';crtG.style.display=m===2?'block':'none';const t='Layar TV: '+['MATI','RINGAN','KUAT'][m];$('crtBtn').textContent=t;$('crtBtn2').textContent=t;try{localStorage.setItem('ew_crt',m)}catch(e){}crtLayout()}
+function crtSet(m){crtM=m;crtE.className=m?'r'+m:'';crtG.style.display=m===2?'block':'none';const t='Layar TV: '+['MATI','RINGAN','KUAT'][m];$('crtBtn').textContent=t;try{localStorage.setItem('ew_crt',m)}catch(e){}crtLayout()}
 // cahaya lembut: kanvas diperkecil (otomatis kabur), dikalikan dengan dirinya agar hanya bagian terang yang bersinar, lalu dibesarkan halus
 let crtN=0;function crtGlow(){if(crtM!==2||(++crtN&1))return;crtTX.globalCompositeOperation='copy';crtTX.drawImage(cv,0,0,80,45);crtTX.globalCompositeOperation='multiply';crtTX.drawImage(crtT,0,0);crtTX.drawImage(crtT,0,0);crtX.imageSmoothingEnabled=true;crtX.globalCompositeOperation='copy';crtX.drawImage(crtT,0,0,160,90)}
-for(const b of['crtBtn','crtBtn2'])$(b).onclick=()=>{crtSet((crtM+1)%3);sfx('swish')};
+$('crtBtn').onclick=()=>{crtSet((crtM+1)%3);sfx('swish')};
 // cahaya (v82): 1 nyala dengan pengaman, 2 nyala paksa (dinyalakan lagi setelah dimatikan pengaman), 0 mati, -1 dimatikan pengaman karena HP tersendat
 let chM=1,chA=16,chL=0,chW=0;try{const v=localStorage.getItem('ew_cahaya');if(v!==null)chM=+v}catch(e){}
-function chSet(m){chM=m;CHY=m>0?1:0;chA=16;chL=chW=0;const t='Cahaya: '+(m>0?'NYALA':m<0?'MATI (OTOMATIS)':'MATI');$('chBtn').textContent=t;$('chBtn2').textContent=t;try{localStorage.setItem('ew_cahaya',m)}catch(e){}}
-for(const b of['chBtn','chBtn2'])$(b).onclick=()=>{chSet(chM>0?0:chM<0?2:1);sfx('swish')};
+function chSet(m){chM=m;CHY=m>0?1:0;chA=16;chL=chW=0;const t='Cahaya: '+(m>0?'NYALA':m<0?'MATI (OTOMATIS)':'MATI');$('chBtn').textContent=t;try{localStorage.setItem('ew_cahaya',m)}catch(e){}}
+$('chBtn').onclick=()=>{chSet(chM>0?0:chM<0?2:1);sfx('swish')};
 // pengaman: rata-rata di bawah ±36 gambar/detik selama 3 detik bermain (2 detik pertama tidak dihitung) = cahaya dimatikan
 function chJaga(dt){if(chM!==1||state!=='play'){chW=chL=0;chA=16;return}if(dt>400)return;chW+=dt;if(chW<2000)return;chA+=(dt-chA)*.05;if(chA>28){chL+=dt;if(chL>3000)chSet(-1)}else chL=0}
 addEventListener('resize',()=>setTimeout(crtLayout,120));
@@ -1394,7 +1439,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;const 
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 89';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 90';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset'&&k!=='ew-video').map(k=>caches.delete(k)))}
@@ -1402,8 +1447,8 @@ $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...'
   location.replace(location.pathname+'?v='+Date.now()+location.hash)};
 // tombol keluar: tutup aplikasi bila diizinkan; kalau tidak, beri petunjuk
 $('quitBtn').onclick=()=>{try{auraSnd(false);bgm(false)}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
-  try{window.close()}catch(e){}setTimeout(()=>{const b=$('quitBtn');b.textContent='TEKAN KEMBALI / BERANDA HP';setTimeout(()=>b.textContent='✕ KELUAR',3500)},300)};
-if(/uji/.test(location.hash))window.__g={xs,XA,XT,killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},get goPh(){return goPh},get chap(){return chap},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get HID(){return HID},get loaded(){return loaded},STAT,get hitstop(){return hitstop},get Pc(){return P},META,IM};
+  try{window.close()}catch(e){}setTimeout(()=>{const b=$('quitBtn');b.textContent='TEKAN KEMBALI / BERANDA HP';setTimeout(()=>b.textContent='KELUAR',3500)},300)};
+if(/uji/.test(location.hash))window.__g={VOL,VG,chapWin,nextChap,openChap,xs,XA,XT,killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},get goPh(){return goPh},get chap(){return chap},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get HID(){return HID},get loaded(){return loaded},STAT,get hitstop(){return hitstop},get Pc(){return P},META,IM};
 }
 </script>
 <script type="module" src="a/pixelfx/pfx.js"></script>

@@ -63,7 +63,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
    (`'versi NN'` di index.html + `ew-vNN` di sw.js). Kalau menambah file di `a/pixelfx`, tambahkan juga
    ke `FILES` di sw.js (rilis.py hanya mengurus `a/img` dan `a/snd`).
 2. Commit dengan format `vNN: ringkasan perubahan dalam Bahasa Indonesia`, lalu push ke `main`.
-3. Ingatkan pengguna menekan ⟳ PERBARUI di menu sampai label versi baru muncul.
+3. Ingatkan pengguna menekan UPDATE di menu sampai label versi baru muncul.
 
 ## Riwayat singkat
 - v59 bar darah mewah · v60 ledakan bos (pixelfx) · v61 efek jurus pixelfx ·
@@ -115,5 +115,9 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Ke kerumunan, jumlah 5 jarak: Singa 2204 (1955), Pegasus 1480 (1616), Kera 1546 (1614).
 - Ukuran damage pamungkas (v75, seed tetap, 1 bos pjapi / 5 musuh): Naga 480/2240, Beruang 350/1700, Singa 352/1760 (v76),
   Pegasus 370/1342, Kera 288/1390, Cheetah 484/825. Skrip uji: spawn target hp 1e7 lalu `__g.ult()`.
+- v90 Bab 1 baru "Desa Lampion" (arena padang rumput, `SCH[1]=null`, bos Jenderal Tengkorak, tidak membuka pendekar); bab lama mundur satu, jumlah bab di `BABN`=7, kunci `STORY` ikut bergeser (`w7` = ending).
+  Simpanan lama dipindah sekali lewat `PROG.v`. Kesulitan bab lama dijaga: `pickE(chap-2)`, darah bos memakai `bossLv-1`; bos Bab 1 darahnya x0,7. Cerita mengikuti prolog: Beruang bersembunyi tiga hari di dasar danau.
+  Layar depan hanya MAIN, SETTING, UPDATE, KELUAR. Semua setelan di `#setel` (`setTampil`), dibuka juga dari JEDA. Volume `VOL` (musik, efek, cerita; `localStorage.ew_vol`), semua suara lewat `volJalur(k)`:
+  JANGAN menyambung suara baru langsung ke `a.destination`. 70 = kekuatan asli musik & efek. Bisu tersimpan di `ew_bisu`.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
