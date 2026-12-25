@@ -139,5 +139,13 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Semua pendekar berjongkok (`down` bingkai 2) selama `chg`; titik tengah bola per pendekar di `ISX`/`ISY`. Suara `x_isi_energi` (dari berkas pengguna "powerful energy ball", dipas ke 0,93 dtk = `chg.n` 56 tick; mengubah `chg.n` = suara dan atlas dibuat ulang).
   Aura orb memulihkan darah (`PLH`, `pulihAura`): 1,5% darah penuh per detik, paling banyak 15% per orb, berhenti 2 dtk setelah terkena pukulan, tidak terpakai saat darah penuh.
 - v101 pendekar yang bebas terlempar MENJAUH dari pemain (`bbMulai`: `x1` di belakang penjara, lalu terseret 26 px), permintaan pengguna. Pemain kini 185 px dari penjara (`skrPotong`); kamera (`fokX`) ke tengah-tengah keduanya sejak `BBT.lutut`.
+- v102 visual epic (blok "v102: visual epic" di dekat `TICK`), semua disetujui pengguna lewat video contoh. Tiap adegan menahan permainan:
+  `DT` = kedatangan bos (`dtMulai/dtUpd/drawDtB/drawDtN`, waktu `DTT`; Raja bangkit dari tanah, lainnya jatuh; cerita `bN` dimulai SETELAH adegan, bukan lewat setTimeout). `spawnBoss` menunggu jurus selesai.
+  `FIN` = pukulan penutup bos berupa siluet (`drawFin`, `FNT` tick), dijalankan `killE` sekali (`e.fin`) sebelum `skrMulai`/`rjMulai`.
+  `MT` = pita mata (`drawCut`, waktu `MTT`): mata pendekar -> menyala -> mata arwah hewan menyatu -> baru `chg` (bola energi, `chg.mt`). Gambar `mata_N` & `arwah_N` 1280x853, titik mata di `MTH`/`MTA`
+  [tengah x, y, jarak]; gambar arwah berlatar hitam dan ditempel 'screen'. Ganti gambar = ukur ulang titik matanya. Pengguna TIDAK suka versi layar penuh; tinggi pita 148 supaya ikat kepala Kera terlihat.
+  `RTK`/`hancur` = lantai retak + bongkahan dari gambar lantai arena. `rimE` = garis tepi musuh per arena (`RIM`). `semakSalin/semakTempel` = semak depan memudar di depan petarung. Jarak antar musuh .35 -> .62.
+  Biaya di komputer uji +20-30% saat bertarung; kalau HP tersendat, ringankan `rimE` dan `semakSalin` dulu.
+  Rencana berikutnya (belum dikerjakan): cara main (hindar sempurna, bos 3 fase, misi beda tiap bab, pilih kekuatan di Bertahan).
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
