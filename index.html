@@ -1260,14 +1260,14 @@ function drawPeta(){const p=PT;if(!p)return;const n=p.n,d=clamp((p.t-P_AWAL)/p.D
 cv.addEventListener('pointerdown',()=>{if(state==='peta'&&PT&&PT.t>12&&!PT.out)PT.out=1});
 // v91: pendekar yang dipenjara terlempar dari ledakan, jatuh, tergeletak lemah, berlutut, lalu berdiri (gerakan 'down' miliknya sendiri)
 let BBS=null;const BBT={lempar:26,jatuh:54,lutut:122,berdiri:198,akhir:222};
-function bbMulai(e){const u=CHAP[chap].u;if(u<0||u===heroI)return false;const f=P.x>e.x?1:-1,x1=P.x-f*125;BBS={i:u,t:0,x0:e.x,x1,x:e.x,y:GY,f};return true}
+function bbMulai(e){const u=CHAP[chap].u;if(u<0||u===heroI)return false;const f=P.x>e.x?1:-1,x1=e.x-f*118;BBS={i:u,t:0,x0:e.x,x1,x:e.x,y:GY,f};return true}
 // v92/v94: adegan penjara hancur. Permainan berhenti: kontrol dikunci, tombol & bar disembunyikan, kamera mendekat.
 // SKR = darah penjara habis (belum meledak): layar menggelap sekejap, jurus & musuh dibersihkan, penjara bergetar dan retak, lalu killE sungguhan.
 // FK = titik fokus kamera; hidup sampai percakapan 'wN' selesai (startGo) atau game dimulai ulang.
 const BBF={zoom:1.38,f:0},SKT={gelap:12,potong:22,terang:38,ledak:104};let SKR=null,FK=null;
-const bbFok=()=>!!FK,fokX=()=>BBS?BBS.t>=BBT.lempar?BBS.x:FK.x:SKR||RJ?FK.x:P.x;
+const bbFok=()=>!!FK,fokX=()=>BBS?BBS.t>=BBT.lutut?(BBS.x+P.x)/2:BBS.t>=BBT.lempar?BBS.x:FK.x:SKR||RJ?FK.x:P.x;
 function skrMulai(e){e.skr=1;e.hp=0;e.st='hurt';e.t=4;e.frz=0;SKR={e,t:0,x:e.x,c:CH[CHAP[chap].u]?CH[CHAP[chap].u].c:'#ffcf7a',g:0}}
-function skrPotong(k=SKR,jr=230){const e=k.e,d=e.x>=P.x?1:-1; // semua jurus, efek, dan musuh lain hilang di balik layar gelap
+function skrPotong(k=SKR,jr=185){const e=k.e,d=e.x>=P.x?1:-1; // semua jurus, efek, dan musuh lain hilang di balik layar gelap
   ults=[];fxs=[];waves=[];hits=[];shots=[];bolts=[];bears=[];booms=[];texts=[];trail=[];clearBoss();chg=chE=null;quake=0;slowT=0;hitstop=0;flash=0;shakeT=0;
   for(const o of enemies)if(o!==e&&o.st!=='death'){kills++;score+=40}enemies=[e];
   P.x=e.x-d*jr;P.ox=P.x;P.y=GY;P.vx=P.vy=0;P.ground=true;P.st='idle';P.t=0;P.step=0;P.buffer=false;P.sq=P.sqv=0;P.face=d;
@@ -1329,6 +1329,7 @@ function drawFok(){const S_=SKR||RJ;if(S_){const t=S_.t,g=t<SKT.potong?clamp((t-
 function drawGelap(){const S_=SKR||RJ;if(S_&&S_.d>0){ctx.globalAlpha=S_.d;ctx.fillStyle='#000';ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1}}
 function bbUpd(){if(FK)bbKunci();const b=BBS;if(!b)return;b.t++;const t=b.t;if(t===20)$('banner').style.opacity=0;
   if(t>=BBT.lempar&&t<=BBT.jatuh){const u=(t-BBT.lempar)/(BBT.jatuh-BBT.lempar);b.x=b.x0+(b.x1-b.x0)*u;b.y=GY-90*(1-u)-62*4*u*(1-u)}
+  if(t>BBT.jatuh&&t<=BBT.jatuh+20){const u=(t-BBT.jatuh)/20;b.x=b.x1-b.f*26*(1-(1-u)*(1-u));if(t%4===0)dustAt(b.x+b.f*18,3,0,.7)}   // terseret mundur di punggung
   if(t===BBT.jatuh){b.y=GY;dustAt(b.x,14,0,1.6);shake(5,14);sfx('land');sfx('hurt')}
   if(t>BBT.jatuh&&t<BBT.jatuh+12)b.y=GY-Math.sin((t-BBT.jatuh)/12*Math.PI)*7;else if(t>=BBT.jatuh+12)b.y=GY;
   if(t===BBT.jatuh+12)dustAt(b.x,6,0,1);if(t===BBT.lutut)dustAt(b.x,4,0,.8);
@@ -1604,7 +1605,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;const 
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 100';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 101';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset'&&k!=='ew-video').map(k=>caches.delete(k)))}

@@ -138,5 +138,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v100 bola energi saat mengisi jurus: atlas `a/img/isi_<heroI>` (`ISI`, `isiMuat`, `isiGambar`, dari video pengguna, dipercepat 8x, diwarnai per elemen), hanya milik pendekar yang dimainkan yang dimuat; belum termuat = garis energi lama.
   Semua pendekar berjongkok (`down` bingkai 2) selama `chg`; titik tengah bola per pendekar di `ISX`/`ISY`. Suara `x_isi_energi` (dari berkas pengguna "powerful energy ball", dipas ke 0,93 dtk = `chg.n` 56 tick; mengubah `chg.n` = suara dan atlas dibuat ulang).
   Aura orb memulihkan darah (`PLH`, `pulihAura`): 1,5% darah penuh per detik, paling banyak 15% per orb, berhenti 2 dtk setelah terkena pukulan, tidak terpakai saat darah penuh.
+- v101 pendekar yang bebas terlempar MENJAUH dari pemain (`bbMulai`: `x1` di belakang penjara, lalu terseret 26 px), permintaan pengguna. Pemain kini 185 px dari penjara (`skrPotong`); kamera (`fokX`) ke tengah-tengah keduanya sejak `BBT.lutut`.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
