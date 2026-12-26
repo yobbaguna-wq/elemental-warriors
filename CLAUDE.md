@@ -158,5 +158,8 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Kalau misi selesai sebelum 25, `m.sl` = habisi sisa pasukan dulu, lalu `m.ok` dan bos datang. `nextBoss` tidak dipakai lagi untuk memanggil bos di Petualangan.
   Lampion & tugu dipotong dari gambar `gate` dan `ar_tanah_props` saat dipakai (`msPotong`). Bos yang tertinggal > 240 px mengejar lebih cepat.
   Pemain otomatis menamatkan semua misi. Arena Bos sudah pernah dibuat contohnya dan DITOLAK pengguna.
+- v105: `finSambung()` memotong siluet langsung ke SKR/RJ, meledak `SMB`=16 tick kemudian. Misi lampion, lahar, badai memakai waktu `MSW`=3600 tick (bukan jarak, dash tidak mempercepat).
+- v105 misi lampion: `LPI` porsi musuh yang mengincar lampion (.82), `LPD` kerusakan lampion (.2), `LPM`/`LPJ` jumlah musuh dan jeda datang per 20 detik. Ayunan ke lampion juga melukai pendekar di dekatnya; penunjuk arah ada di `drawMsN`.
+- Latihan/tutorial hindar sempurna ditawarkan, pemilik memilih tidak memakainya.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).

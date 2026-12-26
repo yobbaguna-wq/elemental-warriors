@@ -1,4 +1,4 @@
-const CACHE = 'ew-v104';
+const CACHE = 'ew-v105';
 // aset game (nama file berisi sidik isi) disimpan di cache tetap; rilis baru hanya mengunduh file yang berubah
 const ACACHE = 'ew-aset';
 // video prolog & ending: disimpan terpisah supaya tidak diunduh ulang tiap rilis (nama file berisi sidik isi)
