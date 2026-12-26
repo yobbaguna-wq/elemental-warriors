@@ -146,10 +146,17 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   [tengah x, y, jarak]; gambar arwah berlatar hitam dan ditempel 'screen'. Ganti gambar = ukur ulang titik matanya. Pengguna TIDAK suka versi layar penuh; tinggi pita 148 supaya ikat kepala Kera terlihat.
   `RTK`/`hancur` = lantai retak + bongkahan dari gambar lantai arena. `rimE` = garis tepi musuh per arena (`RIM`). `semakSalin/semakTempel` = semak depan memudar di depan petarung. Jarak antar musuh .35 -> .62.
   Biaya di komputer uji +20-30% saat bertarung; kalau HP tersendat, ringankan `rimE` dan `semakSalin` dulu.
-  Rencana berikutnya (belum dikerjakan): cara main (hindar sempurna, bos 3 fase, misi beda tiap bab, pilih kekuatan di Bertahan).
 - v103 pukulan penutup bos sesuai senjata (`FN2` = [waktu robek, lama, pose siluet, sisi akhir pendekar], `FNS` = suara per tick, `finPotret`, `finLuka`, `drawFin`), menggantikan `FNT` 46 tick di v102. Lama 128-146 tick.
   Naga tusukan lurus + api di belakang, Beruang tebasan silang X (dua kali lewat), Singa lompat-hantam + badan retak berkeping, Pegasus satu panah pecah lima, Kera tiga pukulan bayangan + sulur tumbuh, Cheetah belah dari atas ke bawah.
   `finLuka` membuat garis luka `l` (`lkGaris`/`lkBulat`, digambar `lkIsi`) dan potongan badan `pc`. Luka yang sama digambar lagi oleh `drawRobek` di penjara yang bergetar (`e.robek`). Setelah adegan `P.x` dipindah ke sisi `FN2[h][3]`.
   Digambar seolah pendekar datang dari kiri, lalu dicermin (`f.d`). Siluet dipotret sekali ke kanvas kecil di gambar pertama, jadi murah.
+- v104 cara main (blok "v104: cara main" di dekat `TICK`), disetujui pengguna lewat video:
+  `HS`/`HSB` = hindar sempurna. Musuh menahan ancang-ancang (`e.wu`, 17 tick; bos 14), berkilat merah lalu kuning (`serSisa` <= `HSW`). `hsCek` dipanggil `startDash`. Selama `HS` musuh & bos hanya jalan 1 dari 4 tick; pukulan berikutnya = `balas`.
+  `FS` = fase bos di 60% dan 30% (`fsUpd`): `ombak` (gelombang tanah `GLB`, harus dilompati) dan `hujanEl` (fase 3, selalu ada celah dua lajur). Selama ganti fase `e.skr=1`.
+  `KK`/`PK` = pilih 1 dari 3 kekuatan tiap selesai gelombang di Bertahan (daftar `KP`, maksimal tingkat 3), hilang saat main ulang. `pkKena`/`pkMati` memakai `o.pk` supaya tidak berulang tanpa akhir.
+  `MS` = misi tiap bab (`MSN`, `msMulai/msUpd`): 1 lampion, 2 lahar, 3 tugu (tipe musuh `tugu`), 4 badai, 5 kapten (`e.kpt`), 6 petir, 7 kepungan. Bab 1-6 butuh `KLM`=25 musuh, bab 7 `KLP`=40.
+  Kalau misi selesai sebelum 25, `m.sl` = habisi sisa pasukan dulu, lalu `m.ok` dan bos datang. `nextBoss` tidak dipakai lagi untuk memanggil bos di Petualangan.
+  Lampion & tugu dipotong dari gambar `gate` dan `ar_tanah_props` saat dipakai (`msPotong`). Bos yang tertinggal > 240 px mengejar lebih cepat.
+  Pemain otomatis menamatkan semua misi. Arena Bos sudah pernah dibuat contohnya dan DITOLAK pengguna.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
