@@ -160,6 +160,8 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Pemain otomatis menamatkan semua misi. Arena Bos sudah pernah dibuat contohnya dan DITOLAK pengguna.
 - v105: `finSambung()` memotong siluet langsung ke SKR/RJ, meledak `SMB`=16 tick kemudian. Misi lampion, lahar, badai memakai waktu `MSW`=3600 tick (bukan jarak, dash tidak mempercepat).
 - v105 misi lampion: `LPI` porsi musuh yang mengincar lampion (.82), `LPD` kerusakan lampion (.2), `LPM`/`LPJ` jumlah musuh dan jeda datang per 20 detik. Ayunan ke lampion juga melukai pendekar di dekatnya; penunjuk arah ada di `drawMsN`.
+- v106 warna per momen (blok "v106: warna per momen" sebelum `render()`), disetujui pengguna lewat video: `WG.k` darah <=25% (latar merah; abu-abu di arena `WGA` = api & undead karena sudah merah/gelap), `WG.f` bos fase 3 (latar menggelap), `WG.m` setelah menang sampai peta (senja, kekuatan per arena `WGM`).
+  `wgLatar` digambar sebelum tokoh (kuat), `wgAkhir` sesudahnya (tipis), supaya petarung & kilatan serangan tetap jelas. Ikut tombol Cahaya (`chOn`). Biaya nol kalau tidak ada momen; kalau HP tersendat, ringankan lapisan `overlay`/`saturation` dulu.
 - Latihan/tutorial hindar sempurna ditawarkan, pemilik memilih tidak memakainya.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
