@@ -165,3 +165,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - Latihan/tutorial hindar sempurna ditawarkan, pemilik memilih tidak memakainya.
 - Ide yang sudah dibahas dan sengaja tidak dikerjakan: sprite digambar lewat kode 32×32 (merusak PAKEM);
   alat pemeriksa konsistensi terpisah (sudah tercakup `tools/potong_gerak.py`).
+- v107 efek tebasan tambahan (blok "v107" di atas `swing`), disetujui pengguna lewat video. PERMINTAAN PENGGUNA: hanya menambah, efek lama (batu, sulur, es, api, petir, puff) TIDAK BOLEH dihilangkan.
+  Digambar `vkDraw` di belakang `drawFx` supaya efek tanah tetap di depan. Gambar `a/img/vk_*.webp` (lembar 4x4, 256 px, sebagian diubah warnanya) dari "Katana & Anime 2D VFX Pack" Tsukasa VFX
+  (gratis, boleh komersial, berkas mentah tidak boleh dibagikan sebagai paket aset; jangan masukkan ZIP aslinya ke repo). Dimuat per pendekar oleh `vkMuat` (dipanggil `isiMuat`). Isi: `vkSwing` (kombo), `vkTanah` (hentakan Singa, petir Cheetah), dash, `parry` (hindar sempurna), `vkAura` (Raja Undead).
