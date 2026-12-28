@@ -177,3 +177,4 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Cheetah damage/detik 146 -> 151, waktu bos 69 -> 68 dtk, menang 131 -> 133/144, Raja 7 -> 8/24.
 - v111 jurus Naga ke BOS x1,3 (`STAT.jurusBos`), kerumunan tetap. Uji: jurus 1 bos 490 -> 644, waktu bos bab 1-6 65 -> 57 dtk, menang 123 -> 129/144, Raja 12 -> 9/24 (selisih kecil, bisa kebetulan). Jurus Pegasus jangan diturunkan.
   Pukulan ke-3 Naga: contoh efek api di tanah DITOLAK pengguna, efek lama (panah datar `naga1`) dipertahankan; yang diminta diganti gerakan badannya supaya tidak menghunjam tanah.
+- v112 pukulan ke-3 Naga memakai `META.hero_n.atk3n` (lompat, tarik tombak, tusuk lurus di udara, mendarat), dipilih pengguna lewat video (pilihan B; A = terjangan melayang mirip dash). Waktu, damage, jangkauan, dan efek tetap. `atk3` lama masih ada di atlas dan dipakai siluet `FN2`.

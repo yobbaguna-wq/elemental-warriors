@@ -192,7 +192,10 @@ function loadInfo(){const b=document.getElementById('startBtn');if(!b)return;
   if(imgGagal&&toLoad){b.textContent='GAGAL MEMUAT - SENTUH UNTUK ULANG';b.disabled=false;b.onclick=()=>location.reload();return}
   const busy=toLoad>0;b.disabled=busy;b.textContent=busy?'MEMUAT '+(imgTot-toLoad)+'/'+imgTot:'MAIN'}
 for(const k in AS.img)loadImg(k,AS.img[k]);loadInfo();try{document.fonts.load('700 12px Cinzel');document.fonts.load('12px Kuas');document.fonts.load('12px Cinzel')}catch(e){}
-const META=AS.meta;META.fx_0=Object.assign({},META.fx);for(const[h,a,i,fix]of[]){const F=META[h][a][i];META[h].idle=[F,F,F,F,F,F];for(const k in fix)for(const j of fix[k])META[h][k][j]=F}
+const META=AS.meta;
+// v112: pukulan ke-3 Naga = lompat lalu tusuk lurus, dirangkai dari pose yang sudah ada [gerakan, bingkai, naik (px atlas 2x)]
+META.hero_n.atk3n=[['atk3',0,0],['air',0,14],['air',1,40],['air',1,44],['air',2,30],['atk1',2,0],['atk1',4,0]].map(([a,i,n])=>{const f=META.hero_n[a][i].slice();f[5]+=n;return f});
+META.fx_0=Object.assign({},META.fx);for(const[h,a,i,fix]of[]){const F=META[h][a][i];META[h].idle=[F,F,F,F,F,F];for(const k in fix)for(const j of fix[k])META[h][k][j]=F}
 // lari 4 pendekar: gambar lama ditegakkan (badan lebih tegak, kaki lebih panjang)
 if(!META.hero_p.hd)META.hero_p.run=[[0,0,57,89,28,89,"hero_pr"],[59,0,55,89,27,89,"hero_pr"],[116,0,55,89,28,89,"hero_pr"],[173,0,59,89,29,90,"hero_pr"],[234,0,58,89,29,89,"hero_pr"],[294,0,57,89,28,89,"hero_pr"],[353,0,55,89,27,89,"hero_pr"],[410,0,54,89,26,89,"hero_pr"]];if(!META.hero_k.hd)META.hero_k.run=[[0,0,83,92,48,92,"hero_kr"],[85,0,82,92,46,92,"hero_kr"],[169,0,80,92,47,92,"hero_kr"],[251,0,81,92,49,92,"hero_kr"],[334,0,81,92,49,92,"hero_kr"],[417,0,83,92,49,92,"hero_kr"],[502,0,82,92,47,92,"hero_kr"],[586,0,80,92,46,92,"hero_kr"]];
 function tinted(img,col){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);return c}
@@ -429,7 +432,7 @@ function drawBoom(){for(const b of booms)ctx.drawImage(b.cv,Math.round(b.x-camX-
 const mk=(a,b,c)=>({1:Object.assign({},ATK0[1],a),2:Object.assign({},ATK0[2],b),3:Object.assign({},ATK0[3],c)});
 const ATKH={
  // tombak: jangkauan jauh, menembus
- 0:mk({fo:[104,-62],lunge:3.4},{fo:[56,-52],lunge:3.4},{fo:[64,2]}),
+ 0:mk({fo:[104,-62],lunge:3.4},{fo:[56,-52],lunge:3.4},{anim:'atk3n',fo:[64,2]}),
  1:mk({},{},{fo:[62,2]}),
  // palu: lambat, berat
  2:mk({d:[4,5,3,4,5,5],dmg:2,kb:6,launch:3},{d:[4,5,3,4,5,5],dmg:2,kb:6,launch:5},{d:[4,5,8,4,2,7,8],dmg:3,kb:8}),
@@ -1896,7 +1899,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;const 
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 111';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 112';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset'&&k!=='ew-video').map(k=>caches.delete(k)))}
