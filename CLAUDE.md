@@ -182,3 +182,4 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   `HDG` = letak celah bar dalam piksel gambar asli; ganti gambar = ukur ulang. Logika lama (`fbSet/fbStep`: jejak kerusakan, partikel, getar) tetap dipakai, `fbDraw` kini hanya untuk bar bos. Nama pendekar tidak ditulis lagi (ada potret).
   Bar bos digeser ke kanan (`body.land #boss`) supaya tidak menimpa bingkai. Ikon kekuatan Bertahan (`drawPK`) selalu di bawah bar: `pkY` dihitung dari ukuran nyata `.bars`.
   Orb darah tetap bisa diambil saat darah DAN perisai penuh (hilang tanpa efek pulih); darah penuh tetapi perisai belum = tetap menambah perisai.
+- v114 tulisan DASH tidak terpotong lagi: `.abxy{margin-bottom:9px}` (tombol meluber .09×`--kb` + tulisan 9px di bawahnya).
