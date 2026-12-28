@@ -170,4 +170,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   (gratis, boleh komersial, berkas mentah tidak boleh dibagikan sebagai paket aset; jangan masukkan ZIP aslinya ke repo). Dimuat per pendekar oleh `vkMuat` (dipanggil `isiMuat`). Isi: `vkSwing` (kombo), `vkTanah` (hentakan Singa, petir Cheetah), dash, `parry` (hindar sempurna), `vkAura` (Raja Undead).
 - v108 penyeimbang Beruang Es: `STAT.imbang[heroI]` = pengali [pukulan, jurus] (Beruang 1.1/1.15, lainnya 1) dan `KOKOH` (pukulan musuh saat kombo darat tidak memutus kombo; darah tetap berkurang, kebal sesaat tetap 60 tick).
   Uji pemain otomatis, v107 -> v108, bab 1-6 (144 laga): menang 86% -> 98%, waktu bos 83 -> 71 dtk; Raja Undead 1/24 -> 10/24 (pendekar lain 8-11, Pegasus 22). Damage 1.25/1.3 + kokoh terlalu kuat (tidak pernah kalah).
-  Belum dikerjakan: Singa terlalu kuat (usul pukulan x0,72), Kera (x1,1 / jurus x1,25), Cheetah (x1,1), efek kombo Naga paling tipis. Jurus Pegasus jangan diturunkan.
+- v109 penyeimbang Singa: pukulan x0,72 (`STAT.imbang`), duri tanah penutup kombo 2 -> 1 (`DURI`); jurus, darah, kecepatan, dan efek tetap. Satu ayunan palu 41 (dulu 56), pendekar lain 16-25.
+  Uji pemain otomatis v108 -> v109: damage/detik 1 bos 260 -> 174, kerumunan 796 -> 476, waktu bos bab 1-6 42 -> 50 dtk, menang 99% -> 96%, Raja Undead 9/24 -> 10/24.
+  Belum dikerjakan: Kera (usul pukulan x1,1 / jurus x1,25), Cheetah (pukulan x1,1), efek kombo Naga paling tipis. Jurus Pegasus jangan diturunkan.
