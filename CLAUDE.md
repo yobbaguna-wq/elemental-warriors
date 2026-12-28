@@ -175,4 +175,5 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v110 penyeimbang Kera (pukulan x1,1, jurus x1,25) dan Cheetah (pukulan x1,03, permintaan pengguna) lewat `STAT.imbang`.
   Uji pemain otomatis v109 -> v110: Kera damage/detik 1 bos 154 -> 173, jurus 1 bos 348 -> 433 dan 5 musuh 1408 -> 1676, waktu bos bab 1-6 72 -> 61 dtk, menang tetap 139/144, Raja Undead 9/24 -> 14/24.
   Cheetah damage/detik 146 -> 151, waktu bos 69 -> 68 dtk, menang 131 -> 133/144, Raja 7 -> 8/24.
-  Belum dikerjakan: efek kombo Naga paling tipis (buat video contoh dulu). Jurus Pegasus jangan diturunkan.
+- v111 jurus Naga ke BOS x1,3 (`STAT.jurusBos`), kerumunan tetap. Uji: jurus 1 bos 490 -> 644, waktu bos bab 1-6 65 -> 57 dtk, menang 123 -> 129/144, Raja 12 -> 9/24 (selisih kecil, bisa kebetulan). Jurus Pegasus jangan diturunkan.
+  Pukulan ke-3 Naga: contoh efek api di tanah DITOLAK pengguna, efek lama (panah datar `naga1`) dipertahankan; yang diminta diganti gerakan badannya supaya tidak menghunjam tanah.

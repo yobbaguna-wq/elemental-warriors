@@ -353,6 +353,7 @@ const STAT={
   proyektil:v=>1+v.DEX*.03,// kecepatan panah/kapak lempar (jangkauan tetap)
   cepat:v=>1+v.DEX*.03,  // kecepatan serangan darat (seluruh gerak pukulan)
   imbang:[[1,1],[1.1,1.15],[.72,1],[1,1],[1.1,1.25],[1.03,1]], // v108: pengali penyeimbang per pendekar [pukulan, jurus]
+  jurusBos:[1.3,1,1,1,1,1], // v111: pengali jurus khusus ke bos (Naga: INT tertinggi)
   hpMusuh:22             // darah musuh = darah lama × ini (satuan baru)
 };
 // v108: KOKOH[heroI] = pukulan musuh tidak memutus kombo darat (darah tetap berkurang). Ciri Beruang Es
@@ -360,7 +361,7 @@ const KOKOH=[0,1,0,0,0,0];
 const DURI=1; // v109: damage duri tanah penutup kombo Singa (dulu 2)
 const SV=()=>STAT.s[heroI]||STAT.s[0];
 const CRITA=.5;// aura menambah peluang kritikal +50%
-function damage(e,o){if(e.skr)return;const dir=o.dir||Math.sign(e.x-P.x)||P.face,isB=IB(e),bl=HSB>0&&!o.pk&&!ults.length&&P.st!=='sp'&&P.st!=='dash',crit=bl||R()<STAT.krit(SV())+(PW()?CRITA:0)+.1*pk('elang'),u0=o.dmg,J=o.j||P.st==='sp'||ults.length>0,base=J?STAT.jurus(SV())*STAT.imbang[heroI][1]:STAT.dmg(SV())*STAT.imbang[heroI][0];o=Object.assign({},o,{dmg:Math.ceil(o.dmg*base*(PW()?2:1)*(crit?1.5:1)*(1+.2*pk('murka'))*(bl?1.8+.4*pk('bayang'):1))});if(o.frz&&!isB)e.frz=o.frz;e.hp-=o.dmg;e.flash=7;if(bl)balas(e,dir);if(e.type==='tugu'){hitstop=Math.max(hitstop,2);shake(2,5);dmgText(e.x,e.y-e.h-10,o.dmg,crit?'crit':'#fff');wHit();P.en=Math.min(100,P.en+4);combo++;comboT=150;bongkah(e.x,1,.7);if(e.hp<=0){e.st='death';e.t=0;e.gone=1;hancur(e.x,1.3,'#b050ff');bongkah(e.x,16,1.5);sfx('boom');xs('retak');flash=6;flashC='#d8a0ff';dropHeal(e.x,2)}return}pkKena(e,o,J);
+function damage(e,o){if(e.skr)return;const dir=o.dir||Math.sign(e.x-P.x)||P.face,isB=IB(e),bl=HSB>0&&!o.pk&&!ults.length&&P.st!=='sp'&&P.st!=='dash',crit=bl||R()<STAT.krit(SV())+(PW()?CRITA:0)+.1*pk('elang'),u0=o.dmg,J=o.j||P.st==='sp'||ults.length>0,base=J?STAT.jurus(SV())*STAT.imbang[heroI][1]*(isB?STAT.jurusBos[heroI]:1):STAT.dmg(SV())*STAT.imbang[heroI][0];o=Object.assign({},o,{dmg:Math.ceil(o.dmg*base*(PW()?2:1)*(crit?1.5:1)*(1+.2*pk('murka'))*(bl?1.8+.4*pk('bayang'):1))});if(o.frz&&!isB)e.frz=o.frz;e.hp-=o.dmg;e.flash=7;if(bl)balas(e,dir);if(e.type==='tugu'){hitstop=Math.max(hitstop,2);shake(2,5);dmgText(e.x,e.y-e.h-10,o.dmg,crit?'crit':'#fff');wHit();P.en=Math.min(100,P.en+4);combo++;comboT=150;bongkah(e.x,1,.7);if(e.hp<=0){e.st='death';e.t=0;e.gone=1;hancur(e.x,1.3,'#b050ff');bongkah(e.x,16,1.5);sfx('boom');xs('retak');flash=6;flashC='#d8a0ff';dropHeal(e.x,2)}return}pkKena(e,o,J);
   if(isB){e.kvx=dir*(o.kb||2)*.12;e.sq=.07;e.sqv=0}else{e.st='hurt';e.t=0;e.kvx=dir*(o.kb||2);e.sq=o.launch?-.24:.22+Math.min(.1,(o.kb||2)*.012);e.sqv=0;if(o.launch){e.vy=-o.launch;e.air=true}}
   hitstop=Math.max(hitstop,Math.ceil((o.stop||3)*.6));shake(o.shake||1.6,6);const xk=HX[heroI]&&'fx_'+HX[heroI].k;if(xk&&META[xk]&&META[xk].sparkb)fx(crit?'sparkb':'spark',e.x-dir*e.w*.2,e.y-e.h*.55,dir,2,{at:xk});else fx('spark',e.x-dir*e.w*.2,e.y-e.h*.55,dir,2);
   if(P.st==='atk'&&P.step===3&&!isB&&slowT<=0){slowMo(7,2);camZoom(1.05,10,P.x,P.y-50)}combo++;comboT=150;P.en=Math.min(100,P.en+(o.en===undefined?6:o.en)*STAT.energi(SV())*(1+.3*pk('jiwa')));score+=5*(1+Math.floor(combo/10))*u0;dmgText(e.x,e.y-e.h-6,o.dmg,crit?'crit':combo>=10?'#9fe0ff':'#fff');if(crit){hitstop=Math.max(hitstop,3);shake(2.6,7);critSnd()}if(!BUF['x_'+WK[heroI]+'_kena1'])sfx(e.type==='zomb'?'zhit':'hit');wHit();
@@ -1895,7 +1896,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;const 
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 110';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 111';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset'&&k!=='ew-video').map(k=>caches.delete(k)))}
