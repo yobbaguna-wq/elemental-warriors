@@ -178,3 +178,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
 - v111 jurus Naga ke BOS x1,3 (`STAT.jurusBos`), kerumunan tetap. Uji: jurus 1 bos 490 -> 644, waktu bos bab 1-6 65 -> 57 dtk, menang 123 -> 129/144, Raja 12 -> 9/24 (selisih kecil, bisa kebetulan). Jurus Pegasus jangan diturunkan.
   Pukulan ke-3 Naga: contoh efek api di tanah DITOLAK pengguna, efek lama (panah datar `naga1`) dipertahankan; yang diminta diganti gerakan badannya supaya tidak menghunjam tanah.
 - v112 pukulan ke-3 Naga memakai `META.hero_n.atk3n` (lompat, tarik tombak, tusuk lurus di udara, mendarat), dipilih pengguna lewat video (pilihan B; A = terjangan melayang mirip dash). Waktu, damage, jangkauan, dan efek tetap. `atk3` lama masih ada di atlas dan dipakai siluet `FN2`.
+- v113 bar pendekar dari lembar HUD buatan pengguna (mentah di `sumber/hud/`, hasil potong `a/img/hud_N` 989x185): satu kanvas `#hpc` berisi latar celah, isi darah & jurus, bingkai, angka (`hdDraw`, blok "v113" di atas `fbTick`).
+  `HDG` = letak celah bar dalam piksel gambar asli; ganti gambar = ukur ulang. Logika lama (`fbSet/fbStep`: jejak kerusakan, partikel, getar) tetap dipakai, `fbDraw` kini hanya untuk bar bos. Nama pendekar tidak ditulis lagi (ada potret).
+  Bar bos digeser ke kanan (`body.land #boss`) supaya tidak menimpa bingkai. Ikon kekuatan Bertahan (`drawPK`) selalu di bawah bar: `pkY` dihitung dari ukuran nyata `.bars`.
+  Orb darah tetap bisa diambil saat darah DAN perisai penuh (hilang tanpa efek pulih); darah penuh tetapi perisai belum = tetap menambah perisai.
