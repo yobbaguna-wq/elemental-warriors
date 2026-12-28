@@ -172,4 +172,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Uji pemain otomatis, v107 -> v108, bab 1-6 (144 laga): menang 86% -> 98%, waktu bos 83 -> 71 dtk; Raja Undead 1/24 -> 10/24 (pendekar lain 8-11, Pegasus 22). Damage 1.25/1.3 + kokoh terlalu kuat (tidak pernah kalah).
 - v109 penyeimbang Singa: pukulan x0,72 (`STAT.imbang`), duri tanah penutup kombo 2 -> 1 (`DURI`); jurus, darah, kecepatan, dan efek tetap. Satu ayunan palu 41 (dulu 56), pendekar lain 16-25.
   Uji pemain otomatis v108 -> v109: damage/detik 1 bos 260 -> 174, kerumunan 796 -> 476, waktu bos bab 1-6 42 -> 50 dtk, menang 99% -> 96%, Raja Undead 9/24 -> 10/24.
-  Belum dikerjakan: Kera (usul pukulan x1,1 / jurus x1,25), Cheetah (pukulan x1,1), efek kombo Naga paling tipis. Jurus Pegasus jangan diturunkan.
+- v110 penyeimbang Kera (pukulan x1,1, jurus x1,25) dan Cheetah (pukulan x1,03, permintaan pengguna) lewat `STAT.imbang`.
+  Uji pemain otomatis v109 -> v110: Kera damage/detik 1 bos 154 -> 173, jurus 1 bos 348 -> 433 dan 5 musuh 1408 -> 1676, waktu bos bab 1-6 72 -> 61 dtk, menang tetap 139/144, Raja Undead 9/24 -> 14/24.
+  Cheetah damage/detik 146 -> 151, waktu bos 69 -> 68 dtk, menang 131 -> 133/144, Raja 7 -> 8/24.
+  Belum dikerjakan: efek kombo Naga paling tipis (buat video contoh dulu). Jurus Pegasus jangan diturunkan.
