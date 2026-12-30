@@ -207,3 +207,8 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Beban komputer uji: Jenderal kurang lebih sama dengan v116, Raja diam ±21 -> 28 ms, kombo tingkat akhir +2-4 ms. Kalau HP tersendat: kurangi `vk_aura` Raja dulu, lalu `kbHias`.
   Saat merekam video uji jangan isi `P.inv` terus-menerus: pendekar kebal digambar berkedip sehingga tampak putih.
   Berikutnya: 7 musuh biasa 32-bit (skel, zomb, dog, mage, monk, gen, arch), lalu 5 penjara (pj*); muat hanya musuh yang dipakai per bab supaya hemat memori.
+- v118 adegan TAHAN SERANG baru "Segel Langit" (disetujui pengguna lewat video), menggantikan lukisan `KPG` HANYA di halaman `['S','']` (lukisan tetap dipakai di percakapan `w7`).
+  `segelTick`: lama tahan `SGL`=200 tick, penutup menurut `SGF` (satu = segel menyatu, jatuh = tiang cahaya, turun, cap = mengunci di tanah, habis -> video ending). `drawSegel`: kamera mundur (`Z` 1 -> .74, latar tidak ikut mengecil),
+  sinar partikel per elemen LURUS menuju SATU titik `yT` = pusat cincin merah (cincin teratas, `Yr(0)`), digambar di belakang tokoh supaya wajah tidak tertutup. Permintaan pengguna: jangan garis-garis tipis, jangan melengkung, jangan tegak lurus, segel jauh di atas kepala Raja.
+  Gambar: `segel` (6 segel + Segel Langit, `SGI`) dan `segelfx` (partikel, `SFI`, dipakai `sfT`/`sfG`/`sfTiang`), dimuat saat adegan dimulai (`segelMuat`). Dibuat `tools/segel_v118/segel.py` & `partikel.py`.
+  Lisensi di `a/LISENSI-segel.md`: kredit "CELESTIAL JUDGMENT — Dotmoss" WAJIB tetap ada di SETTING. Partikel Kenney CC0. Beban komputer uji 20-24 ms/gambar; kalau HP tersendat kurangi `N`=34 (partikel per sinar).
