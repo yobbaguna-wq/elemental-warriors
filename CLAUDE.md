@@ -183,3 +183,8 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Bar bos digeser ke kanan (`body.land #boss`) supaya tidak menimpa bingkai. Ikon kekuatan Bertahan (`drawPK`) selalu di bawah bar: `pkY` dihitung dari ukuran nyata `.bars`.
   Orb darah tetap bisa diambil saat darah DAN perisai penuh (hilang tanpa efek pulih); darah penuh tetapi perisai belum = tetap menambah perisai.
 - v114 tulisan DASH tidak terpotong lagi: `.abxy{margin-bottom:9px}` (tombol meluber .09×`--kb` + tulisan 9px di bawahnya).
+- v115 gerak lari halus keenam pendekar (blok "v115" di atas `runF`), disetujui pengguna lewat video. `GH` hanya keadaan GAMBAR (diam, mulai, lari, rem, balik): `P.face`/`P.vx` tetap langsung mengikuti tombol, jadi jangan dipakai untuk logika serangan.
+  Bingkai lari maju menurut jarak saat kaki menapak (`GHK`, bingkai 3-6 & 12-15; `run2` = paruh kedua tiap tapakan), jadi kaki tidak meluncur. Cheetah memakai irama lama (`GHK` 0) karena sudah pas.
+  `GHL` = pengali kecepatan lari (Beruang x1,115, Singa x1,077) supaya langkah tidak terasa berat (keluhan pengguna: 0,8 dtk per putaran terlalu berat; sekarang ±0,63).
+  Gerak baru di atlas: `run2`, `mul`, `rem`, `put`, `mpn`, dan `amb` (hanya Beruang, golok pindah ke depan). Menggambar pendekar pakai `ghD()` (arah) dan `ghS()` (skala), bukan `P.face` langsung.
+  Atlas dirakit ulang oleh `tools/gerak_v115/panggang.py` dari atlas v114 + gambar pengguna (`J-`/`K-`/`L-` di `sumber/`); ayunan badan sudah menyatu di gambar, jadi JANGAN dijalankan dua kali di atas atlas v115.

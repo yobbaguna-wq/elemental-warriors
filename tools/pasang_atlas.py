@@ -39,6 +39,10 @@ def ganti(s, key, img, meta):
 hi = Image.open(f'/tmp/ew/hero_{K}.png'); hm = json.load(open(f'/tmp/ew/hero_{K}.json'))
 h = ganti(h, f'hero_{K}', hi, hm)
 
+# tanpa fxnew: hanya atlas pendekar yang diganti (v115)
+if not os.path.exists(f'/tmp/ew/fxnew_{K}.png'):
+    open('index.html', 'w').write(h); sys.exit()
+
 # efek: gabung lama + baru
 fk = f'fx_{K}'
 if f'"{fk}":"a/img/' in h:
