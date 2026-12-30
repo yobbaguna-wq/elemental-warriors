@@ -38,7 +38,7 @@ Panjang terhadap tinggi badan (perkiraan): tombak 1,1 · tongkat 0,9 · kapak 0,
 Di setiap prompt gambar, lampirkan lembar senjatanya dan akhiri dengan: "The weapon must match the attached weapon reference sheet exactly: same shape, parts, colors and proportions. Do not redesign it. Its full length is N times the character's height."
 Prompt kapak pernah ditolak ChatGPT; yang lolos menyebutnya "fictional prop / 2D item illustration for a fantasy cartoon video game", tampak depan saja.
 
-Hasil periksa sprite game v120 (31 Des): bentuk senjata sudah cocok. Selisih: kapak Cheetah berbilah hampir sama besar di `atk1` 0-1, `atk2` 0, `atk3` 0-5, `plunge` 2-3; tongkat Kera sulurnya lebih rapat dan daunnya bergerombol. Belum diperbaiki (wajib lewat video contoh dulu).
+Hasil periksa sprite game (31 Des): bentuk senjata cocok dengan pakem. Kapak Cheetah di bingkai serangan dan kapak lempar sudah diperbaiki di v121. Selisih yang sengaja dibiarkan: tongkat Kera sulurnya lebih rapat dan daunnya bergerombol.
 
 ## Lembar per tokoh (diubah 18 Des sore: 18 lembar)
 
