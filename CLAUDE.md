@@ -195,4 +195,15 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Atlas `jx` = salinan `fx_0` yang dihitamkan, dibuat `jenAtlas()` saat pertama dipakai (dipanggil dari `efx`). Jangkauan ayunan Jenderal 120 -> 165 (permintaan pengguna). Efek `vks` dengan `blk` digambar di belakang petarung oleh `vkAura`.
   Raja (`raja`): jurus Gerhana Arwah (`GRH`, waktu `GRT`, `grhMulai/grhUpd/grhLatar/grhLubang`), mulai fase 2, jeda 15 dtk (fase 3: 11 dtk). Tidak pernah bersamaan dengan `ombak`/`hujanEl`. Hanya boleh ada SATU lubang hitam di layar (keluhan pengguna). Kamera ditahan di antara pendekar dan lubang selama jurus.
   Uji pemain otomatis: Raja dengan jurus 33/36 menang (63 dtk), tanpa jurus 33/36 (56 dtk). Jenderal v115 30/30 (33 dtk) -> 29/30 (35 dtk).
-  Berikutnya: sprite Jenderal & Raja 32-bit dari gambar pengguna (4 pose x 3 lembar per bos), lalu musuh biasa.
+- v117 (semua disetujui pengguna lewat video): kedua bos 32-bit, efek keliling bos, siluet penutup, kombo.
+  Atlas `boss`/`raja` kini 2x (`hd:2`) dari 12 pose per bos (`sumber/bos-jenderal`, `sumber/bos-raja`), dirakit `tools/bos_v117/potong.py` lalu `rakit.py` (napas, condong, ayunan kain lewat pelengkungan gambar; hasil di /tmp/ew, dipasang sebagai WebP kualitas 93).
+  Jalan 8 gambar mengikuti jarak (`bosLangkah`). Raja punya gerak `cast` (dipakai Gerhana Arwah). Atlas bos TIDAK disalin utuh jadi putih/gelap (boros memori): kilat putih, es, dan bayangan cerita lewat `drawFT`. Peluru tengkorak = gambar `tkr`.
+  Cakaran Raja = `rajaCakar` (`vk_cakar`, buatan sendiri `cakar.py`). Efek keliling badan = `bosLingkar(e,dep)` (0 belakang, 1 depan): api hitam bertepi biru di kaki Jenderal sampai lutut (`vk_jenkaki`) dan sulur melilit Raja (`vk_rajalilit`);
+  `vk_jenapi` (semburan serangan) kini api, bukan sulur. Bentuk api diadaptasi dari "Shadow flames" pixelfx (MIT), dibuat `apisulur.py`. Hitam harus dominan, biru hanya tepi luar.
+  Siluet penutup (`drawFin`): Beruang lompat-tebas ke bawah dua kali berlawanan arah (total 140 tick), silang & luka Naga ditipiskan, retakan Singa 12 utama + cabang + sambungan yang menjalar.
+  PERMINTAAN PENGGUNA: bekas serangan tidak boleh keluar dari siluet musuh -> semua lewat `topeng(isi,bentuk)`; berlaku juga untuk `drawRobek`. Efek bekas baru di `drawFin` wajib dibungkus `sil(()=>{...})`. `ctx` kini `let` karena `topeng` menukarnya sementara.
+  Kombo "Arwah Bangun" (`KB`, `kbKena/kbHabis/kbTick/drawKB`), menggantikan tulisan `#combo`: lingkaran kuas = sisa waktu, arwah hewan pendekar terbangun bertahap di 2/5/10/20/35/50 hit (`KBL`,`KBN`), hiasan per elemen (`kbHias`), cap merah di akhir, angka terbelah kalau kena serang, rekor di `ew_kombo`.
+  Versi universal "Enam Elemen" sudah dibuat lalu DITOLAK pengguna (`tools/bos_v117/kombo_universal.py`). Hanya gambar & bunyi: damage, skor, aturan kombo tetap.
+  Beban komputer uji: Jenderal kurang lebih sama dengan v116, Raja diam ±21 -> 28 ms, kombo tingkat akhir +2-4 ms. Kalau HP tersendat: kurangi `vk_aura` Raja dulu, lalu `kbHias`.
+  Saat merekam video uji jangan isi `P.inv` terus-menerus: pendekar kebal digambar berkedip sehingga tampak putih.
+  Berikutnya: 7 musuh biasa 32-bit (skel, zomb, dog, mage, monk, gen, arch), lalu 5 penjara (pj*); muat hanya musuh yang dipakai per bab supaya hemat memori.
