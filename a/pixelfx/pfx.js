@@ -9,4 +9,6 @@ import * as espike from "./fx/nature/earth-spike.js";
 import * as tornado from "./fx/nature/tornado.js";
 import * as thorns from "./fx/nature/thorns.js";
 import * as strike from "./fx/lightning/lightning-strike.js";
-window.PFX = { createFrame, clearFrame, createFx, composite, big, dark, pillar, icespk, espike, tornado, thorns, strike };
+import * as hands from "./fx/shadow/grasping-hands.js";
+import * as sigil from "./fx/shadow/hex-sigil.js";
+window.PFX = { createFrame, clearFrame, createFx, composite, big, dark, pillar, icespk, espike, tornado, thorns, strike, hands, sigil };

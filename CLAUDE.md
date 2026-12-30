@@ -188,3 +188,11 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   `GHL` = pengali kecepatan lari (Beruang x1,115, Singa x1,077) supaya langkah tidak terasa berat (keluhan pengguna: 0,8 dtk per putaran terlalu berat; sekarang ±0,63).
   Gerak baru di atlas: `run2`, `mul`, `rem`, `put`, `mpn`, dan `amb` (hanya Beruang, golok pindah ke depan). Menggambar pendekar pakai `ghD()` (arah) dan `ghS()` (skala), bukan `P.face` langsung.
   Atlas dirakit ulang oleh `tools/gerak_v115/panggang.py` dari atlas v114 + gambar pengguna (`J-`/`K-`/`L-` di `sumber/`); ayunan badan sudah menyatu di gambar, jadi JANGAN dijalankan dua kali di atas atlas v115.
+- v116 (disetujui pengguna lewat video): terbang, aura, dan dua bos.
+  Terbang: gerak `lyg` (0-1 naik, 2-3 melayang, 4-5 turun) dan `dtb` (dash) di atlas `hero_*`, dari `sumber/*/M-terbang.png`; dirakit `tools/gerak_v115/pasangterbang.py`. Hanya gambar: tinggi lompat, jarak dash, dan damage tetap. `jump`/`dash` lama masih dipakai `atk3n`, `FN2`, jongkok awal, dan mendarat.
+  Aura: `AUS[heroI]` menyamakan tinggi gambar aura (Singa/Pegasus/Kera/Cheetah dulu hanya setinggi dada).
+  Jenderal (`boss`): efek hitam bertepi api biru, warnanya diambil dari api mata/bahunya (rona 205; JANGAN mirip air Beruang, rona 187). `jenAyun` (3 macam bergantian), `jenHantam`, `jenApi`; gambar `vk_jen1/jen2/jen3/jenx/jenapi` dari paket Katana + lidah api buatan (`tools/efek_v116/biru.py`), dimuat hanya di Bab 1 & Bertahan.
+  Atlas `jx` = salinan `fx_0` yang dihitamkan, dibuat `jenAtlas()` saat pertama dipakai (dipanggil dari `efx`). Jangkauan ayunan Jenderal 120 -> 165 (permintaan pengguna). Efek `vks` dengan `blk` digambar di belakang petarung oleh `vkAura`.
+  Raja (`raja`): jurus Gerhana Arwah (`GRH`, waktu `GRT`, `grhMulai/grhUpd/grhLatar/grhLubang`), mulai fase 2, jeda 15 dtk (fase 3: 11 dtk). Tidak pernah bersamaan dengan `ombak`/`hujanEl`. Hanya boleh ada SATU lubang hitam di layar (keluhan pengguna). Kamera ditahan di antara pendekar dan lubang selama jurus.
+  Uji pemain otomatis: Raja dengan jurus 33/36 menang (63 dtk), tanpa jurus 33/36 (56 dtk). Jenderal v115 30/30 (33 dtk) -> 29/30 (35 dtk).
+  Berikutnya: sprite Jenderal & Raja 32-bit dari gambar pengguna (4 pose x 3 lembar per bos), lalu musuh biasa.
