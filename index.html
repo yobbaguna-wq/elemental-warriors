@@ -395,7 +395,7 @@ function bones(e){const C=DBC[e.type]||DBC.skel,ks=['bone','bone2','rib'],pc=ene
     for(let i=0;i<6;i++)debris.push({img:boneSpr(kk[i],C),x:e.x+(R()-.5)*e.w*.6,y:GY-6-R()*e.h*.4,vx:(R()-.5)*6+e.kvx*.4,vy:-(2+R()*5),rot:R()*6,spin:(R()-.5)*.5,life:80+R()*30|0,sc:2.4+R()*.4})}
   for(let i=0;i<8;i++)dust.push({x:e.x+(R()-.5)*40,y:GY-3,vx:(R()-.5)*2.6,vy:-R()*.8,r:4+R()*5,life:30,max:30})}
 function drawDebris(){for(const b of debris){const im=b.img,w=im.width*b.sc,h=im.height*b.sc;ctx.save();ctx.globalAlpha=Math.min(1,b.life/20);ctx.translate(Math.round(b.x-camX),Math.round(b.y-h*.4));ctx.rotate(b.rot);if(b.fl===-1)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}}
-function drawDust(){for(const d of dust){ctx.globalAlpha=Math.max(0,d.life/d.max)*.42;ctx.fillStyle=d.c||'#d8cdb8';ctx.beginPath();ctx.arc(d.x-camX,d.y,d.r,0,7);ctx.fill()}ctx.globalAlpha=1}
+function drawDust(){for(const d of dust){if(d.p){const w=d.r*3.6;ctx.globalAlpha=Math.min(1,d.life/d.max*1.5)*.92;ctx.drawImage(awan(),snap(d.x-camX-w/2),snap(d.y-w*.6),w,w*.67);continue}ctx.globalAlpha=Math.max(0,d.life/d.max)*.42;ctx.fillStyle=d.c||'#d8cdb8';ctx.beginPath();ctx.arc(d.x-camX,d.y,d.r,0,7);ctx.fill()}ctx.globalAlpha=1}
 function dustAt(x,n,dir,sp){for(let i=0;i<n;i++)dust.push({x:x+(R()-.5)*8,y:GY-2-R()*3,vx:dir*(.4+R()*sp)+(dir?0:(R()-.5)*2.4),vy:-(.15+R()*.5),r:2.5+R()*2.5,life:20+R()*12|0,max:30})}
 function dropHeal(x,n){for(let i=0;i<n;i++)heals.push({x:x+(i-(n-1)/2)*34,t:0,life:520})}
 // musuh biasa kalah: tahan frame terluka sebentar (kilat putih + hit-stop), lalu pecah jadi kepingan. Tanpa ambruk/ledakan.
@@ -998,7 +998,7 @@ function land(){const st=P.st;{const n=st==='plunge'?10:Math.min(8,2+Math.max(0,
     area(P.x-120,P.x+120,GY-90,GY+4,{dmg:3,kb:5,launch:6,stop:6,shake:5,once:true,dir:0},'sl'+(++uid));landExtra()}
   else if(st==='dash'&&heroI===4&&!P.dashAir&&P.t>4){const f=P.face,sc=PW()?1.3:1;P.st='landj';P.t=0;P.vx=f*1.5;sfx('boom');wHit();shake(5,12);hitstop=Math.max(hitstop,4);fx('ring',P.x+f*30,P.y-40,f,2,{sc:1.3*sc});fx('spikes',P.x+f*40,GY+2,f,3,{sc});
     area(P.x-70,P.x+f*130*sc,GY-100,GY+4,{dmg:3,kb:6,launch:6,stop:5,shake:4,dir:f,once:true,en:6},'dv'+(++uid))}
-  else{if(st==='air'||st==='jump'){P.st='landj';P.t=0}fx('puff',P.x,GY+1,P.face,3);sfx('land')}}
+  else{if(st==='air'||st==='jump'){P.st='landj';P.t=0;ljDarat()}if(LJ.on){debuFx();fx('puff',P.x,GY+1,P.face,3,{at:'fx_debu'})}else fx('puff',P.x,GY+1,P.face,3);sfx('land')}}
 
 /* ---------- musuh ---------- */
 const ET={skel:{w:34,h:92,hp:4,sp:.85,range:58,fd:6,hitF:2,dmg:8,cd:80},
@@ -1044,6 +1044,25 @@ function updEnemies(){for(const e of enemies){if(e.type==='tugu'){if(e.flash>0)e
   if(e.st==='death'&&e.t>nFrames(e.type,'death')*(IB(e)?8:6)+45)e.gone=true}
  enemies=enemies.filter(e=>!e.gone)}
 
+/* ---------- v119: lompat & mendarat berbobot ----------
+   Hanya gambar: lompatan (P.y) mulai seketika, tapi GAMBAR pendekar menapak & jongkok dulu LJA tick lalu mengejar posisi asli LJK tick, jadi tombol tidak terasa telat.
+   Mendarat: awan debu ke dua sisi dan cincin warna elemen di tanah. Memanjang & gepeng TIDAK ditambah (sudah ada sejak sebelumnya, permintaan pengguna). Permintaan pengguna: TANPA bayangan ganda (ghost) dan TANPA getar kamera. */
+const LJ={on:1},LJA=4,LJK=5,LJB=[1,1.15,1.3,.8,.95,.85];  // LJB = bobot per pendekar
+let cinc=[],AWN=null;
+// gumpalan debu piksel (dibuat sekali): benjolan terang, bawahnya teduh, tepi agak gelap
+function awan(){if(AWN)return AWN;const c=document.createElement('canvas');c.width=30;c.height=20;const g=c.getContext('2d'),B=[[8,13,6],[15,9,8],[22,13,6],[15,14,6]],D=(m,x,y,q)=>{g.fillStyle=m;for(let j=0;j<20;j++)for(let i=0;i<30;i++)if(B.some(b=>(i-b[0]-x)**2+(j-b[1]-y)**2<(b[2]+q)**2)&&j<18)g.fillRect(i,j,1,1)};
+  D('#a8967c',0,0,.4);D('#d6c8ae',0,-1,-.6);D('#f6eedc',-1,-3,-2.4);return AWN=c}
+const ljT=()=>LJ.on&&P.st==='jump'&&P.lj!==undefined&&time-P.lj<LJA+LJK?time-P.lj:-1;
+const ljNaik=()=>{const t=ljT();if(t<0)return 0;const k=t<LJA?1:1-(t-LJA+1)/(LJK+1);return (GY-P.y)*k*k};
+function ljDebu(n,v,r){for(const d of[-1,1])for(let i=0;i<n;i++)dust.push({x:P.x+d*(20+i*9),y:GY-3-R()*2,vx:d*(v*(.55+i*.3)+R()*.4),vy:-(.25+R()*.45),r:r*(1-i*.16)+R(),life:24+i*4,max:30,p:1,f:d})}
+function ljTick(){const t=ljT();if(t>=0){if(t<LJA)P.sq=P.sqv=0;else if(t===LJA){P.sq=-.22;P.sqv=0;ljDebu(2,1.1,3)}}  // memanjang tetap milik v117 (-.22), hanya menunggu jongkok selesai
+  for(const c of cinc)c.t++;cinc=cinc.filter(c=>c.t<c.n)}
+// salinan kepulan mendarat dengan tiga warna debu yang sama dengan awan samping
+function debuFx(){if(META.fx_debu)return;const F=RC0.puff||META.fx.puff,c=document.createElement('canvas');let X=0,H=0;const P2=F.map(f=>{const q=[X,0,f[2],f[3],f[4],f[5]];X+=f[2]+2;H=Math.max(H,f[3]);return q});c.width=X;c.height=H;const g=c.getContext('2d');F.forEach((f,i)=>g.drawImage(IM[f[6]||'fx'],f[0],f[1],f[2],f[3],P2[i][0],0,f[2],f[3]));
+  const D=g.getImageData(0,0,X,H),d=D.data,W=[[168,150,124],[214,200,174],[246,238,220]];for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const v=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255,a=d[i+3]*Math.min(1,v*2.2),u=W[v>.72?2:v>.45?1:0];d[i]=u[0];d[i+1]=u[1];d[i+2]=u[2];d[i+3]=a*.95}g.putImageData(D,0,0);IM.fx_debu=c;META.fx_debu={puff:P2}}
+function ljDarat(){const b=LJB[heroI],k=Math.min(1,Math.max(0,P.lvy||0)/8);if(!LJ.on||k<.45)return;ljDebu(3,2.9*k*Math.sqrt(b),5.4*Math.sqrt(b));cinc.push({x:P.x,t:0,n:20,r:88*Math.sqrt(b)*k,c:CH[heroI].c})}
+function drawCinc(){for(const c of cinc){const u=c.t/c.n,o=1-(1-u)*(1-u)*(1-u),r=14+(c.r-14)*o,a=1-u;ctx.save();ctx.translate(c.x-camX,GY+1);ctx.scale(1,.2);ctx.globalAlpha=Math.min(1,a*1.3)*.7;ctx.strokeStyle=c.c;ctx.lineWidth=12*a+3;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();ctx.globalAlpha=Math.min(1,a*1.3);ctx.strokeStyle='#fffbe6';ctx.lineWidth=5*a+1.5;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();ctx.restore()}}
+
 /* ---------- update pemain ---------- */
 function updP(){if(P.dashCd>0)P.dashCd--;if(P.inv>0)P.inv--;if(P.comboWin>0&&P.st!=='atk')P.comboWin--;P.t++;P.animT++;
   const move=(K.left?-1:0)+(K.right?1:0),st=P.st,busy=st==='plunge'||st==='sp'||st==='land'||st==='hurt';
@@ -1051,7 +1070,7 @@ function updP(){if(P.dashCd>0)P.dashCd--;if(P.inv>0)P.inv--;if(P.comboWin>0&&P.s
    if(pressed('atk')){if(st==='atk'||st==='air')P.buffer=true;else startAttack()}
    if(pressed('dash')&&P.dashCd<=0)startDash(move||P.face);
    if(pressed('sp')){if(P.en>=100)startSpecial();else toast('Jurus belum penuh — terus sabet musuh',1500)}
-   if(pressed('jump')&&P.ground&&P.st!=='sp'){P.vy=-8.6;P.ground=false;P.st='jump';P.t=0;P.sq=-.22;P.sqv=0;sfx('jump')}}
+   if(pressed('jump')&&P.ground&&P.st!=='sp'){P.vy=-8.6;P.ground=false;P.st='jump';P.t=0;P.lj=time;P.sq=-.22;P.sqv=0;sfx('jump')}}
   if(!K.jump&&P.vy<-3&&P.st==='jump')P.vy+=.45;
   switch(P.st){
    case'atk':{const a=ATK[P.step],dur=seqDur(a.d),strike=seqStart(a.d,a.hitF);P.af+=STAT.cepat(SV())-1;if(P.af>=1){P.af-=1;P.t++}// DEX: sesekali lompat 1 frame
@@ -1072,7 +1091,7 @@ function updP(){if(P.dashCd>0)P.dashCd--;if(P.inv>0)P.inv--;if(P.comboWin>0&&P.s
      if(move&&pf!==move&&Math.abs(pv)>1.2)dustAt(P.x+move*8,5,move,1.4);else if(!move&&Math.abs(pv)>1.6&&P.t%3===0)dustAt(P.x+Math.sign(pv)*6,2,Math.sign(pv),.8);else if(P.st==='run'&&P.animT%9===0)dustAt(P.x-P.face*12,1,-P.face,.5)}}}
   P.vy+=.45;const maxV=P.st==='plunge'?13:10;if(P.vy>maxV)P.vy=maxV;
   P.x+=P.vx;P.y+=P.vy;
-  {const air=!P.ground&&P.st!=='plunge'&&P.st!=='sp',tg=P.st==='dash'&&!P.dashAir?.1:air?-Math.min(.13,Math.abs(P.vy)*.014):0;sqSpring(P,tg,.32,.62)}
+  {const air=!P.ground&&P.st!=='plunge'&&P.st!=='sp',tg=P.st==='dash'&&!P.dashAir?.1:air?-Math.min(.13,Math.abs(P.vy)*.014):0;sqSpring(P,tg,.32,.62)}ljTick();
   if(P.y>=GY){P.lvy=P.vy;P.y=GY;P.vy=0;if(!P.ground){P.ground=true;P.airHits=0;land()}}else P.ground=false;
   if((P.st==='atk'&&!axeOut()&&(P.step===3||PW()))||P.st==='plunge'||(PW()&&P.st==='run'&&time%4===0))if(time%2===0)trail.push({anim:P.st==='plunge'?'plunge':P.st==='run'?'run':ATK[P.step].anim,i:P.st==='plunge'?1:P.st==='run'?runF():seqIdx(ATK[P.step].d,P.t),x:P.x,y:P.y,face:P.face,life:9});
   ghUpd(move);
@@ -1104,7 +1123,7 @@ let lastRunF=-1;function stepCheck(){if(P.st==='run'&&P.ground){let f=runF();if(
 function heroFrame(){const st=P.st;if(P.dieAt&&META.hero.lose)return['lose',Math.min(2,(performance.now()-P.dieAt)/150|0)];
   if(ghOn())return ghF();
   switch(st){case'idle':return['idle',META.hero.hd?idleF():Math.floor(P.animT/8)%6];case'run':return['run',runF()];
-   case'jump':if(META.hero.lyg)return['lyg',(P.vy<-2.5?0:P.vy<2.2?2:4)+((P.t>>3)&1)];return['jump',P.vy<-5?1:P.vy<-1.5?2:P.vy<1.5?3:4];case'landj':return['jump',5];case'air':return['air',heroI===3?(P.t<4?0:P.t<14?4:5):Math.min(5,Math.floor(P.t/3))];
+   case'jump':{const j=ljT();if(j>=0&&j<LJA)return['jump',0]}if(META.hero.lyg)return['lyg',(P.vy<-2.5?0:P.vy<2.2?2:4)+((P.t>>3)&1)];return['jump',P.vy<-5?1:P.vy<-1.5?2:P.vy<1.5?3:4];case'landj':return['jump',5];case'air':return['air',heroI===3?(P.t<4?0:P.t<14?4:5):Math.min(5,Math.floor(P.t/3))];
    case'atk':{if(heroI===5&&axeOut())return['noaxe',0];const a=ATK[P.step];return[a.anim,seqIdx(a.d,P.t)]}
    case'plunge':return['plunge',P.t<7?0:1];case'land':return['plunge',2+Math.min(2,Math.floor(P.t/6))];case'dash':return dashPose();
    case'hurt':return P.kd?['down',seqIdx(SEQ.down,P.t)]:['hurt',seqIdx(SEQ.hurt,P.t)];
@@ -1274,7 +1293,7 @@ function drawHero(){ctx.fillStyle='rgba(10,0,30,.4)';const sw=Math.max(8,22-(GY-
 function chHero(){const k='tp'+scK()+heroI,t=WH[k]||(WH[k]=tinted(IM.hero,CHA[scK()][4])),[a,i]=heroFrame();chTepi(()=>{for(const[x,y]of[[-1.4,-1.2],[1.2,-1.4]])drawF(t,'hero',a,i,P.x-camX+x,P.y+y,ghD(),1,.5,mulSc(ghS(),P.sq))})}
 const RSC=[[1,1],[1,1],[1,1],[1,1],[1,1],[1,1]];
 function drawBreath(x,y){const[fx,fy,w,h,ax,ay]=frame('hero','idle',0),k=(1-Math.cos(P.animT*Math.PI/48))/2,u=Math.round(k*3)/2,c1=Math.round(h*.3),c2=Math.round(h*.52),d=[[0,c1,u],[c1,c2-c1,u>.5?u-.5:u],[c2,h-c2,0]];const ss=sqS(P.sq||0);ctx.save();ctx.translate(snap(x),snap(y));ctx.scale(P.face*ss[0],ss[1]);for(let q=2;q>=0;q--){const[s,n,o]=d[q],e=q<2?2:0;ctx.drawImage(IM.hero,fx,fy+s,w,n+e,-ax,s-ay-o,w,n+e)}ctx.restore()}
-function drawFx(){ctx.globalCompositeOperation='lighter';for(const f of fxs){const x=f.follow?P.x+(f.name==='heal'?0:P.face*f.ox):f.x,y=f.follow?P.y+f.oy:f.y,face=f.follow?P.face:f.face;if(f.at==='fx_s'||f.at==='fx_k'||f.at==='fx_a'||f.at&&f.at[0]==='j')ctx.globalCompositeOperation='source-over';drawF(IM[f.at||'fx'],f.at||'fx',f.name,Math.floor(f.t/f.fd),x-camX,y,face,1,undefined,f.sc);ctx.globalCompositeOperation='lighter'}
+function drawFx(){ctx.globalCompositeOperation='lighter';for(const f of fxs){const x=f.follow?P.x+(f.name==='heal'?0:P.face*f.ox):f.x,y=f.follow?P.y+f.oy:f.y,face=f.follow?P.face:f.face;if(f.at==='fx_debu'||f.at==='fx_s'||f.at==='fx_k'||f.at==='fx_a'||f.at&&f.at[0]==='j')ctx.globalCompositeOperation='source-over';drawF(IM[f.at||'fx'],f.at||'fx',f.name,Math.floor(f.t/f.fd),x-camX,y,face,1,undefined,f.sc);ctx.globalCompositeOperation='lighter'}
   drawWaves();ctx.globalCompositeOperation='source-over';drawBossFx();drawShots();drawUlt()}
 function drawMotes(){if(SCN){drawWeather();return}for(const m of motes){const a=.5+Math.sin(m.ph)*.4;ctx.globalAlpha=a;ctx.fillStyle=m.s>1?'#ffcf7a':'#ffb060';ctx.fillRect(Math.round(m.x),Math.round(m.y),m.s,m.s)}ctx.globalAlpha=1}
 /* v82: cahaya 2D. Semua di kanvas biasa tanpa ctx.filter (Safari tidak mendukung): blur = kecilkan lalu besarkan. */
@@ -1309,11 +1328,12 @@ function wgLatar(){const wm=WG.m*(WGM[scK()]||1);ctx.save();if(!WGA[scK()]){wgIs
 function wgAkhir(){const wm=WG.m*(WGM[scK()]||1);ctx.save();if(WGA[scK()])wgIsi('saturation',.28*WG.k,'#808080');
   if(WG.k){const p=.55+.45*Math.sin(WG.q*.09),g=ctx.createRadialGradient(VW/2,VH*.55,VH*.55,VW/2,VH*.55,VW*.62);g.addColorStop(0,'rgba(150,0,10,0)');g.addColorStop(1,'rgba(150,0,10,.75)');wgIsi('source-over',WG.k*(.35+.4*p),g)}
   if(WG.m){const g=ctx.createRadialGradient(VW*.86,VH*.3,4,VW*.86,VH*.3,VW*.5);g.addColorStop(0,'rgba(255,190,90,.55)');g.addColorStop(.4,'rgba(255,140,50,.2)');g.addColorStop(1,'rgba(255,120,40,0)');wgIsi('screen',.85*wm,g);wgIsi('soft-light',.2*wm,'#ffb050')}ctx.restore()}
-function render(){if(!loaded)return;if(state==='peta'){drawPeta();return}if(FIN&&state==='play'){drawFin();fbTick();return}hidupKerja();ctx.save();if(shakeT>0)ctx.translate(Math.round((R()-.5)*shakeM*2),Math.round((R()-.5)*shakeM*2));
+function render(){const n=state==='play'&&!FIN?ljNaik():0;if(!n)return render0();const y=P.y;P.y=y+n;try{render0()}finally{P.y=y}}
+function render0(){if(!loaded)return;if(state==='peta'){drawPeta();return}if(FIN&&state==='play'){drawFin();fbTick();return}hidupKerja();ctx.save();if(shakeT>0)ctx.translate(Math.round((R()-.5)*shakeM*2),Math.round((R()-.5)*shakeM*2));
   if(zoomK>1.002&&(state==='play'||state==='over'||state==='pause')){const fx_=clamp(zoomX-camX,VW*.2,VW*.8),fy_=clamp(zoomY,VH*.3,GY);ctx.translate(fx_,fy_);ctx.scale(zoomK,zoomK);ctx.translate(-fx_,-fy_)}
   for(const[k,f,yb,top]of SCN?SCN.L:LAY){if(k==='gate')drawBack2();if(SCN&&k==='ground'){const g=ctx.createLinearGradient(0,GY-150,0,GY);g.addColorStop(0,'rgba('+SCN.lz+',0)');g.addColorStop(1,'rgba('+SCN.lz+',.3)');ctx.fillStyle=g;ctx.fillRect(0,GY-150,VW,152)}drawLayer(k,f,yb,top)}
   wgHit();const wgA=chOn();if(chOn())chKabut();if(wgA)wgLatar();drawMotes();drawHsB();drawDtB();drawRetak();drawFaseB();drawMsB();grhLatar();vkAura();
-  if(state==='play'||state==='over'){const ds=enemies.filter(e=>e.st==='death'),al=enemies.filter(e=>e.st!=='death');for(const e of ds)drawEnemy(e);for(const e of al)if(IB(e))drawEnemy(e);for(const e of al)if(!IB(e))drawEnemy(e);drawSkr();drawRj();drawBB();drawDebris();drawDust();grhLubang();drawBoom();ctx.globalCompositeOperation='lighter';drawBears();ctx.globalCompositeOperation='source-over';if(!FK){drawOrb();drawHeals()}drawAura();drawUltBack();if(chOn())chHero();drawHero();drawAuraFront();drawPulih();vkDraw();drawFx();drawMsF();drawHsF();drawCharge()}
+  if(state==='play'||state==='over'){const ds=enemies.filter(e=>e.st==='death'),al=enemies.filter(e=>e.st!=='death');for(const e of ds)drawEnemy(e);for(const e of al)if(IB(e))drawEnemy(e);for(const e of al)if(!IB(e))drawEnemy(e);drawSkr();drawRj();drawBB();drawDebris();drawCinc();drawDust();grhLubang();drawBoom();ctx.globalCompositeOperation='lighter';drawBears();ctx.globalCompositeOperation='source-over';if(!FK){drawOrb();drawHeals()}drawAura();drawUltBack();if(chOn())chHero();drawHero();drawAuraFront();drawPulih();vkDraw();drawFx();drawMsF();drawHsF();drawCharge()}
   if(chOn())chPantul();
   if(BBF.f<.97){const sm=semakSalin();ctx.globalAlpha=(1-BBF.f)*(1-.9*dtK());drawLayer('fg',1.25,0,true);semakTempel(sm);drawBranch();ctx.globalAlpha=1} // v92: tanaman depan memudar selama adegan bebas
   ctx.font='bold 10px Cinzel,monospace';ctx.textAlign='center';for(const t of texts){ctx.globalAlpha=Math.min(1,t.life/10);if(IM.dnum&&typeof t.n==='number'){drawNum(t);continue}ctx.fillStyle='#000';ctx.fillText(t.n,Math.round(t.x-camX)+1,Math.round(t.y)+1);ctx.fillStyle=t.col;ctx.fillText(t.n,Math.round(t.x-camX),Math.round(t.y))}ctx.globalAlpha=1;
@@ -2144,7 +2164,7 @@ function loop(now){requestAnimationFrame(loop);const dt=now-last;last=now;const 
   renderAt(acc/TICK);crtGlow();if(state==='menu')drawLogo()}
 requestAnimationFrame(loop);
 // label versi di menu, untuk mengecek apakah HP sudah memuat versi terbaru
-{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 118';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
+{const v=document.createElement('div');v.id='verLbl';v.textContent='versi 119';v.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font:bold 13px Cinzel,monospace;color:#fff;background:rgba(10,8,30,.75);border:1px solid #6a58b8;padding:3px 8px;pointer-events:none;z-index:2';$('menu').appendChild(v)}
 // tombol perbarui: hapus cache halaman (aset tetap), lepas service worker, muat ulang
 $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...';b.disabled=true;
   try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ew-aset'&&k!=='ew-video').map(k=>caches.delete(k)))}
@@ -2153,7 +2173,7 @@ $('updBtn').onclick=async()=>{const b=$('updBtn');b.textContent='MEMPERBARUI...'
 // tombol keluar: tutup aplikasi bila diizinkan; kalau tidak, beri petunjuk
 $('quitBtn').onclick=()=>{try{auraSnd(false);bgm(false)}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   try{window.close()}catch(e){}setTimeout(()=>{const b=$('quitBtn');b.textContent='TEKAN KEMBALI / BERANDA HP';setTimeout(()=>b.textContent='KELUAR',3500)},300)};
-if(/uji/.test(location.hash))window.__g={KB,hurtP,get combo(){return combo},set combo(v){combo=v},set comboT(v){comboT=v},get GRH(){return GRH},set grhCd(v){grhCd=v},get vks(){return vks},get VI(){return VI},WG,render,startGo,bersih(){enemies=[]},get DT(){return DT},get FIN(){return FIN},bertahan(){selI=selI|0;modeI=1;modeGo()},mulai(i,c){modeI=i;chapPick=c||0;if(i===0){mode='adv';PROG.pro=1;startGame(1)}else modeGo()},get HS(){return HS},get HSB(){return HSB},get FS(){return FS},get KK(){return KK},get MS(){return MS},PK,get pkA(){return PK},setPK(k,v){PK[k]=v},kkMulai,kkPilih,get boss(){return boss},serSisa,serJauh,get marksN(){return marks},get GLB(){return GLB},setBreak(v){wvBreak=v},get cutOk(){return !!(cutG&&lbgG&&isiG&&arwG)},setS(i){selI=i;setHero(i);isiMuat()},get RTK(){return RTK},damage,setHero,loop,setChg(q){startSpecial(q)},get MT(){return MT},get isiG(){return isiG},get chE(){return chE},get chg(){return chg},hurtP,PLH,set orb(v){orb=v},get PT(){return PT},get BB(){return BBS},get fok(){return bbFok()},get SKR(){return SKR},get RJ(){return RJ},get ST(){return ST},winGame,petaSiap,petaMulai,VOL,VG,chapWin,nextChap,openChap,xs,XA,XT,killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},get goPh(){return goPh},get chap(){return chap},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get HID(){return HID},get loaded(){return loaded},STAT,get hitstop(){return hitstop},get Pc(){return P},META,IM};
+if(/uji/.test(location.hash))window.__g={LJ,KB,hurtP,get combo(){return combo},set combo(v){combo=v},set comboT(v){comboT=v},get GRH(){return GRH},set grhCd(v){grhCd=v},get vks(){return vks},get VI(){return VI},WG,render,startGo,bersih(){enemies=[]},get DT(){return DT},get FIN(){return FIN},bertahan(){selI=selI|0;modeI=1;modeGo()},mulai(i,c){modeI=i;chapPick=c||0;if(i===0){mode='adv';PROG.pro=1;startGame(1)}else modeGo()},get HS(){return HS},get HSB(){return HSB},get FS(){return FS},get KK(){return KK},get MS(){return MS},PK,get pkA(){return PK},setPK(k,v){PK[k]=v},kkMulai,kkPilih,get boss(){return boss},serSisa,serJauh,get marksN(){return marks},get GLB(){return GLB},setBreak(v){wvBreak=v},get cutOk(){return !!(cutG&&lbgG&&isiG&&arwG)},setS(i){selI=i;setHero(i);isiMuat()},get RTK(){return RTK},damage,setHero,loop,setChg(q){startSpecial(q)},get MT(){return MT},get isiG(){return isiG},get chE(){return chE},get chg(){return chg},hurtP,PLH,set orb(v){orb=v},get PT(){return PT},get BB(){return BBS},get fok(){return bbFok()},get SKR(){return SKR},get RJ(){return RJ},get ST(){return ST},winGame,petaSiap,petaMulai,VOL,VG,chapWin,nextChap,openChap,xs,XA,XT,killE,ult,pfx,get booms(){return booms},get slowT(){return slowT},get zoomK(){return zoomK},get debris(){return debris},story,stNext,set chapX(v){chap=v},wSwing,wHit,get AC(){return AC},setScene,get scKey(){return scKey},set chapT(v){PROG.c=v},get ults(){return ults},get bsh(){return bsh},get marks(){return marks},get shots(){return shots},get kills(){return kills},get SS(){return SS},get camX(){return camX},get chap(){return chap},prog:()=>PROG,buf:()=>Object.keys(BUF),get mus(){return musSrc&&musSrc.k},P,get enemies(){return enemies},spawnBoss,spawn,setKills:v=>kills=v,setMode:m=>mode=m,startWave,openMode,get wv(){return wv},get wvLeft(){return wvLeft},get wvBreak(){return wvBreak},get state(){return state},get score(){return score},hurtP,get advDone(){return advDone},get goPh(){return goPh},get chap(){return chap},openSel,selGo,modeGo,toMenu,setKey,setSel:i=>{selI=i;selT=0},get heroI(){return heroI},get HID(){return HID},get loaded(){return loaded},STAT,get hitstop(){return hitstop},get Pc(){return P},META,IM};
 }
 </script>
 <script type="module" src="a/pixelfx/pfx.js"></script>
