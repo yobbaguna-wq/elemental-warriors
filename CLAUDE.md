@@ -14,6 +14,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Jangan jalankan `npm ci` atau build di repo pixelfx (diblokir pemeriksaan keamanan).
 - `sw.js`: service worker. `CACHE='ew-vNN'`, daftar `FILES` (termasuk semua `a/pixelfx/*.js`) dan `ASSETS`.
 - `pakem/`: PAKEM 6 pendekar (dikunci 18 Des 2026, JANGAN diubah). Detail di `pendekar-gambar.md`.
+- `pakem/senjata/`: PAKEM 6 senjata (dikunci pengguna 31 Des 2026, JANGAN diubah), berlaku untuk semua gambar dan game. Detail & kalimat wajib untuk prompt di `pendekar-gambar.md`.
 - `sumber/`: lembar mentah ChatGPT per tokoh. `prolog/` + `prolog-gambar.md`: komik prolog.
 - `tools/`: skrip Python (potong lembar, bangun atlas, pasang ke index.html, rilis). Baca komentar
   baris pertama tiap skrip untuk cara pakainya.
