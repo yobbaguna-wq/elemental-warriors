@@ -207,7 +207,7 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Versi universal "Enam Elemen" sudah dibuat lalu DITOLAK pengguna (`tools/bos_v117/kombo_universal.py`). Hanya gambar & bunyi: damage, skor, aturan kombo tetap.
   Beban komputer uji: Jenderal kurang lebih sama dengan v116, Raja diam ±21 -> 28 ms, kombo tingkat akhir +2-4 ms. Kalau HP tersendat: kurangi `vk_aura` Raja dulu, lalu `kbHias`.
   Saat merekam video uji jangan isi `P.inv` terus-menerus: pendekar kebal digambar berkedip sehingga tampak putih.
-  Berikutnya: 7 musuh biasa 32-bit (skel, zomb, dog, mage, monk, gen, arch), lalu 5 penjara (pj*); muat hanya musuh yang dipakai per bab supaya hemat memori.
+  (7 musuh biasa 32-bit selesai di v123.)
 - v118 adegan TAHAN SERANG baru "Segel Langit" (disetujui pengguna lewat video), menggantikan lukisan `KPG` HANYA di halaman `['S','']` (lukisan tetap dipakai di percakapan `w7`).
   `segelTick`: lama tahan `SGL`=200 tick, penutup menurut `SGF` (satu = segel menyatu, jatuh = tiang cahaya, turun, cap = mengunci di tanah, habis -> video ending). `drawSegel`: kamera mundur (`Z` 1 -> .74, latar tidak ikut mengecil),
   sinar partikel per elemen LURUS menuju SATU titik `yT` = pusat cincin merah (cincin teratas, `Yr(0)`), digambar di belakang tokoh supaya wajah tidak tertutup. Permintaan pengguna: jangan garis-garis tipis, jangan melengkung, jangan tegak lurus, segel jauh di atas kepala Raja.
@@ -228,3 +228,10 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Penanda: garis di bar jurus (separuh), cincin `j2Isi` saat tombol ditahan, tulisan BUTUH SETENGAH BAR.
   Uji pemain otomatis tanpa -> sering memakai jurus (48 laga bos bab 1-6, 100 laga Raja): waktu bos Naga 57->50, Beruang 68->56, Singa 48->41, Pegasus 59->62, Kera 59->51, Cheetah 68->56 dtk; menang Raja 56->59, 56->58, 85->74, 99->69, 57->62, 34->31.
   Alat ukur di `tools/jurus_v122/` (baca `buat_uji.py`). Beban komputer uji: rata-rata +0-3 ms/gambar. Kartu kekuatan Bertahan tidak macet lagi kalau sisa pilihannya kurang dari dua (`kkPilih`).
+- v123 delapan musuh biasa 32-bit, disetujui pengguna lewat video: `skel` Prajurit Tengkorak, `elit` Pasukan Elite Tengkorak (BARU), `zomb`, `monk`, `dog` Anjing Undead, `mage`, `arch`, `gen` = **Kapten Undead** (pengguna mengganti nama "Jenderal Undead").
+  Blok "delapan musuh 32-bit" (`M8`): `m8Langkah` (12 gambar jalan mengikuti jarak), `m8Ayun` (10 gambar `atk2`), `m8Efek`, `m8Pecah/m8Keping/m8Gambar` (12 kepingan per musuh, bunyi jatuh per bahan), `m8Bara`. Surai & ekor anjing = API: padam saat kalah, tidak ikut jadi kepingan (permintaan pengguna).
+  Angka tujuh musuh lama di `ET` TETAP; `META[k].atk` hanya menentukan lama serangan (jumlah gambar x `fd`), jangan dihapus. Atlas 2x TIDAK disalin untuk putih/merah elite/garis tepi: diwarnai per gambar (`drawFT`, `m8Tepi`) supaya hemat memori.
+  Pasukan Elite: muncul jarang di kerumunan (`pickE` lv>=5) dan berdua sebagai pengawal sebelum bos bab 2-7 (`m8Kawal`, `m.pg`, darah x1,6, bos menunggu keduanya kalah, menjatuhkan 1 kotak nyawa). Uji pemain otomatis: pengawal habis 7-10 dtk hampir tanpa luka, kerumunan lv5 setara lv4.
+  Suara `x_m_*` (`M8S`, racikan kode + paket CC0 `game-sound-effects`). Beban gambar komputer uji: 7 musuh 21 (v122) -> 16 ms. Belum diukur di HP; kalau tersendat ringankan `m8Tepi` dulu.
+  Sumber di `sumber/musuh-32bit/`, skrip `tools/musuh_v123/` (urutan potong -> jadi -> suara -> pasang; `pasang.py` JANGAN diulang). Lari anjing dirakit dari pose berdiri, belum ada lembar lari khusus.
+  Berikutnya: 5 penjara (pj*) 32-bit, sistem level/aura, musuh tambahan.
