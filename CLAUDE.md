@@ -245,4 +245,12 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Siluet `sil_*` (`SLM/SLS/SLI`, `silMuat` saat `spawnBoss`): [utuh, terpukul], 4 px per satuan. Jenderal & Raja dari gambar pengguna; penjara dari rangka, jeruji/tawanan/mulut/roda berlubang. Luka tombak, golok, panah kini licin (`lkSabet`).
   Bekas tebasan dari gambar pengguna SUDAH DICOBA lalu DITOLAK pengguna (lebih suka buatan kode); versinya di `pasang_dengan_luka.py`.
   Kanvas `#c` kini `image-rendering:auto` (dulu crisp-edges, bergerigi di pembesaran 1,5x). Resolusi turun (`SS`=1) saat berat kini dicoba kembali setelah lancar 8/16/24 detik, paling banyak 3 kali (`ssN`, `ssT`).
-  Kelancaran di HP belum diukur.
+  Di HP pengguna v125 lancar.
+- v126 cuaca (blok "v126: cuaca" sebelum `render()`), disetujui pengguna lewat video. Hanya gambar & suara: damage, lari, dan kesulitan tetap.
+  `CU` = keadaan sekarang, `CUJ` = tujuan: p partikel arena (bara, salju, pasir, angin), g mendung, f kabut, r hujan, b badai kilat, n malam, s senja. Jadwal per arena di `CUB` [kemajuan, cuaca]: Petualangan memakai `msMaju()` (tidak pernah mundur),
+  Bertahan memakai gelombang 1-5 tiap arena; setelah bos kalah cuaca reda (malam tetap malam). Bab baru/arena baru = tambah `CUB`, warna kabut `CUK`, warna mendung `CUGW`.
+  Urutan gambar: `cuLangit` (setelah langit), `cuSela` (kabut di antara bangunan), `cuLatar` (satu lapis warna + `cuMalam` bulan/lampu + hujan), `cuTokoh` (siluet saat kilat), `cuLantai` (percikan, kunang-kunang), `cuDepan`.
+  Kabut Desa Lampion sengaja tebal (permintaan pengguna), tetapi lapisan depan tokoh tipis. Hujan/pasir = ubin yang digeser (`cuUbin`, `cuTabur`), JANGAN diputar/dimiringkan lewat transform dan jangan pakai campuran 'saturation': beratnya dua kali lipat.
+  Lampu dicari otomatis dari piksel hangat (`cuLampu`), jadi ganti gambar arena tidak perlu menandai lampu. Langit Es, Petir, Undead, dan padang dilukis malam, jadi tidak bisa dibuat siang tanpa gambar baru.
+  Tombol `cuBtn` di SETTING (`localStorage.ew_cuaca`: 2 penuh, 1 ringan, 0 mati). `cuJaga` menurunkan `cuT` kalau rata-rata >22,5 ms/gambar, sebelum resolusi (`SS`) dan cahaya (`chJaga`) ikut turun; 7 detik pertama arena tidak dinilai; dicoba naik lagi setelah lancar 12 dan 24 detik (`cuN`, `cuY`), dan kembali penuh di arena berikutnya.
+  Beban komputer uji 17-24 -> 23-36 ms/gambar, gerimis berkabut 42. Suara `cu_*` dari paket CC0 `game-sound-effects`. Alat rekam & uji di `tools/cuaca_v126/`; untuk uji manual isi `__g.CU.uji=1` lalu ubah `__g.CUJ`.
