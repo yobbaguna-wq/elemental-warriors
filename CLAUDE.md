@@ -234,8 +234,15 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Pasukan Elite: muncul jarang di kerumunan (`pickE` lv>=5) dan berdua sebagai pengawal sebelum bos bab 2-7 (`m8Kawal`, `m.pg`, darah x1,6, bos menunggu keduanya kalah, menjatuhkan 1 kotak nyawa). Uji pemain otomatis: pengawal habis 7-10 dtk hampir tanpa luka, kerumunan lv5 setara lv4.
   Suara `x_m_*` (`M8S`, racikan kode + paket CC0 `game-sound-effects`). Beban gambar komputer uji: 7 musuh 21 (v122) -> 16 ms. Belum diukur di HP; kalau tersendat ringankan `m8Tepi` dulu.
   Sumber di `sumber/musuh-32bit/`, skrip `tools/musuh_v123/` (urutan potong -> jadi -> suara -> pasang; `pasang.py` JANGAN diulang). Lari anjing diganti di v124.
-  Berikutnya: 5 penjara (pj*) 32-bit, sistem level/aura, musuh tambahan.
+  (5 penjara 32-bit selesai di v125.) Berikutnya: sistem level/aura, musuh tambahan.
 - v124 (disetujui pengguna lewat video; gambar buatan pengguna di `sumber/musuh-32bit/dog-lari`, `sumber/kekuatan/`, `sumber/tombol/`, skrip `tools/kekuatan_v124/`, `pasang.py` JANGAN diulang):
   Lari Anjing Undead dari 6 pose (`walk` 12 gambar, tiap pose dua kali dengan putaran & tinggi sedikit beda), `M8.dog.a`=.22. Kaki belakang mendarat di gambar 2, depan di gambar 8 (bunyi + debu). Kecepatan anjing TETAP, jadi langkah sedikit meluncur.
   Logo 10 kekuatan `KLG`/`kLogo` (5x2 @192, urutan = `KP`; menambah kekuatan = menambah logo), bintang level `KBT`/`kBintang` [menyala, kosong] menggantikan kotak putih (`drawPK`) dan titik di kartu (`drawKK`). `kIkon` lama = cadangan kalau gambar belum termuat.
   Tombol layar baru `tmb_*` (berkas, bukan base64 lagi), 80% tembus pandang dan penuh saat ditekan. Tombol BAWAH dihapus atas permintaan pengguna (jarang terpakai); hantaman = serangan ketiga di udara, keyboard S masih berfungsi.
+- v125 (disetujui pengguna lewat video; sumber `sumber/penjara-32bit/`, `sumber/siluet/`, skrip `tools/penjara_v125/`: `rig.py` -> `jadi.py` -> `pasang.py`, JANGAN diulang):
+  Lima penjara 32-bit mengikuti bentuk di prolog, SATU tangan (pilihan pengguna). Atlas `pj*` `hd:2`: `idle`/`walk` 8, `sweep2`/`smash2` 12, `hurt` 3, `teb` (sabetan), `k_*` (kepingan). `sweep`/`smash` 6 gambar hanya menentukan lama serangan, jangan dihapus.
+  `PJ`, `pjGerak` (roda menurut jarak), `pjEfek` (cahaya kurungan, percikan `PJW`, sabetan), kepingan lewat `m8Pecah` dengan `blk` = digambar di belakang pendekar yang bebas. Angka `ET` tetap.
+  Siluet `sil_*` (`SLM/SLS/SLI`, `silMuat` saat `spawnBoss`): [utuh, terpukul], 4 px per satuan. Jenderal & Raja dari gambar pengguna; penjara dari rangka, jeruji/tawanan/mulut/roda berlubang. Luka tombak, golok, panah kini licin (`lkSabet`).
+  Bekas tebasan dari gambar pengguna SUDAH DICOBA lalu DITOLAK pengguna (lebih suka buatan kode); versinya di `pasang_dengan_luka.py`.
+  Kanvas `#c` kini `image-rendering:auto` (dulu crisp-edges, bergerigi di pembesaran 1,5x). Resolusi turun (`SS`=1) saat berat kini dicoba kembali setelah lancar 8/16/24 detik, paling banyak 3 kali (`ssN`, `ssT`).
+  Kelancaran di HP belum diukur.
