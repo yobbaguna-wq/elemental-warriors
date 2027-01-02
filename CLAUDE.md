@@ -260,3 +260,6 @@ balas dan tulis komentar kode dalam Bahasa Indonesia. Gambar dibuat pengguna di 
   Urutan gambar: `koArwah` (belakang musuh), `koBlk` (tepat di belakang pendekar), `koDpn` (depan). Resolusi rendah (`SS`=1) = garis tepi after image tidak digambar. Beban komputer uji +2-5 ms di tahap tertinggi.
   Orb: kalau lebih dari `OJ.mulai`=300 dari pendekar, terbang menyusul sampai `OJ.henti`=150 (`orbSusul`), tetap harus didatangi. Petunjuk arah di atas kepala (`orbTunjuk`), tulisan "ORB" lama dihapus. Teleport ke orb ditimbang dan tidak dipakai.
   Uji pemain otomatis (mengambil orb yang terlihat), tanpa -> dengan pengejaran: bos bab 1-6 286/288 -> 288/288, Raja 209/240 -> 211/240.
+- v128 suara musuh kalah kembali ke pilihan pengguna (v88): `pecahSnd` = `x_zombi` untuk zombie, `x_tulang` volume PENUH untuk semua musuh lain (jangan dipelankan, pengguna menyukainya keras). Bunyi kepingan jatuh musuh biasa DITOLAK pengguna; di `m8Keping` hanya penjara (`b.blk`) yang berbunyi.
+  Zombie: semua suara `x_m_zomb_*` (jalan, siap, serang, sakit) dihapus karena tidak disukai. Satu-satunya tambahan: `x_m_ambruk`, sekali saat `k_badan` menyentuh tanah (rekaman `mud_19` dari "25 CC0 mud sfx", CC0), dipilih pengguna dari enam contoh.
+  Alat pembanding di `tools/suara_v128/`. Ganti suara yang sudah dipilih pengguna = tanyakan dulu secara terpisah.
